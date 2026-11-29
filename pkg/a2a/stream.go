@@ -194,9 +194,10 @@ func (r *StreamRegistry) GetStreamer(_ context.Context, channel, chatID, _ strin
 	}
 	r.mu.Lock()
 	s, ok := r.streams[chatID]
+	tracked := len(r.streams) // P7 顺手修：map 长度也必须在锁内读（-race 实锤的预存数据竞争）
 	r.mu.Unlock()
 	logger.InfoCF("a2a", "stream registry lookup", map[string]any{
-		"chat_id": chatID, "hit": ok, "tracked": len(r.streams),
+		"chat_id": chatID, "hit": ok, "tracked": tracked,
 	})
 	if !ok {
 		return nil, false
