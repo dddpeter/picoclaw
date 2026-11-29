@@ -3,8 +3,10 @@ package a2a
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
@@ -33,6 +35,20 @@ type Task struct {
 	// Reasoning carries the in-progress model thinking snapshot on working
 	// frames (ReasoningStreamer). Empty on terminal frames.
 	Reasoning string `json:"reasoning,omitempty"`
+	// Activity carries one lightweight tool-execution signal on working
+	// frames (P7 M1 ActivityStreamer): no full command line, only a
+	// redacted one-line brief. Nil on terminal frames.
+	Activity *TaskActivity `json:"activity,omitempty"`
+}
+
+// TaskActivity is the P7 M1 activity payload: {type:"activity",
+// tool, brief, seq} on the wire. Brief is display-only (first line,
+// truncated to 120, secrets stripped).
+type TaskActivity struct {
+	Type  string `json:"type"` // always "activity"
+	Tool  string `json:"tool"`
+	Brief string `json:"brief"`
+	Seq   int    `json:"seq"`
 }
 
 // TaskStatus is the status block of a Task.
@@ -56,6 +72,7 @@ type sseStream struct {
 	once     sync.Once
 	lastText string
 	state    string // last TaskStatus.state pushed
+	actSeq   int    // activity frame counter (P7 M1)
 	mu       sync.Mutex
 }
 
@@ -237,12 +254,113 @@ func (rs *registryStreamer) FinalizeReasoning(_ context.Context, content string)
 	})
 }
 
+// AppendToolStep implements bus.ToolStepStreamer (P7 M1): every tool START
+// becomes one lightweight activity frame on the existing SSE channel. No
+// new connection, no extra throttling — events are cheap, the consumer
+// (bridge) owns the card-edit throttle. Brief: first line of the args,
+// truncated to 120, secrets stripped (redactActivityBrief).
+func (rs *registryStreamer) AppendToolStep(_ context.Context, step bus.ToolStep) error {
+	return rs.s.pushActivity(step.Tool, step.Args, step.Kind)
+}
+
+// pushActivity stamps the next seq and ships one activity frame.
+func (s *sseStream) pushActivity(tool, argsJSON, kind string) error {
+	s.mu.Lock()
+	s.actSeq++
+	seq := s.actSeq
+	s.mu.Unlock()
+	return s.push(Task{
+		ID: s.taskID, ContextID: s.ctxID, Kind: "task",
+		Status: TaskStatus{State: TaskStateWorking},
+		Activity: &TaskActivity{
+			Type:  "activity",
+			Tool:  tool,
+			Brief: RedactActivityBrief(argsJSON, kind),
+			Seq:   seq,
+		},
+	})
+}
+
 func (rs *registryStreamer) Cancel(_ context.Context) {
 	_ = rs.s.push(Task{
 		ID: rs.s.taskID, ContextID: rs.s.ctxID, Kind: "task",
 		Status: TaskStatus{State: TaskStateCanceled},
 	})
 	rs.s.finish()
+}
+
+// redactPatterns strips credential-looking values from a brief: assignment
+// to key-ish names and long high-entropy tokens (sk-…, Bearer …, token=…).
+// Display-only defense in depth — the bridge renders this text in a group
+// chat.
+var redactPatterns = []*regexp.Regexp{
+	regexp.MustCompile(`(?i)(api[_-]?key|token|secret|password|passwd|authorization|bearer)\s*[=:：]\s*("[^"]{4,}"|'[^']{4,}'|[^\s;&]{8,})`),
+	regexp.MustCompile(`\bsk-[A-Za-z0-9_-]{8,}\b`),
+	regexp.MustCompile(`\b(?:ghp|gho|github_pat)_[A-Za-z0-9_]{20,}\b`),
+	regexp.MustCompile(`(?i)(\s--[a-z-]*(?:key|token|secret|password)[a-z-]*\s+)[^\s;&"]{8,}`),
+}
+
+// redactBriefCap bounds a brief on the wire.
+const redactBriefCap = 120
+
+// RedactActivityBrief builds the display brief for one tool invocation:
+// first line of the (JSON) args, secrets stripped, truncated to 120 runes.
+// Best effort — a nil/empty arg string falls back to the tool kind.
+func RedactActivityBrief(argsJSON, kind string) string {
+	s := argsJSON
+	// Args ride as JSON: {"command":["bash","-lc","curl …"]} style — pull
+	// the first string-ish value for exec-style tools, else show the raw
+	// first line.
+	if decoded, err := decodeFirstStringArg(argsJSON); err == nil && decoded != "" {
+		s = decoded
+	}
+	if i := strings.IndexAny(s, "\r\n"); i >= 0 {
+		s = s[:i]
+	}
+	s = strings.TrimSpace(s)
+	for _, re := range redactPatterns {
+		s = re.ReplaceAllString(s, "$1***")
+	}
+	r := []rune(s)
+	if len(r) > redactBriefCap {
+		r = r[:redactBriefCap]
+		s = string(r) + "…"
+	}
+	if s == "" {
+		s = kind // e.g. ToolStepKindText — no args to show
+	}
+	return s
+}
+
+// decodeFirstStringArg pulls the first non-empty string value out of a JSON
+// object (best effort): {"command": "…"} / {"command": ["…"]} / {"file_path": "…"}.
+func decodeFirstStringArg(argsJSON string) (string, error) {
+	if argsJSON == "" {
+		return "", errors.New("empty")
+	}
+	var obj map[string]any
+	if err := json.Unmarshal([]byte(argsJSON), &obj); err != nil {
+		return "", err
+	}
+	for _, key := range []string{"command", "cmd", "file_path", "path", "url", "query", "content"} {
+		v, ok := obj[key]
+		if !ok {
+			continue
+		}
+		switch t := v.(type) {
+		case string:
+			if t != "" {
+				return t, nil
+			}
+		case []any:
+			for _, item := range t {
+				if sv, ok := item.(string); ok && sv != "" {
+					return sv, nil
+				}
+			}
+		}
+	}
+	return "", errors.New("no displayable arg")
 }
 
 // push enqueues one SSE frame; a slow/dead consumer never blocks the agent
