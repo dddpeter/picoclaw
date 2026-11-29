@@ -133,6 +133,25 @@ const (
 
 // ToolStep describes a single tool execution for streaming panels that render
 // the agent's tool-call timeline. Args and Result are display previews.
+// ActivityEvent is one lightweight tool-execution signal for a live panel
+// (P7 M1): no full command line, only a redacted one-line brief. It rides
+// the existing streaming channel — no new connection.
+type ActivityEvent struct {
+	// Tool is the tool name (exec / read_file / mcp_x / …).
+	Tool string
+	// Brief is the display preview: first line, truncated, secrets stripped.
+	Brief string
+	// Seq is a monotonic per-turn counter (1,2,3…).
+	Seq int
+}
+
+// ActivityStreamer can surface live tool-execution activity for panels that
+// show progress ("🔧 第N轮 exec: …"). Optional: channels without it drop the
+// signal (the bridge's own ledger is the consumer today).
+type ActivityStreamer interface {
+	AppendActivity(ctx context.Context, ev ActivityEvent) error
+}
+
 type ToolStep struct {
 	Tool     string
 	Args     string
