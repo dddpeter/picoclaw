@@ -1215,3 +1215,162 @@ func runConfiguredStreamingTurn(t *testing.T, al *AgentLoop, channel string) str
 	}
 	return got
 }
+
+// scriptedUpdateStreamer fails Update calls according to the script: errs[i]
+// is returned by call i (nil = success); calls past the script succeed.
+type scriptedUpdateStreamer struct {
+	recordingStreamer
+	errs  []error
+	calls int
+}
+
+func (s *scriptedUpdateStreamer) Update(ctx context.Context, content string) error {
+	s.updates = append(s.updates, content)
+	i := s.calls
+	s.calls++
+	if i < len(s.errs) {
+		return s.errs[i]
+	}
+	return nil
+}
+
+// toolStepUpdatingStreamer records panel writes so the breaker's effect on the
+// heartbeat path can be asserted.
+type toolStepUpdatingStreamer struct {
+	recordingStreamer
+	steps int
+}
+
+func (s *toolStepUpdatingStreamer) AppendToolStep(context.Context, bus.ToolStep) error {
+	s.steps++
+	return nil
+}
+
+type failingReasoningStreamer struct {
+	recordingStreamer
+	err error
+}
+
+func (s *failingReasoningStreamer) UpdateReasoning(ctx context.Context, content string) error {
+	s.reasoningUpdates = append(s.reasoningUpdates, content)
+	return s.err
+}
+
+// A surface that is dead before any content became visible must stop retrying
+// AND keep the error: the caller uses it to fall back to the non-streaming
+// chain (pipeline_streaming.go runConfiguredStreaming).
+func TestStreamingPublisherBreakerTripsBeforeVisibleOutput(t *testing.T) {
+	streamer := &failingUpdateStreamer{err: errors.New("no active connections")}
+	pub := &streamingChunkPublisher{streamer: streamer, channel: "pico", chatID: "chat-1"}
+
+	for i := 0; i < 8; i++ {
+		pub.Update(context.Background(), "chunk")
+	}
+
+	if got := len(streamer.updates); got != streamingPublisherFailureLimit {
+		t.Fatalf("streamer saw %d update attempts, want %d", got, streamingPublisherFailureLimit)
+	}
+	if !pub.contentUpdatesDisabled() {
+		t.Fatal("answer lane breaker did not trip")
+	}
+	if pub.Err() == nil {
+		t.Fatal("pre-visible failures must keep the fallback error")
+	}
+}
+
+func TestStreamingPublisherBreakerSuccessResetsStreak(t *testing.T) {
+	streamer := &scriptedUpdateStreamer{errs: []error{
+		errors.New("transient 1"),
+		errors.New("transient 2"),
+		nil,
+		errors.New("transient 3"),
+	}}
+	pub := &streamingChunkPublisher{streamer: streamer, channel: "feishu", chatID: "chat-2"}
+
+	for i := 0; i < 4; i++ {
+		pub.Update(context.Background(), "chunk")
+	}
+
+	if got := len(streamer.updates); got != 4 {
+		t.Fatalf("streamer saw %d updates, want 4", got)
+	}
+	if pub.contentUpdatesDisabled() {
+		t.Fatal("breaker tripped despite a success resetting the streak")
+	}
+	if !pub.Published() {
+		t.Fatal("publisher should be marked published after a successful update")
+	}
+}
+
+// The breaker suppresses retries only: a post-visible write failure still
+// surfaces to the caller exactly as before (the turn fails and seals the card).
+func TestStreamingPublisherBreakerStillSurfacesPostVisibleError(t *testing.T) {
+	streamer := &scriptedUpdateStreamer{errs: []error{
+		nil,
+		errors.New("surface died"),
+		errors.New("surface died"),
+		errors.New("surface died"),
+		errors.New("surface died"),
+	}}
+	pub := &streamingChunkPublisher{streamer: streamer, channel: "feishu", chatID: "chat-3"}
+
+	for i := 0; i < 5; i++ {
+		pub.Update(context.Background(), "chunk")
+	}
+
+	if got, want := len(streamer.updates), 1+streamingPublisherFailureLimit; got != want {
+		t.Fatalf("streamer saw %d update attempts, want %d", got, want)
+	}
+	if !pub.contentUpdatesDisabled() {
+		t.Fatal("answer lane breaker did not trip")
+	}
+	if pub.Err() == nil {
+		t.Fatal("post-visible failures must keep surfacing to the caller")
+	}
+}
+
+// The reasoning lane and the answer lane are independent surfaces: three bad
+// reasoning deltas must not silence answer streaming.
+func TestStreamingPublisherReasoningBreakerKeepsAnswerLane(t *testing.T) {
+	streamer := &failingReasoningStreamer{err: errors.New("no active connections")}
+	pub := &streamingChunkPublisher{streamer: streamer, channel: "pico", chatID: "chat-4"}
+
+	for i := 0; i < streamingPublisherFailureLimit+2; i++ {
+		pub.UpdateReasoning(context.Background(), "thinking")
+	}
+	if got := len(streamer.reasoningUpdates); got != streamingPublisherFailureLimit {
+		t.Fatalf("reasoning attempts = %d, want %d", got, streamingPublisherFailureLimit)
+	}
+	if !pub.reasoningBreaker.disabled {
+		t.Fatal("reasoning lane breaker did not trip")
+	}
+
+	pub.Update(context.Background(), "answer")
+	if got := len(streamer.updates); got != 1 {
+		t.Fatalf("answer lane attempts after reasoning trip = %d, want 1", got)
+	}
+	if pub.contentUpdatesDisabled() {
+		t.Fatal("reasoning failures must not disable the answer lane")
+	}
+}
+
+// Heartbeat panel writes ride the answer lane: once it is disabled they must
+// not touch the surface either.
+func TestStreamingPublisherBreakerStopsToolSteps(t *testing.T) {
+	streamer := &toolStepUpdatingStreamer{}
+	pub := &streamingChunkPublisher{streamer: streamer, channel: "feishu", chatID: "chat-5"}
+
+	pub.AppendToolStep(context.Background(), bus.ToolStep{Tool: "exec"})
+	if streamer.steps != 1 {
+		t.Fatalf("tool steps before trip = %d, want 1", streamer.steps)
+	}
+
+	pub.publishMu.Lock()
+	pub.contentBreaker.disabled = true
+	pub.publishMu.Unlock()
+
+	pub.AppendToolStep(context.Background(), bus.ToolStep{Tool: "exec"})
+	if streamer.steps != 1 {
+		t.Fatalf("tool steps after trip = %d, want 1", streamer.steps)
+	}
+}

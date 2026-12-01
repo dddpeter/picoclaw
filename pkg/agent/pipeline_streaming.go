@@ -436,6 +436,35 @@ func streamingConfigFromDecodedSettings(decoded any) (config.StreamingConfig, bo
 	return streaming, ok
 }
 
+// streamingPublisherFailureLimit is the number of CONSECUTIVE failed writes on
+// one streaming lane after which that lane stops trying for the rest of the
+// turn. A dead surface (pico WS closed, Feishu card revoked) fails on every
+// chunk, so the old behaviour paid one failing send + one warn log per chunk.
+//
+// Answer and reasoning keep separate breakers: a surface can reject reasoning
+// deltas while still accepting answer text, and a shared breaker would silence
+// the healthy lane. Scope is one turn (the publisher is created per streaming
+// attempt), so a surface that recovers is retried on the next turn.
+const streamingPublisherFailureLimit = 3
+
+// streamingLaneBreaker counts consecutive failures for one streaming lane.
+type streamingLaneBreaker struct {
+	streak   int
+	disabled bool
+}
+
+// recordFailure returns true when this failure trips the breaker.
+func (b *streamingLaneBreaker) recordFailure() bool {
+	b.streak++
+	if b.streak < streamingPublisherFailureLimit {
+		return false
+	}
+	b.disabled = true
+	return true
+}
+
+func (b *streamingLaneBreaker) recordSuccess() { b.streak = 0 }
+
 type streamingChunkPublisher struct {
 	streamer           bus.Streamer
 	channel            string
@@ -443,11 +472,17 @@ type streamingChunkPublisher struct {
 	modelName          string
 	published          bool
 	reasoningPublished bool
-	err                error
-	ts                 *turnState
+	// err is the last stream write error, consumed by runConfiguredStreaming
+	// to pick between the visible-failure path and the non-streaming
+	// fallback. Unchanged by the breaker.
+	err error
+	ts  *turnState
 	// publishMu serializes panel-step writes between the turn goroutine and
-	// the progress-heartbeat goroutine (fork feature).
-	publishMu sync.Mutex
+	// the progress-heartbeat goroutine (fork feature). It also guards the
+	// breakers.
+	publishMu        sync.Mutex
+	contentBreaker   streamingLaneBreaker
+	reasoningBreaker streamingLaneBreaker
 }
 
 func (p *streamingChunkPublisher) Update(ctx context.Context, accumulated string) {
@@ -470,18 +505,17 @@ func (p *streamingChunkPublisher) Update(ctx context.Context, accumulated string
 	// rejected answer write surfaces as a visible turn failure.
 	p.publishMu.Lock()
 	defer p.publishMu.Unlock()
+	if p.contentBreaker.disabled {
+		return
+	}
 	if setter, ok := p.streamer.(interface{ SetModelName(modelName string) }); ok {
 		setter.SetModelName(p.modelName)
 	}
 	if err := p.streamer.Update(ctx, accumulated); err != nil {
-		p.err = err
-		logger.WarnCF("agent", "stream update failed", map[string]any{
-			"channel": p.channel,
-			"chat_id": p.chatID,
-			"error":   err.Error(),
-		})
+		p.noteStreamFailureLocked(&p.contentBreaker, "content", "stream update failed", err)
 		return
 	}
+	p.contentBreaker.recordSuccess()
 	p.published = true
 }
 
@@ -503,16 +537,57 @@ func (p *streamingChunkPublisher) UpdateReasoning(ctx context.Context, accumulat
 	// against heartbeat panel flushes.
 	p.publishMu.Lock()
 	defer p.publishMu.Unlock()
+	if p.reasoningBreaker.disabled {
+		return
+	}
 	if err := reasoningStreamer.UpdateReasoning(ctx, accumulated); err != nil {
-		p.err = err
-		logger.WarnCF("agent", "stream reasoning update failed", map[string]any{
+		p.noteStreamFailureLocked(&p.reasoningBreaker, "reasoning", "stream reasoning update failed", err)
+		return
+	}
+	p.reasoningBreaker.recordSuccess()
+	p.reasoningPublished = true
+}
+
+// noteStreamFailureLocked records one failed write on a lane and trips that
+// lane's breaker after streamingPublisherFailureLimit consecutive failures.
+// Callers must hold publishMu.
+func (p *streamingChunkPublisher) noteStreamFailureLocked(
+	breaker *streamingLaneBreaker,
+	lane string,
+	event string,
+	err error,
+) {
+	// Errors keep their original meaning: the caller turns them into a
+	// visible failure / fallback (see runConfiguredStreaming). The breaker
+	// only stops the retry-and-log storm from a surface that is already dead.
+	p.err = err
+	if !breaker.recordFailure() {
+		logger.WarnCF("agent", event, map[string]any{
 			"channel": p.channel,
 			"chat_id": p.chatID,
+			"lane":    lane,
 			"error":   err.Error(),
 		})
 		return
 	}
-	p.reasoningPublished = true
+	logger.WarnCF("agent", "stream updates disabled after repeated failures", map[string]any{
+		"channel":  p.channel,
+		"chat_id":  p.chatID,
+		"lane":     lane,
+		"failures": breaker.streak,
+		"error":    err.Error(),
+	})
+}
+
+// contentUpdatesDisabled reports whether the answer lane tripped its breaker
+// for this turn.
+func (p *streamingChunkPublisher) contentUpdatesDisabled() bool {
+	if p == nil {
+		return false
+	}
+	p.publishMu.Lock()
+	defer p.publishMu.Unlock()
+	return p.contentBreaker.disabled
 }
 
 func (p *streamingChunkPublisher) Published() bool {
@@ -626,6 +701,9 @@ func (p *streamingChunkPublisher) AppendToolStep(ctx context.Context, step bus.T
 	}
 	p.publishMu.Lock()
 	defer p.publishMu.Unlock()
+	if p.contentBreaker.disabled {
+		return
+	}
 	if err := toolStepStreamer.AppendToolStep(ctx, step); err != nil {
 		logger.WarnCF("agent", "stream tool step update failed", map[string]any{
 			"channel": p.channel,
