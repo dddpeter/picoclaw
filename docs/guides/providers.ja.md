@@ -468,7 +468,3 @@ limulus agent -m "こんにちは"
 | **ModelScope**   | Free: 2000 requests/day  | 推論 (Qwen, GLM, DeepSeek など)       |
 
 ---
-
-<div align="center">
-  <img src="../../assets/logo.jpg" alt="Limulus Meme" width="512">
-</div>

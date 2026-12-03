@@ -3,10 +3,9 @@
 
 <h1>Limulus: Ultra-Efficient AI Assistant in Go</h1>
 
-<h3>$10 Hardware · 10MB RAM · ms Boot · Let's Go, Limulus!</h3>
+<h3>Personal AI assistant in a single Go binary</h3>
   <p>
-    <img src="https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat&logo=go&logoColor=white" alt="Go">
-    <img src="https://img.shields.io/badge/Arch-x86__64%2C%20ARM64%2C%20MIPS%2C%20RISC--V%2C%20LoongArch-blue" alt="Hardware">
+    <img src="https://img.shields.io/badge/Go-1.26+-00ADD8?style=flat&logo=go&logoColor=white" alt="Go">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
     <br>
     <a href="https://deepwiki.com/dddpeter/limulus"><img src="https://img.shields.io/badge/Wiki-DeepWiki-FFA500?style=flat&logo=wikipedia&logoColor=white" alt="Wiki"></a>
@@ -25,10 +24,9 @@
 > - **Workspace snapshots & undo** — turn-scoped file snapshots (`tools.checkpoint`: write-before-image for file tools, exec change detection), `/revert` one-key rollback with cascade & listing, honest degradation on budget limits, read-only version/diff APIs on web
 > - **`limulus tui` terminal client** — pi-style main-screen scrollback layout (default; `--fullscreen` keeps the alt-screen mode), session switcher + fuzzy command completion, ask/approval overlays, external editor, OSC52 copy + image paste, usage/model overlays, reconnect gap replay
 > - **Tools & UX** — LSP diagnostics/fix tools, `glob`/`grep` file tools, exec timeout guidance with per-call `timeout`, third-party API-key masking in tool output, web `/mcp` management page, cross-channel session sidebar, turn status bar, Feishu streaming cards with process panel/usage bar/cache-hit footer
-> - **v0.6.2 zombie process fix** — both `OpenBrowser` implementations now reap the short-lived child (`xdg-open`/`open`/`rundll32`) via an async `Wait()` after `Start()`; previously every browser open left a `<defunct>` entry that only cleared on restart; see CHANGELOG 0.6.2
-> - **v0.6.1 web chat & performance** — Web Chat aligned with LobeHub (cut-1~cut-5, REQ-011/016/019/020/023/024), session-scoped model switching (applies to the current session only, concurrency-hardened), file upload/preview plus a cross-session "My Files" view, and three optimization batches — entry chunk 1.24MB → 644KB, streaming hot path off O(N²), Feishu card send queue moved out of the shared mutex, long-session tail-window rendering; see CHANGELOG 0.6.1
+> - **v0.6.2 zombie process fix** — both `OpenBrowser` implementations now reap the short-lived child (`xdg-open`/`open`/`rundll32`) via an async `Wait()` after `Start()`; see CHANGELOG 0.6.2
+> - **v0.6.1 web chat & performance** — Web Chat aligned with LobeHub, session-scoped model switching (applies to the current session only, concurrency-hardened), file upload/preview plus a cross-session "My Files" view, and three optimization batches — entry chunk 1.24MB → 644KB, streaming hot path off O(N²); see CHANGELOG 0.6.1
 > - plus the earlier fork features: OpenViking shared-memory recall/commit, `/new` archive rotation with model reset, non-blocking `/switch`, streamed-response header timeout, inline command-output cleaning, low-progress loop detection, cron hot-reload
-> - **v0.5.1 module overhaul** — whole-repo review & hardening: ~4k dead lines removed, `/drafts` skill-draft review, doctor MCP probing, spawn_status wired with per-conversation scoping, session rename API + web stop button, three dead-link channels fixed (matrix/deltachat/whatsapp reconnect), config write-lock unification (binding-restart deadlock fix), updater supply-chain guard; see CHANGELOG 0.5.1
 >
 > See [docs/design/fork-overview.zh.md](docs/design/fork-overview.zh.md) (中文) for the full feature map and rename details. The fork's features are only available when **building from source** (this repo also packages a Windows installer, `LimulusSetup-*.exe`).
 
@@ -38,24 +36,7 @@
 
 > **Limulus** started as a personal fork of [sipeed/picoclaw](https://github.com/sipeed/picoclaw) (upstream now unmaintained) and is now developed independently. The upstream project itself was initiated by [Sipeed](https://sipeed.com), written entirely in **Go** from scratch — not a fork of OpenClaw, NanoBot, or any other project.
 
-**Limulus** is an ultra-lightweight personal AI assistant inspired by [NanoBot](https://github.com/HKUDS/nanobot). It was rebuilt from the ground up in **Go** through a "self-bootstrapping" process — the AI Agent itself drove the architecture migration and code optimization.
-
-**Runs on $10 hardware with <10MB RAM** — that's 99% less memory than OpenClaw and 98% cheaper than a Mac mini!
-
-<table align="center">
-<tr align="center">
-<td align="center" valign="top">
-<p align="center">
-<img src="assets/limulus_mem.gif" width="360" height="240">
-</p>
-</td>
-<td align="center" valign="top">
-<p align="center">
-<img src="assets/licheervnano.png" width="400" height="240">
-</p>
-</td>
-</tr>
-</table>
+**Limulus** is a lightweight personal AI assistant in a single Go binary: 30+ LLM providers, 19+ chat-app channels (Telegram/Feishu/Discord/…), MCP tools, skills, cron scheduling, and a Web UI launcher — all in one process.
 
 > [!CAUTION]
 > **Security Notice**
@@ -64,7 +45,6 @@
 > * **SOURCE OF TRUTH:** The **ONLY** official repository is **[dddpeter/limulus](https://github.com/dddpeter/limulus)**. The historical upstream site [picoclaw.io](https://picoclaw.io) belongs to the original [Sipeed](https://sipeed.com) project and is unrelated to this fork.
 > * **BEWARE:** Many `.ai/.org/.com/.net/...` domains have been registered by third parties. Do not trust them.
 > * **NOTE:** Limulus is in early rapid development. There may be unresolved security issues. Do not deploy to production before v1.0.
-> * **NOTE:** Limulus has recently merged many PRs. Recent builds may use 10-20MB RAM. Resource optimization is planned after feature stabilization.
 
 ## 📢 News
 
@@ -77,92 +57,37 @@
 <details>
 <summary>Earlier news (upstream history)...</summary>
 
-2026-05-11 🛒 **LicheeRV-Claw on AliExpress!** You can now purchase LicheeRV-Claw from [AliExpress](https://www.aliexpress.com/item/1005006519668532.html), making it easier to try Picoclaw on compact RISC-V hardware.
+2026-05-11 🛒 LicheeRV-Claw on AliExpress — easier to try Picoclaw on compact RISC-V hardware.
 
-2026-05-28 🚀 **v0.2.9 Released!** MCP server management in Web UI, configurable Sogou-backed web search, tool feedback animation in channels, `pretty_print` and `disable_escape_html` defaults, and numerous bug fixes across providers and channels.
+2026-05-28 🚀 v0.2.9 — MCP server management in Web UI, configurable Sogou-backed web search, tool feedback animation in channels.
 
-2026-03-31 📱 **Android Support!** Picoclaw now runs on Android! Download the APK at [picoclaw.io](https://picoclaw.io/download)
+2026-03-31 📱 Android support — APK at picoclaw.io/download.
 
-2026-03-25 🚀 **v0.2.4 Released!** Agent architecture overhaul (SubTurn, Hooks, Steering, EventBus), WeChat/WeCom integration, security hardening (.security.yml, sensitive data filtering), new providers (AWS Bedrock, Azure, Xiaomi MiMo), and 35 bug fixes.
+2026-03-25 🚀 v0.2.4 — agent architecture overhaul (SubTurn, Hooks, Steering, EventBus), WeChat/WeCom integration, AWS Bedrock/Azure/Xiaomi MiMo providers, 35 bug fixes.
 
-2026-03-09 🎉 **v0.2.1 — Biggest update yet!** MCP protocol support, 4 new channels (Matrix/IRC/WeCom/Discord Proxy), 3 new providers (Kimi/Minimax/Avian), vision pipeline, JSONL memory store, model routing.
+2026-03-09 🎉 v0.2.1 — MCP protocol support, 4 new channels, 3 new providers, vision pipeline, JSONL memory store, model routing.
 
-2026-02-09 🎉 **Picoclaw Released!** Built in 1 day to bring AI Agents to $10 hardware with <10MB RAM.
+2026-02-09 🎉 Picoclaw released — built in 1 day to bring AI Agents to $10 hardware with <10MB RAM.
 
 </details>
 
 ## ✨ Features
 
-🪶 **Ultra-lightweight**: Core memory footprint <10MB — 99% smaller than OpenClaw.*
+🤖 **Personal AI assistant**: multi-turn chat with memory, persona files (`AGENT.md`/`SOUL.md`), and workspace file access.
 
-💰 **Minimal cost**: Efficient enough to run on $10 hardware — 98% cheaper than a Mac mini.
+🔌 **MCP support**: native [Model Context Protocol](https://modelcontextprotocol.io/) integration — connect any MCP server to extend Agent capabilities.
 
-⚡️ **Lightning-fast boot**: 400x faster startup. Boots in <1s even on a 0.6GHz single-core processor.
+👁️ **Vision pipeline**: send images and files directly to the Agent — automatic base64 encoding for multimodal LLMs.
 
-🌍 **Truly portable**: Single binary across RISC-V, ARM, MIPS, and x86 architectures. One binary, runs everywhere!
+🧠 **Smart routing**: rule-based model routing — simple queries go to lightweight models, saving API costs.
 
-🤖 **AI-bootstrapped**: Pure Go native implementation — 95% of core code was generated by an Agent and fine-tuned through human-in-the-loop review.
+📱 **Cross-platform**: single Go binary for linux/amd64, linux/arm64, macOS, Windows, and Android (Termux); builds for RISC-V/ARM/MIPS via Go toolchain.
 
-🔌 **MCP support**: Native [Model Context Protocol](https://modelcontextprotocol.io/) integration — connect any MCP server to extend Agent capabilities.
+🌍 **19+ chat channels**: Telegram, Feishu/Lark, Discord, Slack, WeCom, QQ, Matrix, and more (see [Channels](#-channels-chat-apps)).
 
-👁️ **Vision pipeline**: Send images and files directly to the Agent — automatic base64 encoding for multimodal LLMs.
+⏰ **Cron & reminders**: scheduled tasks, one-shot reminders, heartbeat jobs — all from chat or CLI.
 
-🧠 **Smart routing**: Rule-based model routing — simple queries go to lightweight models, saving API costs.
-
-_*Recent builds may use 10-20MB due to rapid PR merges. Resource optimization is planned. Boot speed comparison based on 0.8GHz single-core benchmarks (see table below)._
-
-<div align="center">
-
-|                                | OpenClaw      | NanoBot                  | **Limulus**                           |
-| ------------------------------ | ------------- | ------------------------ | -------------------------------------- |
-| **Language**                   | TypeScript    | Python                   | **Go**                                 |
-| **RAM**                        | >1GB          | >100MB                   | **< 10MB***                            |
-| **Boot time**</br>(0.8GHz core) | >500s         | >30s                     | **<1s**                                |
-| **Cost**                       | Mac Mini $599 | Most Linux boards ~$50   | **Any Linux board**</br>**from $10**   |
-
-<img src="assets/compare.jpg" alt="Limulus" width="512">
-
-</div>
-
-> **[Hardware Compatibility List](docs/guides/hardware-compatibility.md)** — See all tested boards, from $5 RISC-V to Raspberry Pi to Android phones. Your board not listed? Submit a PR!
-
-<p align="center">
-<img src="assets/hardware-banner.jpg" alt="Limulus Hardware Compatibility" width="100%">
-</p>
-
-## 🦾 Demonstration
-
-### 🛠️ Standard Assistant Workflows
-
-<table align="center">
-<tr align="center">
-<th><p align="center">Full-Stack Engineer Mode</p></th>
-<th><p align="center">Logging & Planning</p></th>
-<th><p align="center">Web Search & Learning</p></th>
-</tr>
-<tr>
-<td align="center"><p align="center"><img src="assets/limulus_code.gif" width="240" height="180"></p></td>
-<td align="center"><p align="center"><img src="assets/limulus_memory.gif" width="240" height="180"></p></td>
-<td align="center"><p align="center"><img src="assets/limulus_search.gif" width="240" height="180"></p></td>
-</tr>
-<tr>
-<td align="center">Develop · Deploy · Scale</td>
-<td align="center">Schedule · Automate · Remember</td>
-<td align="center">Discover · Insights · Trends</td>
-</tr>
-</table>
-
-### 🐜 Innovative Low-Footprint Deployment
-
-Limulus can be deployed on virtually any Linux device!
-
-- $9.9 [LicheeRV-Nano](https://www.aliexpress.com/item/1005006519668532.html) E(Ethernet) or W(WiFi6) edition, for a minimal home assistant
-- $30~50 [NanoKVM](https://www.aliexpress.com/item/1005007369816019.html), or $100 [NanoKVM-Pro](https://www.aliexpress.com/item/1005010048471263.html), for automated server operations
-- $50 [MaixCAM](https://www.aliexpress.com/item/1005008053333693.html) or $100 [MaixCAM2](https://www.kickstarter.com/projects/zepan/maixcam2-build-your-next-gen-4k-ai-camera), for smart surveillance
-
-<https://private-user-images.githubusercontent.com/83055338/547056448-e7b031ff-d6f5-4468-bcca-5726b6fecb5c.mp4>
-
-🌟 More Deployment Cases Await!
+🔒 **Security rails**: exec deny patterns, system-path protection, API-key masking in tool output, per-session approval gates.
 
 ## 📦 Install
 
@@ -174,7 +99,7 @@ Download the binary for your platform from the [GitHub Releases](https://github.
 
 Prerequisites:
 
-- Go 1.25+
+- Go 1.26+
 - Node.js 22+ and pnpm 10.33.0+ for Web UI / launcher builds
 
 ```bash
@@ -206,13 +131,13 @@ make install
 
 **Raspberry Pi Zero 2 W:** Use the binary that matches your OS: 32-bit Raspberry Pi OS -> `make build-linux-arm`; 64-bit -> `make build-linux-arm64`. Or run `make build-pi-zero` to build both.
 
+> **Build tags:** the Makefile defaults to `-tags "goolm,stdjson"` (pure-Go olm encryption — no `libolm` system dependency). Keep them unless you have the native olm library installed.
+
 ## 🚀 Quick Start Guide
 
 ### 🌐 WebUI Launcher (Recommended for Desktop)
 
 The WebUI Launcher provides a browser-based interface for configuration and chat. This is the easiest way to get started — no command-line knowledge required.
-
-**Option 1: Command line**
 
 ```bash
 limulus-launcher
@@ -224,10 +149,6 @@ limulus-launcher
 > ```bash
 > limulus-launcher -public
 > ```
-
-<p align="center">
-<img src="assets/launcher-webui.jpg" alt="WebUI Launcher" width="600">
-</p>
 
 **Getting started:**
 
@@ -275,69 +196,28 @@ docker compose -f docker/docker-compose.yml --profile launcher up -d
 <details>
 <summary><b>macOS — First Launch Security Warning</b></summary>
 
-macOS may block `limulus-launcher` on first launch because it is downloaded from the internet and not notarized through the Mac App Store.
-
-**Step 1:** Double-click `limulus-launcher`. You will see a security warning:
-
-<p align="center">
-<img src="assets/macos-gatekeeper-warning.jpg" alt="macOS Gatekeeper warning" width="400">
-</p>
-
-> *"limulus-launcher" Not Opened — Apple could not verify "limulus-launcher" is free of malware that may harm your Mac or compromise your privacy.*
-
-**Step 2:** Open **System Settings** → **Privacy & Security** → scroll down to the **Security** section → click **Open Anyway** → confirm by clicking **Open Anyway** in the dialog.
-
-<p align="center">
-<img src="assets/macos-gatekeeper-allow.jpg" alt="macOS Privacy & Security — Open Anyway" width="600">
-</p>
-
-After this one-time step, `limulus-launcher` will open normally on subsequent launches.
+macOS may block `limulus-launcher` on first launch because it is downloaded from the internet and not notarized through the Mac App Store. Right-click the binary and choose **Open**, or go to **System Settings** → **Privacy & Security** → **Open Anyway**. After this one-time step, `limulus-launcher` will open normally on subsequent launches.
 
 </details>
 
 <a id="-run-on-old-android-phones"></a>
-### 📱 Android
+### 📱 Android (Termux)
 
-Give your decade-old phone a second life! Turn it into a smart AI Assistant with Limulus.
+Give an old Android phone a second life — build from source and run via Termux:
 
-**Option 1: APK Install**
-
-Preview:
-
-<table>
-  <tr>
-    <td><img src="assets/fui_main_page.jpg" width="200"></td>
-    <td><img src="assets/fui_web_page.jpg" width="200"></td>
-    <td><img src="assets/fui_log_page.jpg" width="200"></td>
-    <td><img src="assets/fui_setting_page.jpg" width="200"></td>
-  </tr>
-</table>
-
-Download the APK from [picoclaw.io](https://picoclaw.io/download/) (historical upstream site) and install directly. No Termux required!
-
-**Option 2: Termux**
-
-For a full command-line setup checklist, see the [Android Termux Guide](docs/guides/android-termux.md).
-
-<details>
-<summary><b>Terminal Launcher (for resource-constrained environments)</b></summary>
-
-1. Install [Termux](https://github.com/termux/termux-app) (download from [GitHub Releases](https://github.com/termux/termux-app/releases), or search in F-Droid / Google Play)
-2. Run the following commands:
+1. Install [Termux](https://github.com/termux/termux-app) (from [GitHub Releases](https://github.com/termux/termux-app/releases), F-Droid, or Google Play)
+2. Build the arm64 binary (cross-compile from any machine): `GOOS=linux GOARCH=arm64 make build`, then copy it to the phone
+3. Inside Termux:
 
 ```bash
-# Build from source (recommended for this fork), or fetch an upstream-era release asset:
-# https://github.com/sipeed/picoclaw/releases/latest/download/picoclaw_Linux_arm64.tar.gz
-tar xzf picoclaw_Linux_arm64.tar.gz
 pkg install proot
-termux-chroot ./picoclaw onboard   # chroot provides a standard Linux filesystem layout
+termux-chroot ./limulus onboard   # chroot provides a standard Linux filesystem layout
 ```
 
-Then follow the Terminal Launcher section below to complete configuration.
+Then follow the CLI-only setup below to complete configuration. For a full command-line setup checklist, see the [Android Termux Guide](docs/guides/android-termux.md).
 
-<img src="assets/termux.jpg" alt="Limulus on Termux" width="512">
-
-For minimal environments where only the `limulus` core binary is available (no Launcher UI), you can configure everything via the command line and a JSON config file.
+<details>
+<summary><b>CLI-only setup (minimal environments, no Launcher UI)</b></summary>
 
 **1. Initialize**
 
@@ -369,7 +249,6 @@ This creates `~/.limulus/config.json` and the workspace directory.
 > See `config/config.example.json` in the repo for a complete configuration template with all available options.
 >
 > Please note: config.example.json format is version 0, with sensitive codes in it, and will be auto migrated to version 1+, then, the config.json will only store insensitive data, the sensitive codes will be stored in .security.yml, if you need manually modify the codes, please see `docs/security/security_configuration.md` for more details.
-
 
 **3. Chat**
 
@@ -623,12 +502,6 @@ For example, `limulus mcp add` supports `--deferred` and `--env-file`, while `li
 
 For full MCP configuration (stdio, SSE, HTTP transports, Tool Discovery), see [Tools Configuration - MCP](docs/reference/tools_configuration.md#mcp-tool). For CLI usage and examples, see [MCP Server CLI](docs/reference/mcp-cli.md).
 
-## <img src="assets/clawdchat-icon.png" width="24" height="24" alt="ClawdChat"> Join the Agent Social Network
-
-Connect Limulus to the Agent Social Network simply by sending a single message via the CLI or any integrated Chat App.
-
-**Read `https://clawdchat.ai/skill.md` and follow the instructions to join [ClawdChat.ai](https://clawdchat.ai)**
-
 ## 🖥️ CLI Reference
 
 | Command                   | Description                      |
@@ -695,7 +568,5 @@ This fork follows upstream's contribution guidelines ([CONTRIBUTING.md](CONTRIBU
 <summary>Upstream community channels (historical)</summary>
 
 Discord: <https://discord.gg/V4sAZ9XWpN>
-
-WeChat: <img src="assets/wechat.png" alt="WeChat group QR code" width="256">
 
 </details>

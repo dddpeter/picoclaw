@@ -3,7 +3,7 @@
 
 <h1>Limulus: 基于Go语言的超高效 AI 助手</h1>
 
-<h3>$10 硬件 · 10MB 内存 · 毫秒启动 · 皮皮虾，我们走！</h3>
+<h3>单 Go 二进制的个人 AI 助手</h3>
   <p>
     <img src="https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat&logo=go&logoColor=white" alt="Go">
     <img src="https://img.shields.io/badge/Arch-x86__64%2C%20ARM64%2C%20MIPS%2C%20RISC--V%2C%20LoongArch-blue" alt="Hardware">
@@ -14,7 +14,6 @@
     <a href="https://deepwiki.com/dddpeter/limulus"><img src="https://img.shields.io/badge/Wiki-DeepWiki-FFA500?style=flat&logo=wikipedia&logoColor=white" alt="Wiki"></a>
     <br>
     <a href="https://x.com/SipeedIO"><img src="https://img.shields.io/badge/X_(Twitter)-SipeedIO-black?style=flat&logo=x&logoColor=white" alt="Twitter"></a>
-    <a href="../../assets/wechat.png"><img src="https://img.shields.io/badge/WeChat-Group-41d56b?style=flat&logo=wechat&logoColor=white"></a>
     <a href="https://discord.gg/V4sAZ9XWpN"><img src="https://img.shields.io/badge/Discord-Community-4c60eb?style=flat&logo=discord&logoColor=white" alt="Discord"></a>
   </p>
 
@@ -42,74 +41,38 @@
 
 > **Limulus** 起步于 [sipeed/picoclaw](https://github.com/sipeed/picoclaw) 的个人 fork（上游已停止维护），现独立开发。上游项目由 [矽速科技 (Sipeed)](https://sipeed.com) 发起，完全使用 **Go 语言**从零编写——不是 OpenClaw、NanoBot 或其他项目的分支。
 
-🦐 **Limulus** 是一个受 [NanoBot](https://github.com/HKUDS/nanobot) 启发的超轻量级个人 AI 助手。它采用 **Go 语言** 从零重构，经历了一个"自举"过程——即由 AI Agent 自身驱动了整个架构迁移和代码优化。
-
-⚡️ **极致轻量**：可在 **10 美元** 的硬件上运行，内存占用 **<10MB**。这意味着比 OpenClaw 节省 99% 的内存，比 Mac mini 便宜 98%！
-
-<table align="center">
-<tr align="center">
-<td align="center" valign="top">
-<p align="center">
-<img src="../../assets/limulus_mem.gif" width="360" height="240">
-</p>
-</td>
-<td align="center" valign="top">
-<p align="center">
-<img src="../../assets/licheervnano.png" width="400" height="240">
-</p>
-</td>
-</tr>
-</table>
+**Limulus** 是一个单 Go 二进制的轻量级个人 AI 助手：30+ LLM 提供商、19+ 聊天渠道（Telegram/飞书/Discord 等）、MCP 工具、技能、cron 定时任务与 Web UI 启动器，全部在一个进程里。
 
 > [!CAUTION]
 > **🚨 安全声明**
 >
 > - **无加密货币 (NO CRYPTO):** Limulus **没有** 发行任何官方代币、Token 或虚拟货币。所有在 `pump.fun` 或其他交易平台上的相关声称均为 **诈骗**。
-> - **官方域名:** 唯一的官方网站是 **[picoclaw.io](https://picoclaw.io)**，公司官网是 **[sipeed.com](https://sipeed.com)**。
+> - **唯一仓库:** 本 fork 唯一的仓库是 **[dddpeter/limulus](https://github.com/dddpeter/limulus)**。历史上游站点 [picoclaw.io](https://picoclaw.io) 属于原 [Sipeed](https://sipeed.com) 项目，与本 fork 无关。
 > - **警惕:** 许多 `.ai/.org/.com/.net/...` 后缀的域名被第三方抢注，请勿轻信。
 > - **注意:** Limulus 正在初期的快速功能开发阶段，可能有尚未修复的网络安全问题，在 1.0 正式版发布前，请不要将其部署到生产环境中。
-> - **注意:** Limulus 最近合并了大量 PR，近期版本可能内存占用较大 (10~20MB)，我们将在功能较为收敛后进行资源占用优化。
 
 ## 📢 新闻
 
 2026-12-03 🦈 **项目更名为 limulus！** 上游 sipeed/picoclaw 已停止维护，本 fork 转为唯一开发主线——module 路径、二进制、配置目录（`~/.limulus`）、环境变量（`LIMULUS_*`）与文档全部更名。生产环境（本机网关 + 远端「爱老师」agent）均已运行更名后的构建。
 
-2026-05-11 🛒 **LicheeRV-Claw 已上架淘宝！** 现在可以在 [淘宝](https://item.taobao.com/item.htm?abbucket=20&id=764939520376) 购买 LicheeRV-Claw，更方便地在小型 RISC-V 硬件上体验 Limulus。
-
-<p align="center">
-  <a href="https://item.taobao.com/item.htm?abbucket=20&id=764939520376">
-    <img src="../../assets/licheerv-claw.jpg" alt="LicheeRV-Claw on Taobao" width="520">
-  </a>
-</p>
-
-2026-03-31 📱 **Android 支持！** Limulus 现可在 Android 上运行！APK 下载地址：[picoclaw.io](https://picoclaw.io/download)
-
-2026-03-25 🚀 **v0.2.4 发布！** Agent 架构全面重构（SubTurn、Hook、Steering、EventBus）、微信/企业微信深度集成、安全体系升级（.security.yml、敏感数据过滤）、新增 Provider（AWS Bedrock、Azure、小米 MiMo），以及 35 项 Bug 修复。Limulus 已达 **26K ⭐**！
-
-2026-03-17 🚀 **v0.2.3 发布！** 系统托盘 UI（Windows & Linux）、子 Agent 状态查询 (`spawn_status`)、实验性 Gateway 热重载、Cron 安全门控，以及 2 项安全修复。Limulus 已达 **25K ⭐**！
-
-2026-03-09 🎉 **v0.2.1 — 史上最大更新！** MCP 协议支持、4 个新频道 (Matrix/IRC/WeCom/Discord Proxy)、3 个新 Provider (Kimi/Minimax/Avian)、视觉管线、JSONL 记忆存储、模型路由。
-
-2026-02-28 📦 **v0.2.0** 发布，支持 Docker Compose 和 Web UI 启动器。
-
 <details>
-<summary>更早的新闻...</summary>
+<summary>上游历史新闻...</summary>
 
-2026-02-09 🎉 **Limulus 正式发布！** 仅用 1 天构建，将 AI Agent 带入 $10 硬件与 <10MB 内存的世界。🦐 皮皮虾，我们走！
+2026-05-28 🚀 v0.2.9 — Web UI 管理 MCP 服务器、可配置搜狗搜索、渠道工具反馈动画。
+
+2026-03-31 📱 Android 支持，APK 见 picoclaw.io/download。
+
+2026-03-25 🚀 v0.2.4 — Agent 架构全面重构（SubTurn、Hook、Steering、EventBus）、微信/企业微信集成、新增 AWS Bedrock/Azure/小米 MiMo provider、35 项修复。
+
+2026-03-09 🎉 v0.2.1 — MCP 协议支持、4 个新频道、3 个新 provider、视觉管线、JSONL 记忆、模型路由。
+
+2026-02-09 🎉 Picoclaw 发布——1 天构建，面向低端硬件与极小内存的 AI Agent。
 
 </details>
 
 ## ✨ 特性
 
-🪶 **超轻量级**: 核心功能内存占用 <10MB — 比 OpenClaw 小 99%。*
-
-💰 **极低成本**: 高效到足以在 $10 的硬件上运行 — 比 Mac mini 便宜 98%。
-
-⚡️ **闪电启动**: 启动速度快 400 倍，即使在 0.6GHz 单核处理器上也能在 1 秒内启动。
-
-🌍 **真正可移植**: 跨 RISC-V、ARM、MIPS 和 x86 架构的单二进制文件，一键运行！
-
-🤖 **AI 自举**: 纯 Go 语言原生实现 — 95% 的核心代码由 Agent 生成，并经由"人机回环"微调。
+🤖 **个人 AI 助手**：多轮对话 + 记忆、人设文件（`AGENT.md`/`SOUL.md`）、工作区文件访问。
 
 🔌 **MCP 支持**: 原生 [Model Context Protocol](https://modelcontextprotocol.io/) 集成 — 连接任意 MCP 服务器扩展 Agent 能力。
 
@@ -117,70 +80,19 @@
 
 🧠 **智能路由**: 基于规则的模型路由 — 简单查询走轻量模型，节省 API 成本。
 
-_*近期版本因快速合并 PR 可能占用 10–20MB，资源优化已列入计划。启动速度对比基于 0.8GHz 单核实测（见下方对比表）。_
+📱 **跨平台**：单 Go 二进制覆盖 linux/amd64、linux/arm64、macOS、Windows 与 Android（Termux）；RISC-V/ARM/MIPS 可经 Go 工具链构建。
 
-<div align="center">
+🌍 **19+ 聊天渠道**：Telegram、飞书、Discord、Slack、企业微信、QQ、Matrix 等（见 [渠道](#-频道聊天应用)）。
 
-|                                | OpenClaw      | NanoBot                  | **Limulus**                           |
-| ------------------------------ | ------------- | ------------------------ | -------------------------------------- |
-| **语言**                       | TypeScript    | Python                   | **Go**                                 |
-| **RAM**                        | >1GB          | >100MB                   | **< 10MB***                            |
-| **启动时间**</br>(0.8GHz core) | >500s         | >30s                     | **<1s**                                |
-| **成本**                       | Mac Mini $599 | 大多数 Linux 开发板 ~$50 | **任意 Linux 开发板**</br>**低至 $10** |
+⏰ **Cron 与提醒**：定时任务、一次性提醒、心跳任务——聊天或 CLI 皆可。
 
-<img src="../../assets/compare.jpg" alt="Limulus" width="512">
-
-</div>
-
-> 📋 **[硬件兼容列表](../guides/hardware-compatibility.zh.md)** — 查看所有已测试的板卡，从 $5 RISC-V 到树莓派到安卓手机。你的板卡没在列表中？欢迎提交 PR！
-
-<p align="center">
-<img src="../../assets/hardware-banner.jpg" alt="Limulus Hardware Compatibility" width="100%">
-</p>
-
-## 🦾 演示
-
-### 🛠️ 标准助手工作流
-
-<table align="center">
-<tr align="center">
-<th><p align="center">🧩 全栈工程师模式</p></th>
-<th><p align="center">🗂️ 日志与规划管理</p></th>
-<th><p align="center">🔎 网络搜索与学习</p></th>
-</tr>
-<tr>
-<td align="center"><p align="center"><img src="../../assets/limulus_code.gif" width="240" height="180"></p></td>
-<td align="center"><p align="center"><img src="../../assets/limulus_memory.gif" width="240" height="180"></p></td>
-<td align="center"><p align="center"><img src="../../assets/limulus_search.gif" width="240" height="180"></p></td>
-</tr>
-<tr>
-<td align="center">开发 • 部署 • 扩展</td>
-<td align="center">日程 • 自动化 • 记忆</td>
-<td align="center">发现 • 洞察 • 趋势</td>
-</tr>
-</table>
-
-### 🐜 创新的低占用部署
-
-Limulus 几乎可以部署在任何 Linux 设备上！
-
-- $9.9 [LicheeRV-Nano](https://item.taobao.com/item.htm?id=764939520376) E(网口) 或 W(WiFi6) 版本，用于极简家庭助手
-- $30~50 [NanoKVM](https://item.taobao.com/item.htm?id=811206560480)，或 $100 [NanoKVM-Pro](https://item.taobao.com/item.htm?id=994419942411)，用于自动化服务器运维
-- $50 [MaixCAM](https://item.taobao.com/item.htm?id=784724795837) 或 $100 [MaixCAM2](https://item.taobao.com/item.htm?id=1050380368975)，用于智能监控
-
-<https://private-user-images.githubusercontent.com/83055338/547056448-e7b031ff-d6f5-4468-bcca-5726b6fecb5c.mp4>
-
-🌟 更多部署案例敬请期待！
+🔒 **安全护栏**：exec 拦截规则、系统目录保护、工具输出 API key 掩码、按会话审批门禁。
 
 ## 📦 安装
 
-### 从 picoclaw.io 下载（推荐）
-
-访问 **[picoclaw.io](https://picoclaw.io)** — 官网自动检测你的平台，提供一键下载，无需手动选择架构。
-
 ### 下载预编译二进制文件
 
-也可以从 [GitHub Releases](https://github.com/dddpeter/limulus/releases) 页面手动下载对应平台的二进制文件。
+从 [GitHub Releases](https://github.com/dddpeter/limulus/releases) 页面手动下载对应平台的二进制文件。
 
 ### 从源码构建（开发用）
 
@@ -239,10 +151,6 @@ limulus-launcher
 > limulus-launcher -public
 > ```
 
-<p align="center">
-<img src="../../assets/launcher-webui.jpg" alt="WebUI Launcher" width="600">
-</p>
-
 **开始使用：**
 
 打开 WebUI，然后：**1)** 配置 Provider（填入 LLM API Key）-> **2)** 配置 Channel（如 Telegram）-> **3)** 启动 Gateway -> **4)** 开始聊天！
@@ -293,17 +201,9 @@ macOS 可能会在首次启动时拦截 `limulus-launcher`，因为它从互联�
 
 **第一步：** 双击 `limulus-launcher`，会出现安全警告：
 
-<p align="center">
-<img src="../../assets/macos-gatekeeper-warning.jpg" alt="macOS Gatekeeper 警告" width="400">
-</p>
-
 > *"limulus-launcher" 无法打开 — Apple 无法验证 "limulus-launcher" 不含可能损害 Mac 或危及隐私的恶意软件。*
 
 **第二步：** 打开**系统设置** → **隐私与安全性** → 向下滚动找到**安全性**部分 → 点击**仍要打开** → 在弹窗中再次点击**打开**。
-
-<p align="center">
-<img src="../../assets/macos-gatekeeper-allow.jpg" alt="macOS 隐私与安全性 — 仍要打开" width="600">
-</p>
 
 完成这一次操作后，后续启动 `limulus-launcher` 将不再弹出警告。
 
@@ -314,40 +214,18 @@ macOS 可能会在首次启动时拦截 `limulus-launcher`，因为它从互联�
 
 让你十年前的旧手机焕发新生！将它变成你的 AI 助手。
 
-**方式一：APK 安装**
-
-预览：
-
-<table>
-  <tr>
-    <td><img src="../../assets/fui_main_page.jpg" width="200"></td>
-    <td><img src="../../assets/fui_web_page.jpg" width="200"></td>
-    <td><img src="../../assets/fui_log_page.jpg" width="200"></td>
-    <td><img src="../../assets/fui_setting_page.jpg" width="200"></td>
-  </tr>
-</table>
-
-从 [picoclaw.io](https://picoclaw.io/download/) 下载 APK 并直接安装，无需 Termux！
-
-**方式二：Termux**
-
-<details>
-<summary><b>Terminal Launcher（适用于资源受限环境）</b></summary>
+通过 Termux 从源码构建运行：
 
 1. 安装 [Termux](https://github.com/termux/termux-app)（可从 [GitHub Releases](https://github.com/termux/termux-app/releases) 下载，或在 F-Droid / Google Play 中搜索）
-2. 执行以下命令：
+2. 交叉编译 arm64 二进制（任意机器上）：`GOOS=linux GOARCH=arm64 make build`，然后将二进制传到手机
+3. 在 Termux 中：
 
 ```bash
-# 从 Release 页面下载最新版本
-wget https://github.com/dddpeter/limulus/releases/latest/download/limulus_Linux_arm64.tar.gz
-tar xzf limulus_Linux_arm64.tar.gz
 pkg install proot
 termux-chroot ./limulus onboard   # chroot 提供标准 Linux 文件系统布局
 ```
 
 然后跟随下面的"Terminal Launcher"章节继续配置。
-
-<img src="../../assets/termux.jpg" alt="Limulus on Termux" width="512">
 
 对于只有 `limulus` 核心二进制文件的极简环境（无 Launcher UI），可通过命令行和 JSON 配置文件完成所有配置。
 
@@ -568,12 +446,6 @@ Limulus 原生支持 [MCP](https://modelcontextprotocol.io/) — 连接任意 MC
 
 完整 MCP 配置（stdio、SSE、HTTP 传输、Tool Discovery）请参阅 [工具配置 - MCP](../reference/tools_configuration.zh.md#mcp-tool)。
 
-## <img src="../../assets/clawdchat-icon.png" width="24" height="24" alt="ClawdChat"> 加入 Agent 社交网络
-
-通过 CLI 或任何已集成的聊天应用发送一条消息，即可将 Limulus 连接到 Agent 社交网络。
-
-**阅读 `https://clawdchat.ai/skill.md` 并按照说明加入 [ClawdChat.ai](https://clawdchat.ai)**
-
 ## 🖥️ CLI 命令行参考
 
 | 命令                       | 说明                   |
@@ -619,19 +491,16 @@ Limulus 通过 `cron` 工具支持定时提醒和重复任务：
 | 🔀 [SubTurn](../architecture/subturn.md) | 子 Agent 协调、并发控制、生命周期管理 |
 | 🐛 [疑难解答](../operations/troubleshooting.zh.md) | 常见问题与解决方案 |
 | 🔧 [工具配置](../reference/tools_configuration.zh.md) | 工具启用/禁用、执行策略、MCP、Skills |
-| 📋 [硬件兼容列表](../guides/hardware-compatibility.zh.md) | 已测试板卡、最低要求 |
 
 ## 🤝 贡献与路线图
 
 欢迎提交 PR！代码库刻意保持小巧和可读。🤗
 
-查看完整的 [社区路线图](https://github.com/dddpeter/limulus/issues/988) 和 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
+本 fork 沿用上游的贡献指南（[CONTRIBUTING.md](../../CONTRIBUTING.md)）与历史 [ROADMAP](../../ROADMAP.md)；日常方向由部署需求驱动（见 [fork-overview](../design/fork-overview.zh.md)）。
 
-开发者群组正在组建中，入群门槛：至少合并过 1 个 PR。
-
-用户群组：
+<details>
+<summary>上游社区渠道（历史）</summary>
 
 Discord: <https://discord.gg/V4sAZ9XWpN>
 
-WeChat:
-<img src="../../assets/wechat.png" alt="WeChat group QR code" width="512">
+</details>

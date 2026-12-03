@@ -456,7 +456,3 @@ limulus agent -m "Hello"
 | **ModelScope**   | Free: 2000 requests/day  | Inference (Qwen, GLM, DeepSeek, etc.) |
 
 ---
-
-<div align="center">
-  <img src="../../assets/logo.jpg" alt="Limulus Meme" width="512">
-</div>
