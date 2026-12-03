@@ -14,9 +14,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/channels"
-	"github.com/sipeed/picoclaw/pkg/media"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/channels"
+	"github.com/dddpeter/limulus/pkg/media"
 )
 
 func newMediaTestChannel(t *testing.T) *FeishuChannel {

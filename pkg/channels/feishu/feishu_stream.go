@@ -1,6 +1,6 @@
 //go:build amd64 || arm64 || riscv64 || mips64 || ppc64
 
-// PicoClaw - Ultra-lightweight AI agent
+// Limulus - Ultra-lightweight AI agent
 
 package feishu
 
@@ -16,11 +16,11 @@ import (
 	"github.com/larksuite/oapi-sdk-go/v3/event/dispatcher/callback"
 	larkcardkit "github.com/larksuite/oapi-sdk-go/v3/service/cardkit/v1"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/channels"
-	"github.com/sipeed/picoclaw/pkg/identity"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/channels"
+	"github.com/dddpeter/limulus/pkg/identity"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/providers"
 )
 
 // Streaming throttles. The answer element uses Feishu's native typewriter

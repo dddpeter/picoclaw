@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 // TestAppendToolStepEmitsActivityFrames: each tool START becomes one
@@ -75,9 +75,17 @@ func TestRedactActivityBrief(t *testing.T) {
 		in   string
 		want []string // substrings that must NOT appear
 	}{
-		{"token assignment", `{"command":"curl -H Authorization: Bearer sk-abcdefghijklmnop1234 https://x"}`, []string{"sk-abcdefghijklmnop"}},
+		{
+			"token assignment",
+			`{"command":"curl -H Authorization: Bearer sk-abcdefghijklmnop1234 https://x"}`,
+			[]string{"sk-abcdefghijklmnop"},
+		},
 		{"api key json", `{"command":"./run.sh --api-key=supersecretvalue99"}`, []string{"supersecretvalue99"}},
-		{"ghp token", `{"command":"git push https://ghp_abcdefghijklmnopqrstuvwxyz012345@x"}`, []string{"ghp_abcdefghijklmnopqrstuvwxyz"}},
+		{
+			"ghp token",
+			`{"command":"git push https://ghp_abcdefghijklmnopqrstuvwxyz012345@x"}`,
+			[]string{"ghp_abcdefghijklmnopqrstuvwxyz"},
+		},
 	}
 	for _, tc := range cases {
 		got := RedactActivityBrief(tc.in, "tool")

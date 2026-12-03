@@ -9,7 +9,7 @@ import (
 // derived ~/.agents/skills root never picks up the developer's real cross-tool
 // skills: those would leak into every ListSkills assertion in this package.
 func TestMain(m *testing.M) {
-	home, err := os.MkdirTemp("", "picoclaw-skills-home-")
+	home, err := os.MkdirTemp("", "limulus-skills-home-")
 	if err != nil {
 		panic(err)
 	}

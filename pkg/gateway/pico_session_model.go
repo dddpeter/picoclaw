@@ -4,8 +4,8 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/sipeed/picoclaw/pkg/agent"
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/agent"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 // picoSessionModelController adapts the agent loop to the pico channel's

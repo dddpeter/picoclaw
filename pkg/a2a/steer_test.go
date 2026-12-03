@@ -36,7 +36,10 @@ func (r *recordingSteer) count() int {
 }
 
 func steerBody(text string) string {
-	return fmt.Sprintf(`{"jsonrpc":"2.0","id":9,"method":"message/steer","params":{"message":{"role":"user","parts":[{"kind":"text","text":%q}],"messageId":"s1","contextId":"ctx-steer"}}}`, text)
+	return fmt.Sprintf(
+		`{"jsonrpc":"2.0","id":9,"method":"message/steer","params":{"message":{"role":"user","parts":[{"kind":"text","text":%q}],"messageId":"s1","contextId":"ctx-steer"}}}`,
+		text,
+	)
 }
 
 // decodeSteerResult extracts the JSON-RPC reply: (errorView, accepted).
@@ -123,7 +126,11 @@ func TestMessageSteerDoesNotBlockOnGate(t *testing.T) {
 	sendDone := make(chan struct{})
 	go func() {
 		defer close(sendDone)
-		postSend(t, h, `{"jsonrpc":"2.0","id":1,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"长回合"}],"messageId":"busy1","contextId":"ctx-busy"}}}`)
+		postSend(
+			t,
+			h,
+			`{"jsonrpc":"2.0","id":1,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"长回合"}],"messageId":"busy1","contextId":"ctx-busy"}}}`,
+		)
 	}()
 	time.Sleep(150 * time.Millisecond) // let message/send take the context lock
 

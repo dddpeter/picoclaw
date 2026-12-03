@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 func greyLine(text string) string {

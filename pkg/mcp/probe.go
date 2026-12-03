@@ -6,7 +6,7 @@ import (
 
 	mcp "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 // ProbeResult reports the outcome of a one-shot MCP server connectivity probe.

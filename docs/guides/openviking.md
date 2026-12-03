@@ -1,6 +1,6 @@
 # OpenViking 共享记忆接入
 
-[OpenViking](https://github.com/volcengine/OpenViking) 是火山引擎开源的 agent 上下文数据库：把记忆、资源、技能组织成 `viking://` 文件系统，支持语义检索，会话提交后异步萃取长期记忆。多个 picoclaw 实例连同一个 OpenViking 服务即共享记忆。
+[OpenViking](https://github.com/volcengine/OpenViking) 是火山引擎开源的 agent 上下文数据库：把记忆、资源、技能组织成 `viking://` 文件系统，支持语义检索，会话提交后异步萃取长期记忆。多个 limulus 实例连同一个 OpenViking 服务即共享记忆。
 
 ## 阶段 0：MCP 接入（零代码）
 
@@ -15,7 +15,7 @@ openviking-server          # 启动，默认提供 /mcp 端点
 
 也可用 Docker / Helm 自部署，或使用火山云托管版。
 
-### 2. 配置 picoclaw
+### 2. 配置 limulus
 
 OpenViking 的 MCP 端点是标准 streamable HTTP，在配置中加入：
 
@@ -40,11 +40,11 @@ OpenViking 的 MCP 端点是标准 streamable HTTP，在配置中加入：
 
 重启后模型即获得 `mcp_openviking_*` 工具（search / read / ls / store 等），可以直接读写共享记忆。这些调用会以 🔵 蓝色 MCP 标识显示在飞书过程面板里。
 
-> 注意：OpenViking 为 AGPLv3 许可。通过网络（MCP/HTTP）与之交互不影响 picoclaw 的 MIT 许可，但不要把 OpenViking 的代码复制进本仓库。
+> 注意：OpenViking 为 AGPLv3 许可。通过网络（MCP/HTTP）与之交互不影响 limulus 的 MIT 许可，但不要把 OpenViking 的代码复制进本仓库。
 
 ## 阶段 1：自动召回注入
 
-阶段 0 的局限是召回靠模型自觉调工具。开启自动召回后，每轮开始时 picoclaw 会用用户消息作为查询调用 OpenViking 的 `search` 工具，把命中的共享记忆注入系统提示词的 memory 槽位：
+阶段 0 的局限是召回靠模型自觉调工具。开启自动召回后，每轮开始时 limulus 会用用户消息作为查询调用 OpenViking 的 `search` 工具，把命中的共享记忆注入系统提示词的 memory 槽位：
 
 ```json
 {
@@ -105,7 +105,7 @@ OpenViking 的 MCP 端点是标准 streamable HTTP，在配置中加入：
 
 ## 多实例共享
 
-两台机器上的 picoclaw 连同一个 OpenViking 服务、使用同一用户命名空间即可共享记忆：A 实例提交的会话被萃取成长期记忆后，B 实例的召回查询即可命中。
+两台机器上的 limulus 连同一个 OpenViking 服务、使用同一用户命名空间即可共享记忆：A 实例提交的会话被萃取成长期记忆后，B 实例的召回查询即可命中。
 
 ## 参考
 

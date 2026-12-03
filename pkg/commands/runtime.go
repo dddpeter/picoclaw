@@ -3,9 +3,9 @@ package commands
 import (
 	"context"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/cron"
-	"github.com/sipeed/picoclaw/pkg/evolution"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/cron"
+	"github.com/dddpeter/limulus/pkg/evolution"
 )
 
 type MCPServerInfo struct {

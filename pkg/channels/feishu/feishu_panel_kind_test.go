@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 func TestBuildFeishuPanelSkillAndMCPSteps(t *testing.T) {
@@ -16,7 +16,7 @@ func TestBuildFeishuPanelSkillAndMCPSteps(t *testing.T) {
 		},
 		Tools: []bus.ToolStep{
 			{Tool: "pdf-reader, web-lookup", Kind: bus.ToolStepKindSkill},
-			{Tool: "web_search", Args: `{"q":"picoclaw"}`, Result: "3 results", Duration: time.Second},
+			{Tool: "web_search", Args: `{"q":"limulus"}`, Result: "3 results", Duration: time.Second},
 			{
 				Tool:     "mcp_fetch_search",
 				Args:     `{"url":"https://example.com"}`,

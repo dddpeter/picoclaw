@@ -1,4 +1,4 @@
-// PicoClaw - Ultra-lightweight personal AI agent
+// Limulus - Ultra-lightweight personal AI agent
 
 package agent
 
@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/constants"
-	runtimeevents "github.com/sipeed/picoclaw/pkg/events"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/providers"
-	"github.com/sipeed/picoclaw/pkg/providers/common"
+	"github.com/dddpeter/limulus/pkg/constants"
+	runtimeevents "github.com/dddpeter/limulus/pkg/events"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/providers/common"
 )
 
 // truncatedAnswerNote is appended to a direct answer whose finish_reason is

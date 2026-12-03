@@ -84,7 +84,7 @@ func TestRenderPromptPartsLegacy_UsesLayerAndSlotOrder(t *testing.T) {
 }
 
 func TestBuildMessagesFromPrompt_IncludesSystemPromptOverlay(t *testing.T) {
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	cb := NewContextBuilder(t.TempDir())
 
 	messages := cb.BuildMessagesFromPrompt(PromptBuildRequest{
@@ -109,7 +109,7 @@ func TestBuildMessagesFromPrompt_IncludesSystemPromptOverlay(t *testing.T) {
 }
 
 func TestBuildMessagesFromPrompt_AttachesInternalPromptMetadata(t *testing.T) {
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	cb := NewContextBuilder(t.TempDir())
 
 	messages := cb.BuildMessagesFromPrompt(PromptBuildRequest{
@@ -171,7 +171,7 @@ func TestBuildMessagesFromPrompt_AttachesInternalPromptMetadata(t *testing.T) {
 }
 
 func TestContextBuilder_CollectsToolDiscoveryContributor(t *testing.T) {
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	cb := NewContextBuilder(t.TempDir()).WithToolDiscovery(true, false)
 
 	messages := cb.BuildMessagesFromPrompt(PromptBuildRequest{CurrentMessage: "hello"})
@@ -198,7 +198,7 @@ func TestContextBuilder_CollectsToolDiscoveryContributor(t *testing.T) {
 }
 
 func TestContextBuilder_SuppressesToolDiscoveryContributorWhenToolsUnavailable(t *testing.T) {
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	cb := NewContextBuilder(t.TempDir()).WithToolDiscovery(true, false)
 
 	messages := cb.BuildMessagesFromPrompt(PromptBuildRequest{
@@ -218,7 +218,7 @@ func TestContextBuilder_SuppressesToolDiscoveryContributorWhenToolsUnavailable(t
 
 func TestContextBuilder_SuppressesToolReferencesWhenToolsUnavailable(t *testing.T) {
 	workspace := t.TempDir()
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	writeTurnProfileSkill(
 		t,
 		workspace,
@@ -244,7 +244,7 @@ func TestContextBuilder_SuppressesToolReferencesWhenToolsUnavailable(t *testing.
 
 func TestContextBuilder_CustomToolAllowListSuppressesReadFileSkillInstruction(t *testing.T) {
 	workspace := t.TempDir()
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	writeTurnProfileSkill(
 		t,
 		workspace,
@@ -267,7 +267,7 @@ func TestContextBuilder_CustomToolAllowListSuppressesReadFileSkillInstruction(t 
 }
 
 func TestContextBuilder_CollectsMCPServerContributor(t *testing.T) {
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	cb := NewContextBuilder(t.TempDir())
 	err := cb.RegisterPromptContributor(mcpServerPromptContributor{
 		serverName: "GitHub Server",
@@ -302,7 +302,7 @@ func TestContextBuilder_CollectsMCPServerContributor(t *testing.T) {
 }
 
 func TestContextBuilder_SuppressesMCPServerContributorWhenToolsUnavailable(t *testing.T) {
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	cb := NewContextBuilder(t.TempDir())
 	err := cb.RegisterPromptContributor(mcpServerPromptContributor{
 		serverName: "GitHub Server",
@@ -330,7 +330,7 @@ func TestContextBuilder_SuppressesMCPServerContributorWhenToolsUnavailable(t *te
 }
 
 func TestContextBuilder_SuppressesAgentDiscoveryContributorWhenToolsUnavailable(t *testing.T) {
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	cb := NewContextBuilder(t.TempDir()).WithAgentDiscovery(
 		"main",
 		func(agentID string) []AgentDescriptor {
@@ -359,7 +359,7 @@ func TestContextBuilder_SuppressesAgentDiscoveryContributorWhenToolsUnavailable(
 }
 
 func TestContextBuilder_CustomToolAllowListSuppressesUnallowedToolContributors(t *testing.T) {
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	cb := NewContextBuilder(t.TempDir()).
 		WithToolDiscovery(true, true).
 		WithAgentDiscovery(
@@ -420,7 +420,7 @@ func (c testPromptContributor) ContributePrompt(_ context.Context, _ PromptBuild
 }
 
 func TestContextBuilder_CollectsRegisteredPromptContributors(t *testing.T) {
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	cb := NewContextBuilder(t.TempDir())
 
 	sourceID := PromptSourceID("test:contributor")

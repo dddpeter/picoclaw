@@ -1,9 +1,9 @@
-// turn 聚合层：把 picoclaw 扁平的 ChatMessage[]（一个逻辑回合被拆成
+// turn 聚合层：把 limulus 扁平的 ChatMessage[]（一个逻辑回合被拆成
 // thought / tool_calls / normal 多条消息）归并成 pi-web-ui 的「turn」视图
 // 模型 —— 一条用户消息 + 一张助手卡（blocks[]）。
 // 设计依据：docs/design/web-chat-pi-rendering.zh.md §8（纯前端推导，零后端改动）。
 //
-// 工具状态机（picoclaw 协议无服务端工具状态事件，由时序推导）：
+// 工具状态机（limulus 协议无服务端工具状态事件，由时序推导）：
 //   running      = 无反馈且 turn 仍在流式（isTyping）；
 //   waitingModel = 反馈已到且 turn 仍在流式 —— 对应 pi-web-ui 的 tool_status
 //                  阶段（表已出、模型还在消化），卡头显示耗时；
@@ -124,7 +124,7 @@ export interface BuildTurnsOptions {
 }
 
 /**
- * 工具反馈到达时刻的客户端观测注册表。picoclaw 的 message.update 就地更新
+ * 工具反馈到达时刻的客户端观测注册表。limulus 的 message.update 就地更新
  * 反馈且不改消息时间戳，服务器也不给反馈时刻 —— 只能在渲染时观测。
  * 仅用于 waitingModel 阶段的耗时显示（只存在于流式中的 turn），历史会话
  * （turn 一律 done）完全不依赖它。

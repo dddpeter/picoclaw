@@ -588,7 +588,7 @@ turn-llm-failure-resilience §3.1、飞书卡片评审 §6）：
 通道注入当前 turn 的结构方案；两者都涉及异步结果投递语义与 cron
 ProcessDirect 的交互，不宜顺手改。
 
-## 9. 活体验证（2026-10-04，本机安装版 D:\apps\PicoClaw）
+## 9. 活体验证（2026-10-04，本机安装版 D:\apps\Limulus）
 
 构建 `v0.4.0-106-gb3dab79e-dirty` 装入本机并启动后，对可在本机验证的 6 项
 修复做了端到端测试（其余项依赖外部渠道/网络黑洞/竞态时序，由单测覆盖）：
@@ -603,4 +603,4 @@ ProcessDirect 的交互，不宜顺手改。
 | T4 | agent 对话驱动 exec：background 运行双流命令 → poll → read | ✅ 会话到达 done，read 同时拿到 `stdout-line` 与 `stderr-line` |
 
 测试任务/会话已清理（6 个 bugfix-* cron 任务全数移除）。另外：本批改动已被
-本机 picoclaw agent 自查后提交为 `58a2244e`（fix: whole-repo bug sweep）。
+本机 limulus agent 自查后提交为 `58a2244e`（fix: whole-repo bug sweep）。

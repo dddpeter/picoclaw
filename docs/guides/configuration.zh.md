@@ -4,31 +4,31 @@
 
 ## ⚙️ 配置详解
 
-配置文件路径: `~/.picoclaw/config.json`
+配置文件路径: `~/.limulus/config.json`
 
 ### 环境变量
 
-你可以使用环境变量覆盖默认路径。这对于便携安装、容器化部署或将 picoclaw 作为系统服务运行非常有用。这些变量是独立的，控制不同的路径。
+你可以使用环境变量覆盖默认路径。这对于便携安装、容器化部署或将 limulus 作为系统服务运行非常有用。这些变量是独立的，控制不同的路径。
 
 | 变量              | 描述                                                                                                                             | 默认路径                  |
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------|---------------------------|
-| `PICOCLAW_CONFIG` | 覆盖配置文件的路径。这直接告诉 picoclaw 加载哪个 `config.json`，忽略所有其他位置。 | `~/.picoclaw/config.json` |
-| `PICOCLAW_HOME`   | 覆盖 picoclaw 数据根目录。这会更改 `workspace` 和其他数据目录的默认位置。          | `~/.picoclaw`             |
+| `LIMULUS_CONFIG` | 覆盖配置文件的路径。这直接告诉 limulus 加载哪个 `config.json`，忽略所有其他位置。 | `~/.limulus/config.json` |
+| `LIMULUS_HOME`   | 覆盖 limulus 数据根目录。这会更改 `workspace` 和其他数据目录的默认位置。          | `~/.limulus`             |
 
 **示例：**
 
 ```bash
-# 使用特定的配置文件运行 picoclaw
+# 使用特定的配置文件运行 limulus
 # 工作区路径将从该配置文件中读取
-PICOCLAW_CONFIG=/etc/picoclaw/production.json picoclaw gateway
+LIMULUS_CONFIG=/etc/limulus/production.json limulus gateway
 
-# 在 /opt/picoclaw 中存储所有数据运行 picoclaw
-# 配置将从默认的 ~/.picoclaw/config.json 加载
-# 工作区将在 /opt/picoclaw/workspace 创建
-PICOCLAW_HOME=/opt/picoclaw picoclaw agent
+# 在 /opt/limulus 中存储所有数据运行 limulus
+# 配置将从默认的 ~/.limulus/config.json 加载
+# 工作区将在 /opt/limulus/workspace 创建
+LIMULUS_HOME=/opt/limulus limulus agent
 
 # 同时使用两者进行完全自定义设置
-PICOCLAW_HOME=/srv/picoclaw PICOCLAW_CONFIG=/srv/picoclaw/main.json picoclaw gateway
+LIMULUS_HOME=/srv/limulus LIMULUS_CONFIG=/srv/limulus/main.json limulus gateway
 ```
 
 ### 配置加载的宽松/严格边界
@@ -59,14 +59,14 @@ PICOCLAW_HOME=/srv/picoclaw PICOCLAW_CONFIG=/srv/picoclaw/main.json picoclaw gat
 
 默认值为 `warn`。支持的值：`debug`、`info`、`warn`、`error`、`fatal`。
 
-也可通过环境变量覆盖：`PICOCLAW_LOG_LEVEL=info`
+也可通过环境变量覆盖：`LIMULUS_LOG_LEVEL=info`
 
 ### 工作区布局 (Workspace Layout)
 
-PicoClaw 将数据存储在您配置的工作区中（默认：`~/.picoclaw/workspace`）：
+Limulus 将数据存储在您配置的工作区中（默认：`~/.limulus/workspace`）：
 
 ```
-~/.picoclaw/workspace/
+~/.limulus/workspace/
 ├── sessions/          # 对话会话和历史
 ├── memory/           # 长期记忆 (MEMORY.md)
 ├── state/            # 持久化状态 (最后一次频道等)
@@ -87,7 +87,7 @@ PicoClaw 将数据存储在您配置的工作区中（默认：`~/.picoclaw/work
 
 ### Agent 自进化
 
-`evolution` 配置块控制 PicoClaw 的自进化运行时。启用后，Agent 会把已完成的回合记录为学习记录。在更高模式下，它可以聚类重复出现的成功模式、生成技能草稿，并可选择把已接受的草稿应用到工作区技能中。
+`evolution` 配置块控制 Limulus 的自进化运行时。启用后，Agent 会把已完成的回合记录为学习记录。在更高模式下，它可以聚类重复出现的成功模式、生成技能草稿，并可选择把已接受的草稿应用到工作区技能中。
 
 ```json
 {
@@ -118,13 +118,13 @@ PicoClaw 将数据存储在您配置的工作区中（默认：`~/.picoclaw/work
 
 ### 请求上下文策略
 
-`turn_profile` 是 `agents.defaults.turn_profile` 下的可选请求上下文策略，用来控制每个新回合是否带入历史、系统提示、技能提示，以及允许调用哪些工具。不写该配置或设置 `"enabled": false` 时，PicoClaw 完全保持原逻辑；设置 `"enabled": true` 后，下面的策略会应用到每个新回合。
+`turn_profile` 是 `agents.defaults.turn_profile` 下的可选请求上下文策略，用来控制每个新回合是否带入历史、系统提示、技能提示，以及允许调用哪些工具。不写该配置或设置 `"enabled": false` 时，Limulus 完全保持原逻辑；设置 `"enabled": true` 后，下面的策略会应用到每个新回合。
 
 所有块都使用同一组 `mode`：
 
 | Mode | 含义 |
 | --- | --- |
-| `default` | 保持 PicoClaw 原逻辑。块缺失或 `mode` 缺失都按 `default` 处理。 |
+| `default` | 保持 Limulus 原逻辑。块缺失或 `mode` 缺失都按 `default` 处理。 |
 | `off` | 关闭该块。 |
 | `custom` | 使用允许列表。本版本仅支持 `skills` 和 `tools`，在 `history` 或 `system_prompt` 中使用会触发配置校验错误。 |
 
@@ -133,11 +133,11 @@ PicoClaw 将数据存储在您配置的工作区中（默认：`~/.picoclaw/work
 | 块 | 控制内容 |
 | --- | --- |
 | `history` | 是否读取历史和摘要、写入用户/助手/工具消息、写入 context manager，以及是否压缩或总结本轮会话。 |
-| `system_prompt` | 是否注入 PicoClaw 默认身份、工作区指令、记忆、运行时上下文和摘要。关闭后仍可使用外部传入的 system prompt。 |
+| `system_prompt` | 是否注入 Limulus 默认身份、工作区指令、记忆、运行时上下文和摘要。关闭后仍可使用外部传入的 system prompt。 |
 | `skills` | 是否加载技能目录和 active skill 提示。`custom.allow` 只保留列出的技能名。 |
 | `tools` | 暴露给模型并允许执行的工具。`custom.allow` 只保留已注册且列出的工具名。 |
 
-当 `system_prompt.mode` 为 `off`、工具仍可见且没有外部 system prompt 时，PicoClaw 会复用现有的工具使用规则作为最小兜底提示。如果 `tools.mode` 为 `off`，则不会添加兜底提示。
+当 `system_prompt.mode` 为 `off`、工具仍可见且没有外部 system prompt 时，Limulus 会复用现有的工具使用规则作为最小兜底提示。如果 `tools.mode` 为 `off`，则不会添加兜底提示。
 
 只保留 Web 工具的干净上下文示例：
 
@@ -162,13 +162,13 @@ PicoClaw 将数据存储在您配置的工作区中（默认：`~/.picoclaw/work
 
 ### Web 启动器控制台
 
-用 **picoclaw-launcher** 打开浏览器控制台前需要先使用密码登录。首次启动时打开 `/launcher-setup` 创建 dashboard 登录密码；后续手动登录使用 `/launcher-login`。
+用 **limulus-launcher** 打开浏览器控制台前需要先使用密码登录。首次启动时打开 `/launcher-setup` 创建 dashboard 登录密码；后续手动登录使用 `/launcher-login`。
 
-- **配置文件**：与 `config.json` 同一目录（若设置了 `PICOCLAW_CONFIG`，则与它所指的文件同目录）。启动器专用文件名为 `launcher-config.json`。
+- **配置文件**：与 `config.json` 同一目录（若设置了 `LIMULUS_CONFIG`，则与它所指的文件同目录）。启动器专用文件名为 `launcher-config.json`。
 - **密码存储**：支持的平台会把 bcrypt 后的密码哈希存入 `launcher-auth.db`。如果当前平台不支持 SQLite 密码存储，则把 bcrypt 哈希存入 `launcher-config.json`。
 - **旧配置迁移**：旧版 `launcher_token` 会一次性迁移为密码登录，并从保存后的 launcher 配置中移除。
 - **本地自动登录**：launcher 启动后自动打开本地浏览器时，会使用仅允许 loopback 访问的一次性引导入口自动设置会话 Cookie。
-- **不再支持的鉴权方式**：不再支持 URL token 登录（`?token=...`）、`PICOCLAW_LAUNCHER_TOKEN` 和 `Authorization: Bearer` dashboard 鉴权。
+- **不再支持的鉴权方式**：不再支持 URL token 登录（`?token=...`）、`LIMULUS_LAUNCHER_TOKEN` 和 `Authorization: Bearer` dashboard 鉴权。
 - **退出登录**：应使用 **`POST /api/auth/logout`**，且请求头为 **`Content-Type: application/json`**（请求体可为 `{}`），勿使用可被第三方页面触发的 GET 链接登出。
 - **暴力尝试**：`POST /api/auth/login` 对同一远程地址有 **每分钟尝试次数上限**（超限返回 HTTP 429）。
 - **会话时长**：登录后的 HttpOnly 会话 Cookie 默认约 **31 天**有效，但 launcher 进程重启后已有会话会失效。
@@ -179,14 +179,14 @@ PicoClaw 将数据存储在您配置的工作区中（默认：`~/.picoclaw/work
 
 1. `<工作区>/skills`（工作区，安装器 `install_skill` 的目标目录）
 2. `<工作区>/.skills`（项目级，手工维护；本 fork 新增）
-3. `~/.picoclaw/skills`（全局）
+3. `~/.limulus/skills`（全局）
 4. `~/.agents/skills`（跨工具共享，与其他 coding agent 约定一致；本 fork 新增）
 5. `<构建时嵌入路径>/skills`（内置）
 
 说明：
 
 - 两个新增目录**自动生效**，目录不存在时直接跳过，无需配置。
-- `~/.agents/skills` 跟随系统用户主目录（`os.UserHomeDir`），**不**跟随 `PICOCLAW_HOME`——它是跨工具共享位置，不应随 picoclaw 数据根迁移。
+- `~/.agents/skills` 跟随系统用户主目录（`os.UserHomeDir`），**不**跟随 `LIMULUS_HOME`——它是跨工具共享位置，不应随 limulus 数据根迁移。
 - 技能目录里的 `description` 超过 1024 字节时截断显示，不再整条丢弃（跨工具技能的描述普遍较长）。
 - 遵循 [Agent Skills 规范](https://agentskills.io/specification) 的 frontmatter 字段 `disable-model-invocation: true`：该技能不出现在模型可见的技能目录里，但 `/use <skill>` 显式调用仍然可用。
 - `restrict_to_workspace: true` 时，工作区外的技能根目录（全局/跨工具/内置）会自动加入只读放行列表，模型可以用 `read_file` 打开技能目录给出的 `SKILL.md` 路径；这只放开**读**，不放开写。技能里引用的相对路径（如 `references/…`）提示词会指示模型按技能所在目录解析。
@@ -194,7 +194,7 @@ PicoClaw 将数据存储在您配置的工作区中（默认：`~/.picoclaw/work
 在高级/测试场景下，可通过以下环境变量覆盖内置技能目录：
 
 ```bash
-export PICOCLAW_BUILTIN_SKILLS=/path/to/skills
+export LIMULUS_BUILTIN_SKILLS=/path/to/skills
 ```
 
 ### 项目文档注入 (project_docs)
@@ -261,7 +261,7 @@ Session scope 决定了聊天、用户、线程和 space 之间共享多少上�
 Routing 通过 `agents.dispatch.rules` 配置。
 
 每条规则都针对 channel 归一化后的 inbound context 做匹配。
-规则按从上到下顺序检查，第一条命中的规则立即生效。若没有规则命中，PicoClaw 会回退到默认 agent。
+规则按从上到下顺序检查，第一条命中的规则立即生效。若没有规则命中，Limulus 会回退到默认 agent。
 
 支持的匹配字段：
 
@@ -354,7 +354,7 @@ Routing 通过 `agents.dispatch.rules` 配置。
 {
   "agents": {
     "defaults": {
-      "workspace": "~/.picoclaw/workspace",
+      "workspace": "~/.limulus/workspace",
       "restrict_to_workspace": true
     }
   }
@@ -363,7 +363,7 @@ Routing 通过 `agents.dispatch.rules` 配置。
 
 | 选项                    | 默认值                  | 描述                          |
 | ----------------------- | ----------------------- | ----------------------------- |
-| `workspace`             | `~/.picoclaw/workspace` | Agent 的工作目录              |
+| `workspace`             | `~/.limulus/workspace` | Agent 的工作目录              |
 | `restrict_to_workspace` | `false`（fork 默认；上游为 `true`） | 限制文件/命令访问在工作区内   |
 
 #### 受保护的工具
@@ -415,7 +415,7 @@ Routing 通过 `agents.dispatch.rules` 配置。
 
 #### 已知限制：构建工具的子进程
 
-exec 安全守卫仅检查 PicoClaw 直接启动的命令行。它不会递归检查由 `make`、`go run`、`cargo`、`npm run` 或自定义构建脚本等开发工具产生的子进程。
+exec 安全守卫仅检查 Limulus 直接启动的命令行。它不会递归检查由 `make`、`go run`、`cargo`、`npm run` 或自定义构建脚本等开发工具产生的子进程。
 
 这意味着顶层命令通过初始守卫检查后，仍可以编译或启动其他二进制文件。实际上，应将构建脚本、Makefile、包脚本和生成的二进制文件视为与直接 shell 命令同等级别的可执行代码进行审查。
 
@@ -423,7 +423,7 @@ exec 安全守卫仅检查 PicoClaw 直接启动的命令行。它不会递归�
 
 * 执行前审查构建脚本。
 * 对编译并运行的工作流优先使用审批/手动审查。
-* 如果需要比内置守卫更强的隔离，请在容器或虚拟机中运行 PicoClaw。
+* 如果需要比内置守卫更强的隔离，请在容器或虚拟机中运行 Limulus。
 
 #### 错误示例
 
@@ -456,7 +456,7 @@ exec 安全守卫仅检查 PicoClaw 直接启动的命令行。它不会递归�
 **方法 2: 环境变量**
 
 ```bash
-export PICOCLAW_AGENTS_DEFAULTS_RESTRICT_TO_WORKSPACE=false
+export LIMULUS_AGENTS_DEFAULTS_RESTRICT_TO_WORKSPACE=false
 ```
 
 > ⚠️ **警告**: 禁用此限制将允许 Agent 访问系统上的任何路径。仅在受控环境中谨慎使用。
@@ -538,7 +538,7 @@ HITL 工具审批（fork 新增，借鉴 agentscope-go，详见 `docs/design/age
 
 ### 心跳 / 周期性任务 (Heartbeat)
 
-PicoClaw 可以自动执行周期性任务。在工作区创建 `HEARTBEAT.md` 文件：
+Limulus 可以自动执行周期性任务。在工作区创建 `HEARTBEAT.md` 文件：
 
 ```markdown
 # Periodic Tasks
@@ -733,7 +733,7 @@ Agent 陷入"烧 token 换不来进展"的循环时（同一命令反复失败�
 | `bash_retry_threshold` | 3 | 同一命令（归一化临时路径/时长/seed 后）连续失败且输出无变化的触发次数 |
 | `edit_streak_threshold` | 4 | 连续 edit_file/write_file/append_file 调用之间无其他动作的触发次数 |
 
-命中后检测器自动重置，需重新累计才会再次触发（幂等）。环境变量：`PICOCLAW_AGENTS_DEFAULTS_LOOP_DETECTION_ENABLED` 等。
+命中后检测器自动重置，需重新累计才会再次触发（幂等）。环境变量：`LIMULUS_AGENTS_DEFAULTS_LOOP_DETECTION_ENABLED` 等。
 
 ### 会话标题 (session_titles)
 
@@ -755,7 +755,7 @@ Agent 陷入"烧 token 换不来进展"的循环时（同一命令反复失败�
 |---|---|---|
 | `enabled` | 未配置时视为 `true` | 总开关；显式设为 `false` 关闭 |
 
-标题来源优先级 `user > llm > derived`：`/title` 手动命名永不被覆盖；轻模型标题只替换派生标题；派生标题只填充空位。心跳/cron/异步工具结果等机器消息不触发命名（防"心跳"型标题）；轻模型输出超过 32 字或含换行视为"回答而非命名"，拒绝且不截断存储。标题持久化在会话 `.meta.json`，launcher 控制台的会话列表优先展示。环境变量：`PICOCLAW_AGENTS_DEFAULTS_SESSION_TITLES_ENABLED`。
+标题来源优先级 `user > llm > derived`：`/title` 手动命名永不被覆盖；轻模型标题只替换派生标题；派生标题只填充空位。心跳/cron/异步工具结果等机器消息不触发命名（防"心跳"型标题）；轻模型输出超过 32 字或含换行视为"回答而非命名"，拒绝且不截断存储。标题持久化在会话 `.meta.json`，launcher 控制台的会话列表优先展示。环境变量：`LIMULUS_AGENTS_DEFAULTS_SESSION_TITLES_ENABLED`。
 
 ### 工作区快照与撤销 (tools.checkpoint)
 
@@ -791,10 +791,10 @@ turn 边界的工作区文件版本化（fork 新增，借鉴 Trae 的 SnapshotS
 - **诚实降级**：超限/预算耗尽的条目记录 `stored=false` + 原因，`/revert` 时明确列出"内容未保留"，绝不静默丢弃。
 - **命令**：`/revert` 撤销最近一个版本；`/revert <版本id>` 级联回滚到该 turn 之前；`/revert list` 列版本。turn 活跃时恢复动作拒绝（busy），list 始终可用。撤销完成向该会话的 pico 客户端（含 web 聊天）广播 `revert.status`。
 - **Web 查询**：`GET /api/sessions/{id}/versions` 与 `GET /api/sessions/{id}/versions/{version}/diff`（只读；diff 已过 API key 掩码，存储原文不掩码以保证字节级恢复）。
-- **存储位置**：`~/.picoclaw/checkpoints/<会话key>/`（工作区之外，exec 扫描不会自跟踪）；崩溃残留按龄自动清扫。
+- **存储位置**：`~/.limulus/checkpoints/<会话key>/`（工作区之外，exec 扫描不会自跟踪）；崩溃残留按龄自动清扫。
 - **边界**：捕获路径与文件工具同一条 `ValidatePathWithAllowPaths` 校验（workspace 锚定/系统目录保护/restrict 语义零改动）；撤销恢复绝不触碰记录集合之外的路径。
 
-环境变量：`PICOCLAW_TOOLS_CHECKPOINT_ENABLED`、`PICOCLAW_TOOLS_CHECKPOINT_TRACK_EXEC`、`PICOCLAW_TOOLS_CHECKPOINT_MAX_VERSIONS`、`PICOCLAW_TOOLS_CHECKPOINT_MAX_TOTAL_BYTES`、`PICOCLAW_TOOLS_CHECKPOINT_MAX_FILE_SIZE`。
+环境变量：`LIMULUS_TOOLS_CHECKPOINT_ENABLED`、`LIMULUS_TOOLS_CHECKPOINT_TRACK_EXEC`、`LIMULUS_TOOLS_CHECKPOINT_MAX_VERSIONS`、`LIMULUS_TOOLS_CHECKPOINT_MAX_TOTAL_BYTES`、`LIMULUS_TOOLS_CHECKPOINT_MAX_FILE_SIZE`。
 
 ### 共享记忆 (memory)
 
@@ -867,8 +867,8 @@ turn 边界的工作区文件版本化（fork 新增，借鉴 Trae 的 SnapshotS
 
 **环境变量:**
 
-- `PICOCLAW_HEARTBEAT_ENABLED=false` 禁用
-- `PICOCLAW_HEARTBEAT_INTERVAL=60` 更改间隔
+- `LIMULUS_HEARTBEAT_ENABLED=false` 禁用
+- `LIMULUS_HEARTBEAT_INTERVAL=60` 更改间隔
 
 #### 子 Agent 通信流程
 
@@ -897,7 +897,7 @@ Agent 读取 HEARTBEAT.md
 | ------------ | --------------------------------------- | ------------------------------------------------------------ |
 | `gemini`     | LLM（Gemini 直连）                      | [aistudio.google.com](https://aistudio.google.com)           |
 | `zhipu`      | LLM（智谱直连）                         | [bigmodel.cn](https://bigmodel.cn)                           |
-| `volcengine` | LLM（火山引擎直连）                     | [volcengine.com](https://www.volcengine.com/activity/codingplan?utm_campaign=PicoClaw&utm_content=PicoClaw&utm_medium=devrel&utm_source=OWO&utm_term=PicoClaw) |
+| `volcengine` | LLM（火山引擎直连）                     | [volcengine.com](https://www.volcengine.com/activity/codingplan?utm_campaign=Limulus&utm_content=Limulus&utm_medium=devrel&utm_source=OWO&utm_term=Limulus) |
 | `openrouter` | LLM（推荐，可访问所有模型）             | [openrouter.ai](https://openrouter.ai)                       |
 | `anthropic`  | LLM（Claude 直连）                      | [console.anthropic.com](https://console.anthropic.com)       |
 | `openai`     | LLM（GPT 直连）                         | [platform.openai.com](https://platform.openai.com)           |
@@ -909,7 +909,7 @@ Agent 读取 HEARTBEAT.md
 
 ### 模型配置 (model_list)
 
-> **新特性：** PicoClaw 现在优先推荐显式 `provider` + 原生 `model` 的配置方式，例如 `"provider": "zhipu", "model": "glm-4.7"`。如果未设置 `provider`，旧的单字段 `provider/model` 写法仍然兼容。
+> **新特性：** Limulus 现在优先推荐显式 `provider` + 原生 `model` 的配置方式，例如 `"provider": "zhipu", "model": "glm-4.7"`。如果未设置 `provider`，旧的单字段 `provider/model` 写法仍然兼容。
 
 这一设计同时支持**多 Agent**场景，灵活选择提供商：
 
@@ -937,7 +937,7 @@ Agent 读取 HEARTBEAT.md
 | **LiteLLM Proxy**       | `litellm`         | `http://localhost:4000/v1`                          | OpenAI    | 你的 LiteLLM 代理 Key                                            |
 | **VLLM**                | `vllm`            | `http://localhost:8000/v1`                          | OpenAI    | 本地                                                             |
 | **Cerebras**            | `cerebras`        | `https://api.cerebras.ai/v1`                        | OpenAI    | [获取](https://cerebras.ai)                                      |
-| **火山引擎 (豆包)**     | `volcengine`      | `https://ark.cn-beijing.volces.com/api/v3`          | OpenAI    | [获取](https://www.volcengine.com/activity/codingplan?utm_campaign=PicoClaw&utm_content=PicoClaw&utm_medium=devrel&utm_source=OWO&utm_term=PicoClaw) |
+| **火山引擎 (豆包)**     | `volcengine`      | `https://ark.cn-beijing.volces.com/api/v3`          | OpenAI    | [获取](https://www.volcengine.com/activity/codingplan?utm_campaign=Limulus&utm_content=Limulus&utm_medium=devrel&utm_source=OWO&utm_term=Limulus) |
 | **神算云**              | `shengsuanyun`    | `https://router.shengsuanyun.com/api/v1`            | OpenAI    | —                                                                |
 | **BytePlus**            | `byteplus`        | `https://ark.ap-southeast.bytepluses.com/api/v3`    | OpenAI    | [获取](https://www.byteplus.com)                                 |
 | **Vivgrid**             | `vivgrid`         | `https://api.vivgrid.com/v1`                        | OpenAI    | [获取](https://vivgrid.com)                                      |
@@ -987,8 +987,8 @@ Agent 读取 HEARTBEAT.md
 解析规则：
 
 - 推荐显式写成 `"provider": "openai", "model": "gpt-5.4"`。
-- 如果设置了 `provider`，PicoClaw 会将 `model` 原样发送。
-- 如果未设置 `provider`，PicoClaw 会把 `model` 第一个 `/` 之前的字段当作 provider，并把第一个 `/` 之后的全部内容当作最终模型 ID。
+- 如果设置了 `provider`，Limulus 会将 `model` 原样发送。
+- 如果未设置 `provider`，Limulus 会把 `model` 第一个 `/` 之前的字段当作 provider，并把第一个 `/` 之后的全部内容当作最终模型 ID。
 - 这意味着 `"model": "openrouter/openai/gpt-5.4"` 这样的兼容写法仍然可用，并会把 `openai/gpt-5.4` 发送给 OpenRouter。
 
 #### 按模型上下文窗口 (context_window)（fork 新增）
@@ -1047,7 +1047,7 @@ Provider 流式输出采用双开关。当前 channel 的 `settings.streaming.en
 
 当前完整落地流式渲染的是 Pico WebUI 与飞书 CardKit 流式卡片。Pico 使用已有的 `message.create` 创建第一条 assistant 消息，随后用 `message.update` 更新同一条消息，不新增协议消息类型；飞书走 CardKit 卡片流式更新（过程面板 + 打字机效果，详见 `docs/design/fork-overview.zh.md` §1）。
 
-失败处理保持保守：如果还没有任何可见 chunk 就失败，PicoClaw 会回退到普通 `Chat()` 路径重试一次；如果已经有 chunk 展示给用户，则不会再发送一条非流式最终答案，避免界面重复输出。这也是模型侧敢默认开启的原因——流式坏端点的代价是一次静默回退。
+失败处理保持保守：如果还没有任何可见 chunk 就失败，Limulus 会回退到普通 `Chat()` 路径重试一次；如果已经有 chunk 展示给用户，则不会再发送一条非流式最终答案，避免界面重复输出。这也是模型侧敢默认开启的原因——流式坏端点的代价是一次静默回退。
 
 开启示例：
 
@@ -1086,9 +1086,9 @@ Provider 流式输出采用双开关。当前 channel 的 `settings.streaming.en
 | `channel_list.<name>.settings.streaming.min_growth_chars` | int | Pico 开启后默认 `1` | 中间更新相比上次发送至少增长的字符数，最终内容不受此限制 |
 | `model_list[].streaming.enabled` | *bool | 未配置视为 `true`（fork 默认开）；显式 `false` 关闭 | 是否允许该模型条目尝试 provider 流式请求 |
 
-Telegram 旧环境变量仍兼容：`PICOCLAW_CHANNELS_TELEGRAM_STREAMING_ENABLED`、`PICOCLAW_CHANNELS_TELEGRAM_STREAMING_THROTTLE_SECONDS`、`PICOCLAW_CHANNELS_TELEGRAM_STREAMING_MIN_GROWTH_CHARS`。这些环境变量只作用于 Telegram settings，不会开启或修改 Pico 的 `settings.streaming`。
+Telegram 旧环境变量仍兼容：`LIMULUS_CHANNELS_TELEGRAM_STREAMING_ENABLED`、`LIMULUS_CHANNELS_TELEGRAM_STREAMING_THROTTLE_SECONDS`、`LIMULUS_CHANNELS_TELEGRAM_STREAMING_MIN_GROWTH_CHARS`。这些环境变量只作用于 Telegram settings，不会开启或修改 Pico 的 `settings.streaming`。
 
-失败处理保持保守：如果还没有任何可见 chunk 就失败，PicoClaw 会回退到普通 `Chat()` 路径重试一次；如果已经有 chunk 展示给用户，则不会再发送一条非流式最终答案，避免界面重复输出。
+失败处理保持保守：如果还没有任何可见 chunk 就失败，Limulus 会回退到普通 `Chat()` 路径重试一次；如果已经有 chunk 展示给用户，则不会再发送一条非流式最终答案，避免界面重复输出。
 
 #### 各厂商配置示例
 
@@ -1160,7 +1160,7 @@ Telegram 旧环境变量仍兼容：`PICOCLAW_CHANNELS_TELEGRAM_STREAMING_ENABLE
 }
 ```
 
-> 运行 `picoclaw auth login --provider anthropic` 粘贴 API Token。
+> 运行 `limulus auth login --provider anthropic` 粘贴 API Token。
 
 如需直连 Anthropic 原生接口（不兼容 OpenAI 格式的端点）：
 
@@ -1203,7 +1203,7 @@ Telegram 旧环境变量仍兼容：`PICOCLAW_CHANNELS_TELEGRAM_STREAMING_ENABLE
 ```
 
 `api_base` 默认是 `http://localhost:1234/v1`。除非你在 LM Studio 侧启用了认证，否则不需要配置 API Key。
-显式设置 `provider` 后，PicoClaw 会把 `openai/gpt-oss-20b` 原样发送给 LM Studio。旧的兼容写法 `"model": "lmstudio/openai/gpt-oss-20b"` 在未设置 `provider` 时也会解析成相同的上游模型 ID。
+显式设置 `provider` 后，Limulus 会把 `openai/gpt-oss-20b` 原样发送给 LM Studio。旧的兼容写法 `"model": "lmstudio/openai/gpt-oss-20b"` 在未设置 `provider` 时也会解析成相同的上游模型 ID。
 
 </details>
 
@@ -1220,13 +1220,13 @@ Telegram 旧环境变量仍兼容：`PICOCLAW_CHANNELS_TELEGRAM_STREAMING_ENABLE
 }
 ```
 
-显式设置 `provider` 后，PicoClaw 会将 `model` 原样发送。因此 `"provider": "litellm", "model": "lite-gpt4"` 会发送 `lite-gpt4`，而 `"provider": "litellm", "model": "openai/gpt-4o"` 会发送 `openai/gpt-4o`。旧的兼容写法 `litellm/lite-gpt4` 和 `litellm/openai/gpt-4o` 在未设置 `provider` 时也会得到相同结果。
+显式设置 `provider` 后，Limulus 会将 `model` 原样发送。因此 `"provider": "litellm", "model": "lite-gpt4"` 会发送 `lite-gpt4`，而 `"provider": "litellm", "model": "openai/gpt-4o"` 会发送 `openai/gpt-4o`。旧的兼容写法 `litellm/lite-gpt4` 和 `litellm/openai/gpt-4o` 在未设置 `provider` 时也会得到相同结果。
 
 </details>
 
 #### 负载均衡
 
-为同一模型名称配置多个端点，PicoClaw 会自动轮询：
+为同一模型名称配置多个端点，Limulus 会自动轮询：
 
 ```json
 {
@@ -1255,7 +1255,7 @@ Telegram 旧环境变量仍兼容：`PICOCLAW_CHANNELS_TELEGRAM_STREAMING_ENABLE
 
 ### Provider 架构
 
-PicoClaw 按协议族路由提供商：
+Limulus 按协议族路由提供商：
 
 - **OpenAI 兼容**：OpenRouter、Groq、智谱、vLLM 风格端点及大多数其他提供商。
 - **Gemini 原生**：Google Gemini 通过原生 `models/*:generateContent` 和 `models/*:streamGenerateContent` 端点接入。
@@ -1271,7 +1271,7 @@ PicoClaw 按协议族路由提供商：
 {
   "agents": {
     "defaults": {
-      "workspace": "~/.picoclaw/workspace",
+      "workspace": "~/.limulus/workspace",
       "model": "glm-4.7",
       "max_tokens": 8192,
       "temperature": 0.7,
@@ -1338,7 +1338,7 @@ PicoClaw 按协议族路由提供商：
 
 ### 事件日志
 
-PicoClaw 的 runtime events 会覆盖 agent、channel、gateway、message bus 和 MCP 等运行时组件。默认只打印 `agent.*` 事件，其他事件仍会发布到 runtime event bus，但不会进入日志。
+Limulus 的 runtime events 会覆盖 agent、channel、gateway、message bus 和 MCP 等运行时组件。默认只打印 `agent.*` 事件，其他事件仍会发布到 runtime event bus，但不会进入日志。
 
 ```json
 {
@@ -1374,7 +1374,7 @@ PicoClaw 的 runtime events 会覆盖 agent、channel、gateway、message bus �
 
 ### 定时任务 / 提醒
 
-PicoClaw 通过 `cron` 工具支持 cron 风格的定时任务。Agent 可以设置、列出和取消在指定时间触发的提醒或周期性任务。
+Limulus 通过 `cron` 工具支持 cron 风格的定时任务。Agent 可以设置、列出和取消在指定时间触发的提醒或周期性任务。
 
 ```json
 {
@@ -1387,11 +1387,11 @@ PicoClaw 通过 `cron` 工具支持 cron 风格的定时任务。Agent 可以设
 }
 ```
 
-定时任务在重启后持久保存，存储于 `~/.picoclaw/workspace/cron/`。
+定时任务在重启后持久保存，存储于 `~/.limulus/workspace/cron/`。
 
 #### 运行时热重载（fork）
 
-网关内的 cron 服务每分钟检查一次 `jobs.json` 的修改时间，检测到外部变更（如 `picoclaw cron add/remove` CLI 写入）后自动重载，**无需重启服务**。服务自身写入 store 不会触发误重载，且仅在任务状态实际变化时才落盘（避免每 tick 空写并覆盖外部编辑）。
+网关内的 cron 服务每分钟检查一次 `jobs.json` 的修改时间，检测到外部变更（如 `limulus cron add/remove` CLI 写入）后自动重载，**无需重启服务**。服务自身写入 store 不会触发误重载，且仅在任务状态实际变化时才落盘（避免每 tick 空写并覆盖外部编辑）。
 
 #### cron 表达式校验（fork）
 

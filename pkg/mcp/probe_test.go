@@ -9,7 +9,7 @@ import (
 
 	sdkmcp "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 func newProbeTestServer(t *testing.T) *httptest.Server {

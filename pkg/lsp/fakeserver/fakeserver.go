@@ -5,10 +5,10 @@
 //
 // Env contract:
 //
-//	PICOCLAW_FAKESERVER=1        activate (helper entry points Skip without it)
-//	PICOCLAW_FAKESERVER_PULL=1   advertise diagnosticProvider (pull mode)
-//	PICOCLAW_FAKESERVER_PUSH=1   publish diagnostics on didOpen/didChange
-//	PICOCLAW_FAKESERVER_DIAGS    JSON map[documentKey][]lsp.Diagnostic
+//	LIMULUS_FAKESERVER=1        activate (helper entry points Skip without it)
+//	LIMULUS_FAKESERVER_PULL=1   advertise diagnosticProvider (pull mode)
+//	LIMULUS_FAKESERVER_PUSH=1   publish diagnostics on didOpen/didChange
+//	LIMULUS_FAKESERVER_DIAGS    JSON map[documentKey][]lsp.Diagnostic
 package fakeserver
 
 import (
@@ -74,14 +74,14 @@ func Serve(r io.Reader, w io.Writer) {
 		write(map[string]any{"jsonrpc": "2.0", "method": method, "params": params})
 	}
 
-	pull := os.Getenv("PICOCLAW_FAKESERVER_PULL") == "1"
-	push := os.Getenv("PICOCLAW_FAKESERVER_PUSH") == "1"
+	pull := os.Getenv("LIMULUS_FAKESERVER_PULL") == "1"
+	push := os.Getenv("LIMULUS_FAKESERVER_PUSH") == "1"
 	diags := map[string][]Diag{}
-	if raw := os.Getenv("PICOCLAW_FAKESERVER_DIAGS"); raw != "" {
+	if raw := os.Getenv("LIMULUS_FAKESERVER_DIAGS"); raw != "" {
 		_ = json.Unmarshal([]byte(raw), &diags)
 	}
 	var actions []fakeAction
-	if raw := os.Getenv("PICOCLAW_FAKESERVER_ACTIONS"); raw != "" {
+	if raw := os.Getenv("LIMULUS_FAKESERVER_ACTIONS"); raw != "" {
 		_ = json.Unmarshal([]byte(raw), &actions)
 	}
 
@@ -128,7 +128,7 @@ func Serve(r io.Reader, w io.Writer) {
 			}
 			respond(*msg.ID, map[string]any{"capabilities": caps})
 		case "shutdown":
-			if marker := os.Getenv("PICOCLAW_FAKESERVER_SHUTDOWN_MARKER"); marker != "" {
+			if marker := os.Getenv("LIMULUS_FAKESERVER_SHUTDOWN_MARKER"); marker != "" {
 				_ = os.WriteFile(marker, []byte("shutdown"), 0o644)
 			}
 			respond(*msg.ID, nil)
@@ -288,23 +288,23 @@ func equalFold(a, b string) bool {
 
 // Env builds the helper-process env map (mirrors the contract above).
 func Env(diags map[string][]Diag, pull, push bool) map[string]string {
-	env := map[string]string{"PICOCLAW_FAKESERVER": "1"}
+	env := map[string]string{"LIMULUS_FAKESERVER": "1"}
 	if pull {
-		env["PICOCLAW_FAKESERVER_PULL"] = "1"
+		env["LIMULUS_FAKESERVER_PULL"] = "1"
 	}
 	if push {
-		env["PICOCLAW_FAKESERVER_PUSH"] = "1"
+		env["LIMULUS_FAKESERVER_PUSH"] = "1"
 	}
 	if diags != nil {
 		b, _ := json.Marshal(diags)
-		env["PICOCLAW_FAKESERVER_DIAGS"] = string(b)
+		env["LIMULUS_FAKESERVER_DIAGS"] = string(b)
 	}
 	return env
 }
 
 // Active reports whether this process was launched as a fake server (the
 // helper test uses this to decide between Skip and Serve).
-func Active() bool { return os.Getenv("PICOCLAW_FAKESERVER") == "1" }
+func Active() bool { return os.Getenv("LIMULUS_FAKESERVER") == "1" }
 
 // docKey canonicalizes a file URI the same way the client does
 // (DocumentKey in pkg/lsp: parsed, percent-decoded, cleaned, lowercased on

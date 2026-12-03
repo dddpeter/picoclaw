@@ -9,14 +9,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/channels"
-	"github.com/sipeed/picoclaw/pkg/commands"
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/constants"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/memory"
-	"github.com/sipeed/picoclaw/pkg/session"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/channels"
+	"github.com/dddpeter/limulus/pkg/commands"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/constants"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/memory"
+	"github.com/dddpeter/limulus/pkg/session"
 )
 
 // HITL 工具审批钩子（fork，agentscope-go borrowing §一，

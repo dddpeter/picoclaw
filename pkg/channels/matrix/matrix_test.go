@@ -14,22 +14,22 @@ import (
 	"maunium.net/go/mautrix/event"
 	"maunium.net/go/mautrix/id"
 
-	"github.com/sipeed/picoclaw/pkg/channels"
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/media"
+	"github.com/dddpeter/limulus/pkg/channels"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/media"
 )
 
 func TestMatrixLocalpartMentionRegexp(t *testing.T) {
-	re := localpartMentionRegexp("picoclaw")
+	re := localpartMentionRegexp("limulus")
 
 	cases := []struct {
 		text string
 		want bool
 	}{
-		{text: "@picoclaw hello", want: true},
-		{text: "hi @picoclaw:matrix.org", want: true},
+		{text: "@limulus hello", want: true},
+		{text: "hi @limulus:matrix.org", want: true},
 		{
-			text: "\u6b22\u8fce\u4e00\u4e0bpicoclaw\u5c0f\u9f99\u867e",
+			text: "\u6b22\u8fce\u4e00\u4e0blimulus\u5c0f\u9f99\u867e",
 			want: false, // historical false-positive case in PR #356
 		},
 		{text: "mail test@example.com", want: false},
@@ -71,14 +71,14 @@ func TestFinalizeTrackedToolFeedbackMessage_StopsTrackingBeforeEdit(t *testing.T
 }
 
 func TestStripUserMention(t *testing.T) {
-	userID := id.UserID("@picoclaw:matrix.org")
+	userID := id.UserID("@limulus:matrix.org")
 
 	cases := []struct {
 		in   string
 		want string
 	}{
-		{in: "@picoclaw:matrix.org hello", want: "hello"},
-		{in: "@picoclaw, hello", want: "hello"},
+		{in: "@limulus:matrix.org hello", want: "hello"},
+		{in: "@limulus, hello", want: "hello"},
 		{in: "no mention here", want: "no mention here"},
 	}
 
@@ -92,7 +92,7 @@ func TestStripUserMention(t *testing.T) {
 func TestIsBotMentioned(t *testing.T) {
 	ch := &MatrixChannel{
 		client: &mautrix.Client{
-			UserID: id.UserID("@picoclaw:matrix.org"),
+			UserID: id.UserID("@limulus:matrix.org"),
 		},
 	}
 
@@ -106,7 +106,7 @@ func TestIsBotMentioned(t *testing.T) {
 			msg: event.MessageEventContent{
 				Body: "hello",
 				Mentions: &event.Mentions{
-					UserIDs: []id.UserID{id.UserID("@picoclaw:matrix.org")},
+					UserIDs: []id.UserID{id.UserID("@limulus:matrix.org")},
 				},
 			},
 			want: true,
@@ -114,21 +114,21 @@ func TestIsBotMentioned(t *testing.T) {
 		{
 			name: "full user id in body",
 			msg: event.MessageEventContent{
-				Body: "@picoclaw:matrix.org hello",
+				Body: "@limulus:matrix.org hello",
 			},
 			want: true,
 		},
 		{
 			name: "localpart with at sign",
 			msg: event.MessageEventContent{
-				Body: "@picoclaw hello",
+				Body: "@limulus hello",
 			},
 			want: true,
 		},
 		{
 			name: "localpart without at sign should not match",
 			msg: event.MessageEventContent{
-				Body: "\u6b22\u8fce\u4e00\u4e0bpicoclaw\u5c0f\u9f99\u867e",
+				Body: "\u6b22\u8fce\u4e00\u4e0blimulus\u5c0f\u9f99\u867e",
 			},
 			want: false,
 		},
@@ -136,7 +136,7 @@ func TestIsBotMentioned(t *testing.T) {
 			name: "formatted mention href matrix.to plain",
 			msg: event.MessageEventContent{
 				Body:          "hello bot",
-				FormattedBody: `<a href="https://matrix.to/#/@picoclaw:matrix.org">PicoClaw</a> hello`,
+				FormattedBody: `<a href="https://matrix.to/#/@limulus:matrix.org">Limulus</a> hello`,
 			},
 			want: true,
 		},
@@ -144,7 +144,7 @@ func TestIsBotMentioned(t *testing.T) {
 			name: "formatted mention href matrix.to encoded",
 			msg: event.MessageEventContent{
 				Body:          "hello bot",
-				FormattedBody: `<a href="https://matrix.to/#/%40picoclaw%3Amatrix.org">PicoClaw</a> hello`,
+				FormattedBody: `<a href="https://matrix.to/#/%40limulus%3Amatrix.org">Limulus</a> hello`,
 			},
 			want: true,
 		},
@@ -241,7 +241,7 @@ func TestDownloadMedia_WritesResponseToTempFile(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client, err := mautrix.NewClient(server.URL, id.UserID("@picoclaw:matrix.test"), "")
+	client, err := mautrix.NewClient(server.URL, id.UserID("@limulus:matrix.test"), "")
 	if err != nil {
 		t.Fatalf("NewClient: %v", err)
 	}

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/sipeed/picoclaw/pkg/cron"
+	"github.com/dddpeter/limulus/pkg/cron"
 )
 
 // cronCommand surfaces scheduling from chat: job listing, automation

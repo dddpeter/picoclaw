@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/providers/common"
+	"github.com/dddpeter/limulus/pkg/providers/common"
 )
 
 func TestFormatProcessingError_InvalidAPIKey(t *testing.T) {

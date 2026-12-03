@@ -2,7 +2,7 @@
 
 # クレデンシャル暗号化
 
-PicoClaw は `model_list` 設定エントリの `api_key` 値の暗号化をサポートしています。
+Limulus は `model_list` 設定エントリの `api_key` 値の暗号化をサポートしています。
 暗号化されたキーは `enc://<base64>` 文字列として保存され、起動時に自動的に復号されます。
 
 ---
@@ -12,12 +12,12 @@ PicoClaw は `model_list` 設定エントリの `api_key` 値の暗号化をサ�
 **1. パスフレーズを設定する**
 
 ```bash
-export PICOCLAW_KEY_PASSPHRASE="your-passphrase"
+export LIMULUS_KEY_PASSPHRASE="your-passphrase"
 ```
 
 **2. API キーを暗号化する**
 
-`picoclaw onboard` を実行します — パスフレーズの入力を求められ、SSH キーが生成されます。
+`limulus onboard` を実行します — パスフレーズの入力を求められ、SSH キーが生成されます。
 その後、次の `SaveConfig` 呼び出し時に、設定内のすべての平文 `api_key` エントリが自動的に再暗号化されます。生成される `enc://` 値は以下のようになります：
 
 ```
@@ -47,7 +47,7 @@ enc://AAAA...base64...
 |------|---|------|
 | 平文 | `sk-abc123` | そのまま使用 |
 | ファイル参照 | `file://openai.key` | 設定ファイルと同じディレクトリから内容を読み取り |
-| 暗号化 | `enc://<base64>` | 起動時に `PICOCLAW_KEY_PASSPHRASE` を使用して復号 |
+| 暗号化 | `enc://<base64>` | 起動時に `LIMULUS_KEY_PASSPHRASE` を使用して復号 |
 | 空 | `""` | そのまま渡される（`auth_method: oauth` で使用） |
 
 ---
@@ -61,7 +61,7 @@ enc://AAAA...base64...
 ```
 sshHash = SHA256(ssh_private_key_file_bytes)
 ikm     = HMAC-SHA256(key=sshHash, message=passphrase)
-aes_key = HKDF-SHA256(ikm, salt, info="picoclaw-credential-v1", 32 bytes)
+aes_key = HKDF-SHA256(ikm, salt, info="limulus-credential-v1", 32 bytes)
 ```
 
 ### 暗号化
@@ -98,7 +98,7 @@ GCM 認証タグは暗号文に自動的に付加されます。改ざんがあ�
 
 SSH 秘密鍵が提供されている場合、暗号を破るには**両方**が必要です：
 
-1. **パスフレーズ** (`PICOCLAW_KEY_PASSPHRASE`)
+1. **パスフレーズ** (`LIMULUS_KEY_PASSPHRASE`)
 2. **SSH 秘密鍵ファイル**
 
 これは、設定ファイルが漏洩しただけでは、パスフレーズが弱い場合でも API キーを復元できないことを意味します。SSH キーはパスフレーズの強度に関係なく、256 ビットのエントロピー（Ed25519）を提供します。
@@ -118,33 +118,33 @@ SSH 秘密鍵が提供されている場合、暗号を破るには**両方**が
 
 | 変数 | 必須 | 説明 |
 |------|------|------|
-| `PICOCLAW_KEY_PASSPHRASE` | はい（`enc://` 使用時） | 鍵導出に使用するパスフレーズ |
-| `PICOCLAW_SSH_KEY_PATH` | いいえ | SSH 秘密鍵のパス。未設定の場合、`~/.ssh/picoclaw_ed25519.key` から自動検出 |
+| `LIMULUS_KEY_PASSPHRASE` | はい（`enc://` 使用時） | 鍵導出に使用するパスフレーズ |
+| `LIMULUS_SSH_KEY_PATH` | いいえ | SSH 秘密鍵のパス。未設定の場合、`~/.ssh/limulus_ed25519.key` から自動検出 |
 
 ### SSH キーの自動検出
 
-`PICOCLAW_SSH_KEY_PATH` が設定されていない場合、PicoClaw は専用キーを探します：
+`LIMULUS_SSH_KEY_PATH` が設定されていない場合、Limulus は専用キーを探します：
 
 ```
-~/.ssh/picoclaw_ed25519.key
+~/.ssh/limulus_ed25519.key
 ```
 
 この専用ファイルにより、ユーザーの既存の SSH キーとの競合を回避します。
-`picoclaw onboard` を実行すると自動的に生成されます。
+`limulus onboard` を実行すると自動的に生成されます。
 
 `os.UserHomeDir()` はクロスプラットフォームのホームディレクトリ解決に使用されます（Windows では `USERPROFILE`、Unix/macOS では `HOME` を読み取ります）。
 
-> **注意：** SSH キーファイルはクレデンシャル暗号化に必須です。キーが見つからず `PICOCLAW_SSH_KEY_PATH` も設定されていない場合、暗号化/復号は失敗します。`picoclaw onboard` を実行してキーを自動生成してください。
+> **注意：** SSH キーファイルはクレデンシャル暗号化に必須です。キーが見つからず `LIMULUS_SSH_KEY_PATH` も設定されていない場合、暗号化/復号は失敗します。`limulus onboard` を実行してキーを自動生成してください。
 
 ---
 
 ## 移行
 
-唯一の秘密情報は `PICOCLAW_KEY_PASSPHRASE` と SSH 秘密鍵ファイルであるため、移行は簡単です：
+唯一の秘密情報は `LIMULUS_KEY_PASSPHRASE` と SSH 秘密鍵ファイルであるため、移行は簡単です：
 
 1. 設定ファイルを新しいマシンにコピーします。
-2. `PICOCLAW_KEY_PASSPHRASE` を同じ値に設定します。
-3. SSH 秘密鍵ファイルを同じパスにコピーします（または `PICOCLAW_SSH_KEY_PATH` を新しい場所に設定します）。
+2. `LIMULUS_KEY_PASSPHRASE` を同じ値に設定します。
+3. SSH 秘密鍵ファイルを同じパスにコピーします（または `LIMULUS_SSH_KEY_PATH` を新しい場所に設定します）。
 
 再暗号化は不要です。
 
@@ -152,7 +152,7 @@ SSH 秘密鍵が提供されている場合、暗号を破るには**両方**が
 
 ## セキュリティに関する考慮事項
 
-- **パスフレーズと SSH キーの両方が必須です。** SSH キーは第二要素として機能します — これがなければ暗号化/復号は失敗します。キーが存在しない場合は `picoclaw onboard` を実行して生成してください。
-- **SSH キーは実行時に読み取り専用です。** PicoClaw は SSH キーファイルへの書き込みや変更を行いません。
+- **パスフレーズと SSH キーの両方が必須です。** SSH キーは第二要素として機能します — これがなければ暗号化/復号は失敗します。キーが存在しない場合は `limulus onboard` を実行して生成してください。
+- **SSH キーは実行時に読み取り専用です。** Limulus は SSH キーファイルへの書き込みや変更を行いません。
 - **平文キーは引き続きサポートされます。** `enc://` を使用しない既存の設定は影響を受けません。
-- **`enc://` 形式はバージョン管理されています。** HKDF `info` フィールド（`picoclaw-credential-v1`）により、既存の暗号化値を壊すことなく将来のアルゴリズムアップグレードが可能です。
+- **`enc://` 形式はバージョン管理されています。** HKDF `info` フィールド（`limulus-credential-v1`）により、既存の暗号化値を壊すことなく将来のアルゴリズムアップグレードが可能です。

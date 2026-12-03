@@ -3,7 +3,7 @@
 // bridging their skills and MCP servers into the host.
 //
 // The package is pure logic with zero gateway dependencies — it only imports
-// the standard library so hosts (pkg/agent, pkg/skills, cmd/picoclaw) can
+// the standard library so hosts (pkg/agent, pkg/skills, cmd/limulus) can
 // bridge its outputs without import cycles.
 package agentplugins
 

@@ -14,7 +14,7 @@ import (
 
 	kagiopenapi "github.com/kagisearch/kagi-openapi-golang"
 
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 type KagiSearchProvider struct {

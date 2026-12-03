@@ -7,8 +7,8 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	picotools "github.com/sipeed/picoclaw/pkg/tools"
+	"github.com/dddpeter/limulus/pkg/config"
+	picotools "github.com/dddpeter/limulus/pkg/tools"
 )
 
 type toolCatalogEntry struct {

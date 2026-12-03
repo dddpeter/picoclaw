@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/providers"
 )
 
 // seedJSONLSession writes a minimal meta+jsonl pair for an opaque session.

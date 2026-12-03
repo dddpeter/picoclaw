@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/auth"
-	"github.com/sipeed/picoclaw/pkg/config"
-	ppid "github.com/sipeed/picoclaw/pkg/pid"
-	"github.com/sipeed/picoclaw/web/backend/utils"
+	"github.com/dddpeter/limulus/pkg/auth"
+	"github.com/dddpeter/limulus/pkg/config"
+	ppid "github.com/dddpeter/limulus/pkg/pid"
+	"github.com/dddpeter/limulus/web/backend/utils"
 )
 
 func boolPtr(b bool) *bool { return &b }
@@ -47,7 +47,7 @@ func startGatewayLikeProcess(t *testing.T) *exec.Cmd {
 	if runtime.GOOS == "windows" {
 		t.Skip("gateway-like process commandline check is not deterministic on Windows tests")
 	}
-	cmd = exec.Command("sh", "-c", "sleep 30 # picoclaw gateway")
+	cmd = exec.Command("sh", "-c", "sleep 30 # limulus gateway")
 
 	if err := cmd.Start(); err != nil {
 		t.Fatalf("Start() error = %v", err)
@@ -59,7 +59,7 @@ func startGatewayLikeProcess(t *testing.T) *exec.Cmd {
 func writeTestPidFile(t *testing.T, data ppid.PidFileData) string {
 	t.Helper()
 
-	path := filepath.Join(globalConfigDir(), ".picoclaw.pid")
+	path := filepath.Join(globalConfigDir(), ".limulus.pid")
 	raw, err := json.MarshalIndent(data, "", "  ")
 	if err != nil {
 		t.Fatalf("marshal pid file: %v", err)
@@ -104,7 +104,7 @@ func resetGatewayTestState(t *testing.T) {
 	originalRestartForceKillWindow := gatewayRestartForceKillWindow
 	originalRestartPollInterval := gatewayRestartPollInterval
 	resetGatewayCachesForTest()
-	t.Setenv("PICOCLAW_HOME", t.TempDir())
+	t.Setenv("LIMULUS_HOME", t.TempDir())
 	t.Cleanup(func() {
 		gatewayHealthGet = originalHealthGet
 		gatewayProcessMatcher = originalProcessMatcher
@@ -418,8 +418,8 @@ func TestLooksLikeGatewayCommandLine(t *testing.T) {
 		want    bool
 	}{
 		{
-			name:    "default picoclaw gateway",
-			cmdline: "/usr/local/bin/picoclaw gateway -E",
+			name:    "default limulus gateway",
+			cmdline: "/usr/local/bin/limulus gateway -E",
 			want:    true,
 		},
 		{
@@ -2374,11 +2374,11 @@ func TestGatewayRestartReturnsErrorStatusWhenReplacementFailsToStart(t *testing.
 		t.Fatalf("SaveConfig() error = %v", err)
 	}
 
-	invalidBinaryPath := filepath.Join(t.TempDir(), "fake-picoclaw")
+	invalidBinaryPath := filepath.Join(t.TempDir(), "fake-limulus")
 	if err := os.WriteFile(invalidBinaryPath, []byte("#!/bin/sh\n"), 0o644); err != nil {
 		t.Fatalf("WriteFile() error = %v", err)
 	}
-	t.Setenv("PICOCLAW_BINARY", invalidBinaryPath)
+	t.Setenv("LIMULUS_BINARY", invalidBinaryPath)
 
 	h := NewHandler(configPath)
 	mux := http.NewServeMux()
@@ -2551,30 +2551,30 @@ func TestGatewayClearLogsResetsBufferedHistory(t *testing.T) {
 	}
 }
 
-func TestFindPicoclawBinary_EnvOverride(t *testing.T) {
+func TestFindLimulusBinary_EnvOverride(t *testing.T) {
 	// Create a temporary file to act as the mock binary
 	tmpDir := t.TempDir()
-	mockBinary := filepath.Join(tmpDir, "picoclaw-mock")
+	mockBinary := filepath.Join(tmpDir, "limulus-mock")
 	if err := os.WriteFile(mockBinary, []byte("mock"), 0o755); err != nil {
 		t.Fatalf("WriteFile() error = %v", err)
 	}
 
-	t.Setenv("PICOCLAW_BINARY", mockBinary)
+	t.Setenv("LIMULUS_BINARY", mockBinary)
 
-	got := utils.FindPicoclawBinary()
+	got := utils.FindLimulusBinary()
 	if got != mockBinary {
-		t.Errorf("FindPicoclawBinary() = %q, want %q", got, mockBinary)
+		t.Errorf("FindLimulusBinary() = %q, want %q", got, mockBinary)
 	}
 }
 
-func TestFindPicoclawBinary_EnvOverride_InvalidPath(t *testing.T) {
-	// When PICOCLAW_BINARY points to a non-existent path, fall through to next strategy
-	t.Setenv("PICOCLAW_BINARY", "/nonexistent/picoclaw-binary")
+func TestFindLimulusBinary_EnvOverride_InvalidPath(t *testing.T) {
+	// When LIMULUS_BINARY points to a non-existent path, fall through to next strategy
+	t.Setenv("LIMULUS_BINARY", "/nonexistent/limulus-binary")
 
-	got := utils.FindPicoclawBinary()
-	// Should not return the invalid path; falls back to "picoclaw" or another found path
-	if got == "/nonexistent/picoclaw-binary" {
-		t.Errorf("FindPicoclawBinary() returned invalid env path %q, expected fallback", got)
+	got := utils.FindLimulusBinary()
+	// Should not return the invalid path; falls back to "limulus" or another found path
+	if got == "/nonexistent/limulus-binary" {
+		t.Errorf("FindLimulusBinary() returned invalid env path %q, expected fallback", got)
 	}
 }
 

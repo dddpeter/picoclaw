@@ -4,8 +4,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/providers"
 )
 
 // subagentToolNames are the registry tools that expose subagent spawning /

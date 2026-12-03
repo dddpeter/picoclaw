@@ -5,23 +5,23 @@ import (
 	"fmt"
 	"strings"
 
-	providercommon "github.com/sipeed/picoclaw/pkg/providers/common"
+	providercommon "github.com/dddpeter/limulus/pkg/providers/common"
 )
 
 type HeartbeatConfig struct {
-	Enabled  bool `json:"enabled"  env:"PICOCLAW_HEARTBEAT_ENABLED"`
-	Interval int  `json:"interval" env:"PICOCLAW_HEARTBEAT_INTERVAL"` // minutes, min 5
+	Enabled  bool `json:"enabled"  env:"LIMULUS_HEARTBEAT_ENABLED"`
+	Interval int  `json:"interval" env:"LIMULUS_HEARTBEAT_INTERVAL"` // minutes, min 5
 }
 
 type DevicesConfig struct {
-	Enabled    bool `json:"enabled"     env:"PICOCLAW_DEVICES_ENABLED"`
-	MonitorUSB bool `json:"monitor_usb" env:"PICOCLAW_DEVICES_MONITOR_USB"`
+	Enabled    bool `json:"enabled"     env:"LIMULUS_DEVICES_ENABLED"`
+	MonitorUSB bool `json:"monitor_usb" env:"LIMULUS_DEVICES_MONITOR_USB"`
 }
 
 type VoiceConfig struct {
-	ModelName         string `json:"model_name,omitempty"     env:"PICOCLAW_VOICE_MODEL_NAME"`
-	TTSModelName      string `json:"tts_model_name,omitempty" env:"PICOCLAW_VOICE_TTS_MODEL_NAME"`
-	EchoTranscription bool   `json:"echo_transcription"       env:"PICOCLAW_VOICE_ECHO_TRANSCRIPTION"`
+	ModelName         string `json:"model_name,omitempty"     env:"LIMULUS_VOICE_MODEL_NAME"`
+	TTSModelName      string `json:"tts_model_name,omitempty" env:"LIMULUS_VOICE_TTS_MODEL_NAME"`
+	EchoTranscription bool   `json:"echo_transcription"       env:"LIMULUS_VOICE_ECHO_TRANSCRIPTION"`
 }
 
 // ModelStreamingConfig gates provider streaming per model_list entry.
@@ -152,14 +152,14 @@ func (c *ModelConfig) SetAPIKey(value string) {
 }
 
 type BraveConfig struct {
-	Enabled bool          `json:"enabled"           yaml:"-"                  env:"PICOCLAW_TOOLS_WEB_BRAVE_ENABLED"`
-	APIKeys SecureStrings `json:"api_keys,omitzero" yaml:"api_keys,omitempty" env:"PICOCLAW_TOOLS_WEB_BRAVE_API_KEYS"`
+	Enabled bool          `json:"enabled"           yaml:"-"                  env:"LIMULUS_TOOLS_WEB_BRAVE_ENABLED"`
+	APIKeys SecureStrings `json:"api_keys,omitzero" yaml:"api_keys,omitempty" env:"LIMULUS_TOOLS_WEB_BRAVE_API_KEYS"`
 	// LegacyAPIKey tolerates the deprecated singular "api_key" spelling:
 	// sibling providers (gemini/glm_search/baidu_search) use it and older
 	// docs/examples advertised it here too. It is folded into APIKeys on
 	// decode (APIKeys wins when both are set) and never persisted back.
 	LegacyAPIKey SecureString `json:"api_key,omitzero"  yaml:"-"                  env:"-"`
-	MaxResults   int          `json:"max_results"       yaml:"-"                  env:"PICOCLAW_TOOLS_WEB_BRAVE_MAX_RESULTS"`
+	MaxResults   int          `json:"max_results"       yaml:"-"                  env:"LIMULUS_TOOLS_WEB_BRAVE_MAX_RESULTS"`
 }
 
 // UnmarshalJSON folds the deprecated singular "api_key" alias into APIKeys.
@@ -192,13 +192,13 @@ func (c *BraveConfig) SetAPIKeys(keys []string) {
 }
 
 type TavilyConfig struct {
-	Enabled bool          `json:"enabled"           yaml:"-"                  env:"PICOCLAW_TOOLS_WEB_TAVILY_ENABLED"`
-	APIKeys SecureStrings `json:"api_keys,omitzero" yaml:"api_keys,omitempty" env:"PICOCLAW_TOOLS_WEB_TAVILY_API_KEYS"`
+	Enabled bool          `json:"enabled"           yaml:"-"                  env:"LIMULUS_TOOLS_WEB_TAVILY_ENABLED"`
+	APIKeys SecureStrings `json:"api_keys,omitzero" yaml:"api_keys,omitempty" env:"LIMULUS_TOOLS_WEB_TAVILY_API_KEYS"`
 	// LegacyAPIKey tolerates the deprecated singular "api_key" spelling; see
 	// BraveConfig.LegacyAPIKey.
 	LegacyAPIKey SecureString `json:"api_key,omitzero"  yaml:"-"                  env:"-"`
-	BaseURL      string       `json:"base_url"          yaml:"-"                  env:"PICOCLAW_TOOLS_WEB_TAVILY_BASE_URL"`
-	MaxResults   int          `json:"max_results"       yaml:"-"                  env:"PICOCLAW_TOOLS_WEB_TAVILY_MAX_RESULTS"`
+	BaseURL      string       `json:"base_url"          yaml:"-"                  env:"LIMULUS_TOOLS_WEB_TAVILY_BASE_URL"`
+	MaxResults   int          `json:"max_results"       yaml:"-"                  env:"LIMULUS_TOOLS_WEB_TAVILY_MAX_RESULTS"`
 }
 
 // UnmarshalJSON folds the deprecated singular "api_key" alias into APIKeys.
@@ -235,13 +235,13 @@ func (c *TavilyConfig) SetAPIKeys(keys []string) {
 }
 
 type KagiConfig struct {
-	Enabled bool          `json:"enabled"           yaml:"-"                  env:"PICOCLAW_TOOLS_WEB_KAGI_ENABLED"`
-	APIKeys SecureStrings `json:"api_keys,omitzero" yaml:"api_keys,omitempty" env:"PICOCLAW_TOOLS_WEB_KAGI_API_KEYS"`
+	Enabled bool          `json:"enabled"           yaml:"-"                  env:"LIMULUS_TOOLS_WEB_KAGI_ENABLED"`
+	APIKeys SecureStrings `json:"api_keys,omitzero" yaml:"api_keys,omitempty" env:"LIMULUS_TOOLS_WEB_KAGI_API_KEYS"`
 	// LegacyAPIKey tolerates the deprecated singular "api_key" spelling; see
 	// BraveConfig.LegacyAPIKey.
 	LegacyAPIKey SecureString `json:"api_key,omitzero"  yaml:"-"                  env:"-"`
-	BaseURL      string       `json:"base_url"          yaml:"-"                  env:"PICOCLAW_TOOLS_WEB_KAGI_BASE_URL"`
-	MaxResults   int          `json:"max_results"       yaml:"-"                  env:"PICOCLAW_TOOLS_WEB_KAGI_MAX_RESULTS"`
+	BaseURL      string       `json:"base_url"          yaml:"-"                  env:"LIMULUS_TOOLS_WEB_KAGI_BASE_URL"`
+	MaxResults   int          `json:"max_results"       yaml:"-"                  env:"LIMULUS_TOOLS_WEB_KAGI_MAX_RESULTS"`
 }
 
 // UnmarshalJSON folds the deprecated singular "api_key" alias into APIKeys.
@@ -275,29 +275,29 @@ func (c *KagiConfig) SetAPIKeys(keys []string) {
 }
 
 type DuckDuckGoConfig struct {
-	Enabled    bool `json:"enabled"     env:"PICOCLAW_TOOLS_WEB_DUCKDUCKGO_ENABLED"`
-	MaxResults int  `json:"max_results" env:"PICOCLAW_TOOLS_WEB_DUCKDUCKGO_MAX_RESULTS"`
+	Enabled    bool `json:"enabled"     env:"LIMULUS_TOOLS_WEB_DUCKDUCKGO_ENABLED"`
+	MaxResults int  `json:"max_results" env:"LIMULUS_TOOLS_WEB_DUCKDUCKGO_MAX_RESULTS"`
 }
 
 type SogouConfig struct {
-	Enabled    bool `json:"enabled"     env:"PICOCLAW_TOOLS_WEB_SOGOU_ENABLED"`
-	MaxResults int  `json:"max_results" env:"PICOCLAW_TOOLS_WEB_SOGOU_MAX_RESULTS"`
+	Enabled    bool `json:"enabled"     env:"LIMULUS_TOOLS_WEB_SOGOU_ENABLED"`
+	MaxResults int  `json:"max_results" env:"LIMULUS_TOOLS_WEB_SOGOU_MAX_RESULTS"`
 }
 
 type GeminiSearchConfig struct {
-	Enabled    bool         `json:"enabled"          yaml:"-"                 env:"PICOCLAW_TOOLS_WEB_GEMINI_ENABLED"`
-	APIKey     SecureString `json:"api_key,omitzero" yaml:"api_key,omitempty" env:"PICOCLAW_TOOLS_WEB_GEMINI_API_KEY"`
-	Model      string       `json:"model"            yaml:"-"                 env:"PICOCLAW_TOOLS_WEB_GEMINI_MODEL"`
-	MaxResults int          `json:"max_results"      yaml:"-"                 env:"PICOCLAW_TOOLS_WEB_GEMINI_MAX_RESULTS"`
+	Enabled    bool         `json:"enabled"          yaml:"-"                 env:"LIMULUS_TOOLS_WEB_GEMINI_ENABLED"`
+	APIKey     SecureString `json:"api_key,omitzero" yaml:"api_key,omitempty" env:"LIMULUS_TOOLS_WEB_GEMINI_API_KEY"`
+	Model      string       `json:"model"            yaml:"-"                 env:"LIMULUS_TOOLS_WEB_GEMINI_MODEL"`
+	MaxResults int          `json:"max_results"      yaml:"-"                 env:"LIMULUS_TOOLS_WEB_GEMINI_MAX_RESULTS"`
 }
 
 type PerplexityConfig struct {
-	Enabled bool          `json:"enabled"           yaml:"-"                  env:"PICOCLAW_TOOLS_WEB_PERPLEXITY_ENABLED"`
-	APIKeys SecureStrings `json:"api_keys,omitzero" yaml:"api_keys,omitempty" env:"PICOCLAW_TOOLS_WEB_PERPLEXITY_API_KEYS"`
+	Enabled bool          `json:"enabled"           yaml:"-"                  env:"LIMULUS_TOOLS_WEB_PERPLEXITY_ENABLED"`
+	APIKeys SecureStrings `json:"api_keys,omitzero" yaml:"api_keys,omitempty" env:"LIMULUS_TOOLS_WEB_PERPLEXITY_API_KEYS"`
 	// LegacyAPIKey tolerates the deprecated singular "api_key" spelling; see
 	// BraveConfig.LegacyAPIKey.
 	LegacyAPIKey SecureString `json:"api_key,omitzero"  yaml:"-"                  env:"-"`
-	MaxResults   int          `json:"max_results"       yaml:"-"                  env:"PICOCLAW_TOOLS_WEB_PERPLEXITY_MAX_RESULTS"`
+	MaxResults   int          `json:"max_results"       yaml:"-"                  env:"LIMULUS_TOOLS_WEB_PERPLEXITY_MAX_RESULTS"`
 }
 
 // UnmarshalJSON folds the deprecated singular "api_key" alias into APIKeys.
@@ -326,26 +326,26 @@ func (c *PerplexityConfig) SetAPIKey(key string) {
 }
 
 type SearXNGConfig struct {
-	Enabled    bool   `json:"enabled"     env:"PICOCLAW_TOOLS_WEB_SEARXNG_ENABLED"`
-	BaseURL    string `json:"base_url"    env:"PICOCLAW_TOOLS_WEB_SEARXNG_BASE_URL"`
-	MaxResults int    `json:"max_results" env:"PICOCLAW_TOOLS_WEB_SEARXNG_MAX_RESULTS"`
+	Enabled    bool   `json:"enabled"     env:"LIMULUS_TOOLS_WEB_SEARXNG_ENABLED"`
+	BaseURL    string `json:"base_url"    env:"LIMULUS_TOOLS_WEB_SEARXNG_BASE_URL"`
+	MaxResults int    `json:"max_results" env:"LIMULUS_TOOLS_WEB_SEARXNG_MAX_RESULTS"`
 }
 
 type GLMSearchConfig struct {
-	Enabled bool         `json:"enabled"          yaml:"-"                 env:"PICOCLAW_TOOLS_WEB_GLM_ENABLED"`
-	APIKey  SecureString `json:"api_key,omitzero" yaml:"api_key,omitempty" env:"PICOCLAW_TOOLS_WEB_GLM_API_KEY"`
-	BaseURL string       `json:"base_url"         yaml:"-"                 env:"PICOCLAW_TOOLS_WEB_GLM_BASE_URL"`
+	Enabled bool         `json:"enabled"          yaml:"-"                 env:"LIMULUS_TOOLS_WEB_GLM_ENABLED"`
+	APIKey  SecureString `json:"api_key,omitzero" yaml:"api_key,omitempty" env:"LIMULUS_TOOLS_WEB_GLM_API_KEY"`
+	BaseURL string       `json:"base_url"         yaml:"-"                 env:"LIMULUS_TOOLS_WEB_GLM_BASE_URL"`
 	// SearchEngine specifies the search backend: "search_std" (default),
 	// "search_pro", "search_pro_sogou", or "search_pro_quark".
-	SearchEngine string `json:"search_engine"    yaml:"-"                 env:"PICOCLAW_TOOLS_WEB_GLM_SEARCH_ENGINE"`
-	MaxResults   int    `json:"max_results"      yaml:"-"                 env:"PICOCLAW_TOOLS_WEB_GLM_MAX_RESULTS"`
+	SearchEngine string `json:"search_engine"    yaml:"-"                 env:"LIMULUS_TOOLS_WEB_GLM_SEARCH_ENGINE"`
+	MaxResults   int    `json:"max_results"      yaml:"-"                 env:"LIMULUS_TOOLS_WEB_GLM_MAX_RESULTS"`
 }
 
 type BaiduSearchConfig struct {
-	Enabled    bool         `json:"enabled"          yaml:"-"                 env:"PICOCLAW_TOOLS_WEB_BAIDU_ENABLED"`
-	APIKey     SecureString `json:"api_key,omitzero" yaml:"api_key,omitempty" env:"PICOCLAW_TOOLS_WEB_BAIDU_API_KEY"`
-	BaseURL    string       `json:"base_url"         yaml:"-"                 env:"PICOCLAW_TOOLS_WEB_BAIDU_BASE_URL"`
-	MaxResults int          `json:"max_results"      yaml:"-"                 env:"PICOCLAW_TOOLS_WEB_BAIDU_MAX_RESULTS"`
+	Enabled    bool         `json:"enabled"          yaml:"-"                 env:"LIMULUS_TOOLS_WEB_BAIDU_ENABLED"`
+	APIKey     SecureString `json:"api_key,omitzero" yaml:"api_key,omitempty" env:"LIMULUS_TOOLS_WEB_BAIDU_API_KEY"`
+	BaseURL    string       `json:"base_url"         yaml:"-"                 env:"LIMULUS_TOOLS_WEB_BAIDU_BASE_URL"`
+	MaxResults int          `json:"max_results"      yaml:"-"                 env:"LIMULUS_TOOLS_WEB_BAIDU_MAX_RESULTS"`
 }
 
 func toNameIndex(list []*ModelConfig) []string {

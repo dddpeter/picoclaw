@@ -1,4 +1,4 @@
-// PicoClaw - Ultra-lightweight personal AI agent
+// Limulus - Ultra-lightweight personal AI agent
 // License: MIT
 
 package agent
@@ -11,14 +11,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/commands"
-	"github.com/sipeed/picoclaw/pkg/constants"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/memory"
-	"github.com/sipeed/picoclaw/pkg/providers"
-	"github.com/sipeed/picoclaw/pkg/session"
-	"github.com/sipeed/picoclaw/pkg/tools"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/commands"
+	"github.com/dddpeter/limulus/pkg/constants"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/memory"
+	"github.com/dddpeter/limulus/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/session"
+	"github.com/dddpeter/limulus/pkg/tools"
 )
 
 // ask_user (octop borrowing §三): the agent asks the user structured

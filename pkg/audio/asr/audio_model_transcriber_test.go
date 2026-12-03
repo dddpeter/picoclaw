@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/providers"
 )
 
 var _ Transcriber = (*AudioModelTranscriber)(nil)

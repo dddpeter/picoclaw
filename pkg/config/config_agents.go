@@ -147,17 +147,17 @@ type RoutingConfig struct {
 
 // SubTurnConfig configures the SubTurn execution system.
 type SubTurnConfig struct {
-	MaxDepth              int `json:"max_depth"               env:"PICOCLAW_AGENTS_DEFAULTS_SUBTURN_MAX_DEPTH"`
-	MaxConcurrent         int `json:"max_concurrent"          env:"PICOCLAW_AGENTS_DEFAULTS_SUBTURN_MAX_CONCURRENT"`
-	DefaultTimeoutMinutes int `json:"default_timeout_minutes" env:"PICOCLAW_AGENTS_DEFAULTS_SUBTURN_DEFAULT_TIMEOUT_MINUTES"`
-	DefaultTokenBudget    int `json:"default_token_budget"    env:"PICOCLAW_AGENTS_DEFAULTS_SUBTURN_DEFAULT_TOKEN_BUDGET"`
-	ConcurrencyTimeoutSec int `json:"concurrency_timeout_sec" env:"PICOCLAW_AGENTS_DEFAULTS_SUBTURN_CONCURRENCY_TIMEOUT_SEC"`
+	MaxDepth              int `json:"max_depth"               env:"LIMULUS_AGENTS_DEFAULTS_SUBTURN_MAX_DEPTH"`
+	MaxConcurrent         int `json:"max_concurrent"          env:"LIMULUS_AGENTS_DEFAULTS_SUBTURN_MAX_CONCURRENT"`
+	DefaultTimeoutMinutes int `json:"default_timeout_minutes" env:"LIMULUS_AGENTS_DEFAULTS_SUBTURN_DEFAULT_TIMEOUT_MINUTES"`
+	DefaultTokenBudget    int `json:"default_token_budget"    env:"LIMULUS_AGENTS_DEFAULTS_SUBTURN_DEFAULT_TOKEN_BUDGET"`
+	ConcurrencyTimeoutSec int `json:"concurrency_timeout_sec" env:"LIMULUS_AGENTS_DEFAULTS_SUBTURN_CONCURRENCY_TIMEOUT_SEC"`
 }
 
 type ToolFeedbackConfig struct {
-	Enabled          bool `json:"enabled"           env:"PICOCLAW_AGENTS_DEFAULTS_TOOL_FEEDBACK_ENABLED"`
-	MaxArgsLength    int  `json:"max_args_length"   env:"PICOCLAW_AGENTS_DEFAULTS_TOOL_FEEDBACK_MAX_ARGS_LENGTH"`
-	SeparateMessages bool `json:"separate_messages" env:"PICOCLAW_AGENTS_DEFAULTS_TOOL_FEEDBACK_SEPARATE_MESSAGES"`
+	Enabled          bool `json:"enabled"           env:"LIMULUS_AGENTS_DEFAULTS_TOOL_FEEDBACK_ENABLED"`
+	MaxArgsLength    int  `json:"max_args_length"   env:"LIMULUS_AGENTS_DEFAULTS_TOOL_FEEDBACK_MAX_ARGS_LENGTH"`
+	SeparateMessages bool `json:"separate_messages" env:"LIMULUS_AGENTS_DEFAULTS_TOOL_FEEDBACK_SEPARATE_MESSAGES"`
 }
 
 // IdleCompactConfig configures the idle-session compaction scanner.
@@ -244,58 +244,58 @@ func (c *SplitTurnConfig) EffectiveKeepRecentTokens() int {
 }
 
 type AgentDefaults struct {
-	Workspace                 string   `json:"workspace"                                  env:"PICOCLAW_AGENTS_DEFAULTS_WORKSPACE"`
-	RestrictToWorkspace       bool     `json:"restrict_to_workspace"                      env:"PICOCLAW_AGENTS_DEFAULTS_RESTRICT_TO_WORKSPACE"`
-	AllowReadOutsideWorkspace bool     `json:"allow_read_outside_workspace"               env:"PICOCLAW_AGENTS_DEFAULTS_ALLOW_READ_OUTSIDE_WORKSPACE"`
-	Provider                  string   `json:"provider"                                   env:"PICOCLAW_AGENTS_DEFAULTS_PROVIDER"`
-	ModelName                 string   `json:"model_name"                                 env:"PICOCLAW_AGENTS_DEFAULTS_MODEL_NAME"`
+	Workspace                 string   `json:"workspace"                                  env:"LIMULUS_AGENTS_DEFAULTS_WORKSPACE"`
+	RestrictToWorkspace       bool     `json:"restrict_to_workspace"                      env:"LIMULUS_AGENTS_DEFAULTS_RESTRICT_TO_WORKSPACE"`
+	AllowReadOutsideWorkspace bool     `json:"allow_read_outside_workspace"               env:"LIMULUS_AGENTS_DEFAULTS_ALLOW_READ_OUTSIDE_WORKSPACE"`
+	Provider                  string   `json:"provider"                                   env:"LIMULUS_AGENTS_DEFAULTS_PROVIDER"`
+	ModelName                 string   `json:"model_name"                                 env:"LIMULUS_AGENTS_DEFAULTS_MODEL_NAME"`
 	ModelFallbacks            []string `json:"model_fallbacks,omitempty"`
-	ImageModel                string   `json:"image_model,omitempty"                      env:"PICOCLAW_AGENTS_DEFAULTS_IMAGE_MODEL"`
+	ImageModel                string   `json:"image_model,omitempty"                      env:"LIMULUS_AGENTS_DEFAULTS_IMAGE_MODEL"`
 	ImageModelFallbacks       []string `json:"image_model_fallbacks,omitempty"`
-	MaxTokens                 int      `json:"max_tokens"                                 env:"PICOCLAW_AGENTS_DEFAULTS_MAX_TOKENS"`
-	ContextWindow             int      `json:"context_window,omitempty"                   env:"PICOCLAW_AGENTS_DEFAULTS_CONTEXT_WINDOW"`
-	Temperature               *float64 `json:"temperature,omitempty"                      env:"PICOCLAW_AGENTS_DEFAULTS_TEMPERATURE"`
-	MaxToolIterations         int      `json:"max_tool_iterations"                        env:"PICOCLAW_AGENTS_DEFAULTS_MAX_TOOL_ITERATIONS"`
+	MaxTokens                 int      `json:"max_tokens"                                 env:"LIMULUS_AGENTS_DEFAULTS_MAX_TOKENS"`
+	ContextWindow             int      `json:"context_window,omitempty"                   env:"LIMULUS_AGENTS_DEFAULTS_CONTEXT_WINDOW"`
+	Temperature               *float64 `json:"temperature,omitempty"                      env:"LIMULUS_AGENTS_DEFAULTS_TEMPERATURE"`
+	MaxToolIterations         int      `json:"max_tool_iterations"                        env:"LIMULUS_AGENTS_DEFAULTS_MAX_TOOL_ITERATIONS"`
 	// AutoContinueTurns is the number of extra turns spawned after a turn
 	// ends at max_tool_iterations without a final answer (fork feature:
 	// long-task auto-continue). 0 disables it.
-	AutoContinueTurns int `json:"auto_continue_turns,omitempty"              env:"PICOCLAW_AGENTS_DEFAULTS_AUTO_CONTINUE_TURNS"`
+	AutoContinueTurns int `json:"auto_continue_turns,omitempty"              env:"LIMULUS_AGENTS_DEFAULTS_AUTO_CONTINUE_TURNS"`
 	// AnswerContinuationLimit caps the auto-continuation rounds that stitch
 	// a direct answer cut by an output-token cap (server-side channel caps
 	// surface as finish_reason=length regardless of the requested
 	// max_tokens). nil = default (3); 0 disables continuation (the answer
 	// ends with the truncation note immediately).
-	AnswerContinuationLimit *int `json:"answer_continuation_limit,omitempty"        env:"PICOCLAW_AGENTS_DEFAULTS_ANSWER_CONTINUATION_LIMIT"`
+	AnswerContinuationLimit *int `json:"answer_continuation_limit,omitempty"        env:"LIMULUS_AGENTS_DEFAULTS_ANSWER_CONTINUATION_LIMIT"`
 	// ProgressHeartbeatSeconds is the idle interval for the long-task
 	// progress heartbeat on streaming cards (fork feature). 0 disables it.
-	ProgressHeartbeatSeconds int `json:"progress_heartbeat_seconds,omitempty"       env:"PICOCLAW_AGENTS_DEFAULTS_PROGRESS_HEARTBEAT_SECONDS"`
+	ProgressHeartbeatSeconds int `json:"progress_heartbeat_seconds,omitempty"       env:"LIMULUS_AGENTS_DEFAULTS_PROGRESS_HEARTBEAT_SECONDS"`
 	// ProgressStallInterruptSeconds is the idle threshold after which the
 	// stall watchdog requests a graceful interrupt (plus provider-call
 	// cancel) so a hung turn can finalize and release the session. If the
 	// turn still shows no activity one heartbeat interval later, a hard
 	// abort follows. 0 disables the watchdog (fork feature).
-	ProgressStallInterruptSeconds int `json:"progress_stall_interrupt_seconds,omitempty" env:"PICOCLAW_AGENTS_DEFAULTS_PROGRESS_STALL_INTERRUPT_SECONDS"`
+	ProgressStallInterruptSeconds int `json:"progress_stall_interrupt_seconds,omitempty" env:"LIMULUS_AGENTS_DEFAULTS_PROGRESS_STALL_INTERRUPT_SECONDS"`
 	// AskTimeoutMS bounds one ask_user wait before it soft-fails as "user
 	// did not answer" (octop borrowing §三; fork feature). Unlike the
 	// approval timeout this is a UX bound, not a safety gate: expiry lets
 	// the model continue with a safe default. 0/negative = default
 	// (10 minutes, agent.defaultAskUserTimeout).
-	AskTimeoutMS              int                 `json:"ask_timeout_ms,omitempty"                   env:"PICOCLAW_AGENTS_DEFAULTS_ASK_TIMEOUT_MS"`
-	SummarizeMessageThreshold int                 `json:"summarize_message_threshold"                env:"PICOCLAW_AGENTS_DEFAULTS_SUMMARIZE_MESSAGE_THRESHOLD"`
-	SummarizeTokenPercent     int                 `json:"summarize_token_percent"                    env:"PICOCLAW_AGENTS_DEFAULTS_SUMMARIZE_TOKEN_PERCENT"`
-	MaxMediaSize              int                 `json:"max_media_size,omitempty"                   env:"PICOCLAW_AGENTS_DEFAULTS_MAX_MEDIA_SIZE"`
-	MaxContextImages          int                 `json:"max_context_images,omitempty"               env:"PICOCLAW_AGENTS_DEFAULTS_MAX_CONTEXT_IMAGES"`
+	AskTimeoutMS              int                 `json:"ask_timeout_ms,omitempty"                   env:"LIMULUS_AGENTS_DEFAULTS_ASK_TIMEOUT_MS"`
+	SummarizeMessageThreshold int                 `json:"summarize_message_threshold"                env:"LIMULUS_AGENTS_DEFAULTS_SUMMARIZE_MESSAGE_THRESHOLD"`
+	SummarizeTokenPercent     int                 `json:"summarize_token_percent"                    env:"LIMULUS_AGENTS_DEFAULTS_SUMMARIZE_TOKEN_PERCENT"`
+	MaxMediaSize              int                 `json:"max_media_size,omitempty"                   env:"LIMULUS_AGENTS_DEFAULTS_MAX_MEDIA_SIZE"`
+	MaxContextImages          int                 `json:"max_context_images,omitempty"               env:"LIMULUS_AGENTS_DEFAULTS_MAX_CONTEXT_IMAGES"`
 	Routing                   *RoutingConfig      `json:"routing,omitempty"`
-	SteeringMode              string              `json:"steering_mode,omitempty"                    env:"PICOCLAW_AGENTS_DEFAULTS_STEERING_MODE"`      // "one-at-a-time" (default) or "all"
-	MaxParallelTurns          int                 `json:"max_parallel_turns"                         env:"PICOCLAW_AGENTS_DEFAULTS_MAX_PARALLEL_TURNS"` // Max concurrent turns (0 or 1 = sequential)
-	SubTurn                   SubTurnConfig       `json:"subturn"                                                                                                    envPrefix:"PICOCLAW_AGENTS_DEFAULTS_SUBTURN_"`
+	SteeringMode              string              `json:"steering_mode,omitempty"                    env:"LIMULUS_AGENTS_DEFAULTS_STEERING_MODE"`      // "one-at-a-time" (default) or "all"
+	MaxParallelTurns          int                 `json:"max_parallel_turns"                         env:"LIMULUS_AGENTS_DEFAULTS_MAX_PARALLEL_TURNS"` // Max concurrent turns (0 or 1 = sequential)
+	SubTurn                   SubTurnConfig       `json:"subturn"                                                                                                   envPrefix:"LIMULUS_AGENTS_DEFAULTS_SUBTURN_"`
 	ToolFeedback              ToolFeedbackConfig  `json:"tool_feedback,omitempty"`
-	SplitOnMarker             bool                `json:"split_on_marker"                            env:"PICOCLAW_AGENTS_DEFAULTS_SPLIT_ON_MARKER"` // split messages on <|[SPLIT]|> marker
-	ContextManager            string              `json:"context_manager,omitempty"                  env:"PICOCLAW_AGENTS_DEFAULTS_CONTEXT_MANAGER"`
-	ContextManagerConfig      json.RawMessage     `json:"context_manager_config,omitempty"           env:"PICOCLAW_AGENTS_DEFAULTS_CONTEXT_MANAGER_CONFIG"`
+	SplitOnMarker             bool                `json:"split_on_marker"                            env:"LIMULUS_AGENTS_DEFAULTS_SPLIT_ON_MARKER"` // split messages on <|[SPLIT]|> marker
+	ContextManager            string              `json:"context_manager,omitempty"                  env:"LIMULUS_AGENTS_DEFAULTS_CONTEXT_MANAGER"`
+	ContextManagerConfig      json.RawMessage     `json:"context_manager_config,omitempty"           env:"LIMULUS_AGENTS_DEFAULTS_CONTEXT_MANAGER_CONFIG"`
 	TurnProfile               TurnProfileConfig   `json:"turn_profile,omitempty"`
-	MaxLLMRetries             int                 `json:"max_llm_retries,omitempty"                  env:"PICOCLAW_AGENTS_DEFAULTS_MAX_LLM_RETRIES"`
-	LLMRetryBackoffSecs       int                 `json:"llm_retry_backoff_secs,omitempty"           env:"PICOCLAW_AGENTS_DEFAULTS_LLM_RETRY_BACKOFF_SECS"`
+	MaxLLMRetries             int                 `json:"max_llm_retries,omitempty"                  env:"LIMULUS_AGENTS_DEFAULTS_MAX_LLM_RETRIES"`
+	LLMRetryBackoffSecs       int                 `json:"llm_retry_backoff_secs,omitempty"           env:"LIMULUS_AGENTS_DEFAULTS_LLM_RETRY_BACKOFF_SECS"`
 	LoopDetection             LoopDetectionConfig `json:"loop_detection,omitempty"`
 	// RestartRecovery controls post-restart sealing/notification for sessions
 	// whose turn was interrupted by a gateway restart (fork feature).
@@ -313,13 +313,13 @@ type AgentDefaults struct {
 	// every turn). 0 = default 0.75. FreshTailMessages additionally
 	// controls how many recent messages seahorse never summarizes (0 =
 	// default 128).
-	CompactUsageThreshold float64 `json:"compact_usage_threshold,omitempty"          env:"PICOCLAW_AGENTS_DEFAULTS_COMPACT_USAGE_THRESHOLD"`
+	CompactUsageThreshold float64 `json:"compact_usage_threshold,omitempty"          env:"LIMULUS_AGENTS_DEFAULTS_COMPACT_USAGE_THRESHOLD"`
 	// CompactToolTriggerRatio is the usage ratio at which the model-initiated
 	// compact_context tool agrees to request compaction. 0 = half the compact
 	// usage threshold (agentscope-go borrowing §二: the automatic path already
 	// fires at the full threshold, an identical tool threshold would leave the
 	// tool nothing to do).
-	CompactToolTriggerRatio float64 `json:"compact_tool_trigger_ratio,omitempty"       env:"PICOCLAW_AGENTS_DEFAULTS_COMPACT_TOOL_TRIGGER_RATIO"`
+	CompactToolTriggerRatio float64 `json:"compact_tool_trigger_ratio,omitempty"       env:"LIMULUS_AGENTS_DEFAULTS_COMPACT_TOOL_TRIGGER_RATIO"`
 	// SplitTurn configures mid-turn prefix summarization for long heavy
 	// turns whose active-turn tail alone overflows the context window
 	// (fork feature). Nil = enabled with default keep_recent_tokens.
@@ -330,7 +330,7 @@ type AgentDefaults struct {
 	// question starts from a compacted steady state. Nil = enabled with
 	// defaults.
 	IdleCompact       *IdleCompactConfig `json:"idle_compact,omitempty"`
-	FreshTailMessages int                `json:"fresh_tail_messages,omitempty"              env:"PICOCLAW_AGENTS_DEFAULTS_FRESH_TAIL_MESSAGES"`
+	FreshTailMessages int                `json:"fresh_tail_messages,omitempty"              env:"LIMULUS_AGENTS_DEFAULTS_FRESH_TAIL_MESSAGES"`
 	// TrustConfiguredContextWindow opts out of the context-window sanity clamp
 	// (fork feature). agents.defaults.context_window is often set from
 	// marketing numbers (e.g. 1M) while the real model window is far smaller;
@@ -339,14 +339,14 @@ type AgentDefaults struct {
 	// (false): a configured window above 256k is clamped to 256k and a
 	// warning is logged. Set true only for models whose real window truly
 	// exceeds the clamp.
-	TrustConfiguredContextWindow bool `json:"trust_configured_context_window,omitempty"  env:"PICOCLAW_AGENTS_DEFAULTS_TRUST_CONFIGURED_CONTEXT_WINDOW"`
+	TrustConfiguredContextWindow bool `json:"trust_configured_context_window,omitempty"  env:"LIMULUS_AGENTS_DEFAULTS_TRUST_CONFIGURED_CONTEXT_WINDOW"`
 	// CooldownEnabled disables per-candidate failure cooldowns when false
 	// (fork feature). Nil (omitted) keeps cooldowns enabled — the default
 	// protects against 429 storms; personal deployments that prefer
 	// always-try semantics can turn it off. Independent of the fallback
 	// chain's exhaustion bypass (all-candidates-cooling still gets one
 	// forced attempt either way).
-	CooldownEnabled *bool `json:"cooldown_enabled,omitempty"                 env:"PICOCLAW_AGENTS_DEFAULTS_COOLDOWN_ENABLED"`
+	CooldownEnabled *bool `json:"cooldown_enabled,omitempty"                 env:"LIMULUS_AGENTS_DEFAULTS_COOLDOWN_ENABLED"`
 }
 
 // EffectiveCooldownEnabled reports whether provider failure cooldowns are
@@ -363,16 +363,16 @@ func (d *AgentDefaults) EffectiveCooldownEnabled() bool {
 // pkg/agent/restart_recovery.go).
 type RestartRecoveryConfig struct {
 	// Enabled is nil when unset, which means enabled (fork convention).
-	Enabled *bool `json:"enabled,omitempty"                   env:"PICOCLAW_AGENTS_DEFAULTS_RESTART_RECOVERY_ENABLED"`
+	Enabled *bool `json:"enabled,omitempty"                   env:"LIMULUS_AGENTS_DEFAULTS_RESTART_RECOVERY_ENABLED"`
 	// NotifyWindowHours limits notifications to sessions whose on-disk record
 	// changed within this window. 0 disables notifications (sealing still
 	// happens). This is a freshness filter, NOT a repeat interval.
-	NotifyWindowHours int `json:"notify_window_hours,omitempty"       env:"PICOCLAW_AGENTS_DEFAULTS_RESTART_RECOVERY_NOTIFY_WINDOW_HOURS"`
+	NotifyWindowHours int `json:"notify_window_hours,omitempty"       env:"LIMULUS_AGENTS_DEFAULTS_RESTART_RECOVERY_NOTIFY_WINDOW_HOURS"`
 	// ReminderIntervalMinutes re-notifies sessions that received no user
 	// message after the first notification. 0 disables re-reminders.
-	ReminderIntervalMinutes int `json:"reminder_interval_minutes,omitempty" env:"PICOCLAW_AGENTS_DEFAULTS_RESTART_RECOVERY_REMINDER_INTERVAL_MINUTES"`
+	ReminderIntervalMinutes int `json:"reminder_interval_minutes,omitempty" env:"LIMULUS_AGENTS_DEFAULTS_RESTART_RECOVERY_REMINDER_INTERVAL_MINUTES"`
 	// ReminderMax caps re-reminders per session.
-	ReminderMax int `json:"reminder_max,omitempty"              env:"PICOCLAW_AGENTS_DEFAULTS_RESTART_RECOVERY_REMINDER_MAX"`
+	ReminderMax int `json:"reminder_max,omitempty"              env:"LIMULUS_AGENTS_DEFAULTS_RESTART_RECOVERY_REMINDER_MAX"`
 }
 
 // IsEnabled reports whether restart recovery runs; absent block = enabled.
@@ -390,9 +390,9 @@ func (c RestartRecoveryConfig) IsEnabled() bool {
 type LoopDetectionConfig struct {
 	// Enabled is nil when unset, which means enabled — existing configs
 	// without the loop_detection block must not silently turn it off.
-	Enabled             *bool `json:"enabled,omitempty"     env:"PICOCLAW_AGENTS_DEFAULTS_LOOP_DETECTION_ENABLED"`
-	BashRetryThreshold  int   `json:"bash_retry_threshold"  env:"PICOCLAW_AGENTS_DEFAULTS_LOOP_DETECTION_BASH_RETRY_THRESHOLD"`  // consecutive identical failed commands
-	EditStreakThreshold int   `json:"edit_streak_threshold" env:"PICOCLAW_AGENTS_DEFAULTS_LOOP_DETECTION_EDIT_STREAK_THRESHOLD"` // consecutive edit-class calls
+	Enabled             *bool `json:"enabled,omitempty"     env:"LIMULUS_AGENTS_DEFAULTS_LOOP_DETECTION_ENABLED"`
+	BashRetryThreshold  int   `json:"bash_retry_threshold"  env:"LIMULUS_AGENTS_DEFAULTS_LOOP_DETECTION_BASH_RETRY_THRESHOLD"`  // consecutive identical failed commands
+	EditStreakThreshold int   `json:"edit_streak_threshold" env:"LIMULUS_AGENTS_DEFAULTS_LOOP_DETECTION_EDIT_STREAK_THRESHOLD"` // consecutive edit-class calls
 }
 
 // SessionTitleConfig controls two-phase session titling: a deterministic
@@ -401,7 +401,7 @@ type LoopDetectionConfig struct {
 type SessionTitleConfig struct {
 	// Enabled is nil when unset, which means enabled — existing configs
 	// without the session_titles block must not silently turn it off.
-	Enabled *bool `json:"enabled,omitempty" env:"PICOCLAW_AGENTS_DEFAULTS_SESSION_TITLES_ENABLED"`
+	Enabled *bool `json:"enabled,omitempty" env:"LIMULUS_AGENTS_DEFAULTS_SESSION_TITLES_ENABLED"`
 }
 
 // SessionTitlesEnabled reports whether session titling is active (nil = on).

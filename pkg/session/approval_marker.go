@@ -3,7 +3,7 @@ package session //nolint:dupl // deliberate parallel structure: approval and ask
 import (
 	"log"
 
-	"github.com/sipeed/picoclaw/pkg/memory"
+	"github.com/dddpeter/limulus/pkg/memory"
 )
 
 // ApprovalMarkerStore persists pending HITL approval questions (fork feature,

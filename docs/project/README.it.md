@@ -1,17 +1,17 @@
 <div align="center">
-<img src="../../assets/logo.webp" alt="PicoClaw" width="512">
+<img src="../../assets/logo.webp" alt="Limulus" width="512">
 
-<h1>PicoClaw: Assistente IA Ultra-Efficiente in Go</h1>
+<h1>Limulus: Assistente IA Ultra-Efficiente in Go</h1>
 
-<h3>Hardware da $10 · 10MB di RAM · Avvio in ms · Let's Go, PicoClaw!</h3>
+<h3>Hardware da $10 · 10MB di RAM · Avvio in ms · Let's Go, Limulus!</h3>
   <p>
     <img src="https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat&logo=go&logoColor=white" alt="Go">
     <img src="https://img.shields.io/badge/Arch-x86__64%2C%20ARM64%2C%20MIPS%2C%20RISC--V%2C%20LoongArch-blue" alt="Hardware">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
     <br>
-    <a href="https://picoclaw.io"><img src="https://img.shields.io/badge/Website-picoclaw.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
-    <a href="https://docs.picoclaw.io/"><img src="https://img.shields.io/badge/Docs-Official-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
-    <a href="https://deepwiki.com/sipeed/picoclaw"><img src="https://img.shields.io/badge/Wiki-DeepWiki-FFA500?style=flat&logo=wikipedia&logoColor=white" alt="Wiki"></a>
+    <a href="https://limulus.io"><img src="https://img.shields.io/badge/Website-limulus.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
+    <a href="https://docs.limulus.io/"><img src="https://img.shields.io/badge/Docs-Official-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
+    <a href="https://deepwiki.com/dddpeter/limulus"><img src="https://img.shields.io/badge/Wiki-DeepWiki-FFA500?style=flat&logo=wikipedia&logoColor=white" alt="Wiki"></a>
     <br>
     <a href="https://x.com/SipeedIO"><img src="https://img.shields.io/badge/X_(Twitter)-SipeedIO-black?style=flat&logo=x&logoColor=white" alt="Twitter"></a>
     <a href="../../assets/wechat.png"><img src="https://img.shields.io/badge/WeChat-Group-41d56b?style=flat&logo=wechat&logoColor=white"></a>
@@ -24,9 +24,9 @@
 
 ---
 
-> **PicoClaw** è un progetto open-source indipendente avviato da [Sipeed](https://sipeed.com), scritto interamente in **Go** da zero — non è un fork di OpenClaw, NanoBot o di qualsiasi altro progetto.
+> **Limulus** è un progetto open-source indipendente avviato da [Sipeed](https://sipeed.com), scritto interamente in **Go** da zero — non è un fork di OpenClaw, NanoBot o di qualsiasi altro progetto.
 
-**PicoClaw** è un assistente IA personale ultra-leggero ispirato a [NanoBot](https://github.com/HKUDS/nanobot). È stato riscritto da zero in **Go** attraverso un processo di "auto-bootstrapping" — l'Agent IA stesso ha guidato la migrazione architetturale e l'ottimizzazione del codice.
+**Limulus** è un assistente IA personale ultra-leggero ispirato a [NanoBot](https://github.com/HKUDS/nanobot). È stato riscritto da zero in **Go** attraverso un processo di "auto-bootstrapping" — l'Agent IA stesso ha guidato la migrazione architetturale e l'ottimizzazione del codice.
 
 **Funziona su hardware da $10 con <10MB di RAM** — il 99% di memoria in meno rispetto a OpenClaw e il 98% più economico di un Mac mini!
 
@@ -34,7 +34,7 @@
 <tr align="center">
 <td align="center" valign="top">
 <p align="center">
-<img src="../../assets/picoclaw_mem.gif" width="360" height="240">
+<img src="../../assets/limulus_mem.gif" width="360" height="240">
 </p>
 </td>
 <td align="center" valign="top">
@@ -48,15 +48,15 @@
 > [!CAUTION]
 > **Avviso di Sicurezza**
 >
-> * **NESSUNA CRYPTO:** PicoClaw **non** ha emesso token o criptovalute ufficiali. Qualsiasi annuncio su `pump.fun` o altre piattaforme di trading è una **truffa**.
-> * **DOMINIO UFFICIALE:** L'**UNICO** sito ufficiale è **[picoclaw.io](https://picoclaw.io)**, e il sito aziendale è **[sipeed.com](https://sipeed.com)**
+> * **NESSUNA CRYPTO:** Limulus **non** ha emesso token o criptovalute ufficiali. Qualsiasi annuncio su `pump.fun` o altre piattaforme di trading è una **truffa**.
+> * **DOMINIO UFFICIALE:** L'**UNICO** sito ufficiale è **[limulus.io](https://limulus.io)**, e il sito aziendale è **[sipeed.com](https://sipeed.com)**
 > * **ATTENZIONE:** Molti domini `.ai/.org/.com/.net/...` sono stati registrati da terze parti. Non fidarti di essi.
-> * **NOTA:** PicoClaw è in fase di sviluppo iniziale rapido. Potrebbero esserci problemi di sicurezza non risolti. Non distribuire in produzione prima della v1.0.
-> * **NOTA:** PicoClaw ha recentemente unito molte PR. Le build recenti potrebbero usare 10-20MB di RAM. L'ottimizzazione delle risorse è pianificata dopo la stabilizzazione delle funzionalità.
+> * **NOTA:** Limulus è in fase di sviluppo iniziale rapido. Potrebbero esserci problemi di sicurezza non risolti. Non distribuire in produzione prima della v1.0.
+> * **NOTA:** Limulus ha recentemente unito molte PR. Le build recenti potrebbero usare 10-20MB di RAM. L'ottimizzazione delle risorse è pianificata dopo la stabilizzazione delle funzionalità.
 
 ## 📢 Novità
 
-2026-05-11 🛒 **LicheeRV-Claw disponibile su AliExpress!** Ora puoi acquistare LicheeRV-Claw su [AliExpress](https://www.aliexpress.com/item/1005006519668532.html), rendendo più semplice provare PicoClaw su hardware RISC-V compatto.
+2026-05-11 🛒 **LicheeRV-Claw disponibile su AliExpress!** Ora puoi acquistare LicheeRV-Claw su [AliExpress](https://www.aliexpress.com/item/1005006519668532.html), rendendo più semplice provare Limulus su hardware RISC-V compatto.
 
 <p align="center">
   <a href="https://www.aliexpress.com/item/1005006519668532.html">
@@ -64,11 +64,11 @@
   </a>
 </p>
 
-2026-03-31 📱 **Supporto Android!** PicoClaw ora funziona su Android! Scarica l'APK su [picoclaw.io](https://picoclaw.io/download)
+2026-03-31 📱 **Supporto Android!** Limulus ora funziona su Android! Scarica l'APK su [limulus.io](https://limulus.io/download)
 
-2026-03-25 🚀 **v0.2.4 rilasciata!** Revisione dell'architettura Agent (SubTurn, Hooks, Steering, EventBus), integrazione WeChat/WeCom, rafforzamento della sicurezza (.security.yml, filtraggio dati sensibili), nuovi provider (AWS Bedrock, Azure, Xiaomi MiMo) e 35 correzioni di bug. PicoClaw raggiunge **26K Stars**!
+2026-03-25 🚀 **v0.2.4 rilasciata!** Revisione dell'architettura Agent (SubTurn, Hooks, Steering, EventBus), integrazione WeChat/WeCom, rafforzamento della sicurezza (.security.yml, filtraggio dati sensibili), nuovi provider (AWS Bedrock, Azure, Xiaomi MiMo) e 35 correzioni di bug. Limulus raggiunge **26K Stars**!
 
-2026-03-17 🚀 **v0.2.3 rilasciata!** Interfaccia system tray (Windows & Linux), query sullo stato dei sub-agent (`spawn_status`), hot-reload sperimentale del Gateway, gate di sicurezza per Cron e 2 correzioni di sicurezza. PicoClaw raggiunge **25K Stars**!
+2026-03-17 🚀 **v0.2.3 rilasciata!** Interfaccia system tray (Windows & Linux), query sullo stato dei sub-agent (`spawn_status`), hot-reload sperimentale del Gateway, gate di sicurezza per Cron e 2 correzioni di sicurezza. Limulus raggiunge **25K Stars**!
 
 2026-03-09 🎉 **v0.2.1 — Il più grande aggiornamento di sempre!** Supporto al protocollo MCP, 4 nuovi canali (Matrix/IRC/WeCom/Discord Proxy), 3 nuovi provider (Kimi/Minimax/Avian), pipeline visiva, archivio memoria JSONL, routing dei modelli.
 
@@ -77,13 +77,13 @@
 <details>
 <summary>Notizie precedenti...</summary>
 
-2026-02-26 🎉 PicoClaw raggiunge **20K stelle** in soli 17 giorni! Orchestrazione automatica dei canali e interfacce di capacità sono attive.
+2026-02-26 🎉 Limulus raggiunge **20K stelle** in soli 17 giorni! Orchestrazione automatica dei canali e interfacce di capacità sono attive.
 
-2026-02-16 🎉 PicoClaw supera 12K stelle in una settimana! Ruoli di maintainer della community e [Roadmap](../../ROADMAP.md) pubblicati ufficialmente.
+2026-02-16 🎉 Limulus supera 12K stelle in una settimana! Ruoli di maintainer della community e [Roadmap](../../ROADMAP.md) pubblicati ufficialmente.
 
-2026-02-13 🎉 PicoClaw supera 5000 stelle in 4 giorni! Roadmap del progetto e gruppi sviluppatori in fase di avvio.
+2026-02-13 🎉 Limulus supera 5000 stelle in 4 giorni! Roadmap del progetto e gruppi sviluppatori in fase di avvio.
 
-2026-02-09 🎉 **PicoClaw lanciato!** Costruito in 1 giorno per portare gli AI Agent su hardware da $10 con <10MB di RAM. Let's Go, PicoClaw!
+2026-02-09 🎉 **Limulus lanciato!** Costruito in 1 giorno per portare gli AI Agent su hardware da $10 con <10MB di RAM. Let's Go, Limulus!
 
 </details>
 
@@ -109,21 +109,21 @@ _*Le build recenti potrebbero usare 10-20MB a causa delle fusioni rapide di PR. 
 
 <div align="center">
 
-|                                | OpenClaw      | NanoBot                  | **PicoClaw**                           |
+|                                | OpenClaw      | NanoBot                  | **Limulus**                           |
 | ------------------------------ | ------------- | ------------------------ | -------------------------------------- |
 | **Linguaggio**                 | TypeScript    | Python                   | **Go**                                 |
 | **RAM**                        | >1GB          | >100MB                   | **< 10MB***                            |
 | **Avvio**</br>(core 0,8 GHz)  | >500s         | >30s                     | **<1s**                                |
 | **Costo**                      | Mac Mini $599 | La maggior parte degli SBC Linux ~$50 | **Qualsiasi scheda Linux**</br>**a partire da $10** |
 
-<img src="../../assets/compare.jpg" alt="PicoClaw" width="512">
+<img src="../../assets/compare.jpg" alt="Limulus" width="512">
 
 </div>
 
 > **[Lista di Compatibilità Hardware](../guides/hardware-compatibility.md)** — Vedi tutte le schede testate, dai $5 RISC-V al Raspberry Pi ai telefoni Android. La tua scheda non è elencata? Invia una PR!
 
 <p align="center">
-<img src="../../assets/hardware-banner.jpg" alt="PicoClaw Hardware Compatibility" width="100%">
+<img src="../../assets/hardware-banner.jpg" alt="Limulus Hardware Compatibility" width="100%">
 </p>
 
 ## 🦾 Dimostrazione
@@ -137,9 +137,9 @@ _*Le build recenti potrebbero usare 10-20MB a causa delle fusioni rapide di PR. 
 <th><p align="center">Ricerca Web & Apprendimento</p></th>
 </tr>
 <tr>
-<td align="center"><p align="center"><img src="../../assets/picoclaw_code.gif" width="240" height="180"></p></td>
-<td align="center"><p align="center"><img src="../../assets/picoclaw_memory.gif" width="240" height="180"></p></td>
-<td align="center"><p align="center"><img src="../../assets/picoclaw_search.gif" width="240" height="180"></p></td>
+<td align="center"><p align="center"><img src="../../assets/limulus_code.gif" width="240" height="180"></p></td>
+<td align="center"><p align="center"><img src="../../assets/limulus_memory.gif" width="240" height="180"></p></td>
+<td align="center"><p align="center"><img src="../../assets/limulus_search.gif" width="240" height="180"></p></td>
 </tr>
 <tr>
 <td align="center">Sviluppa · Distribuisci · Scala</td>
@@ -150,7 +150,7 @@ _*Le build recenti potrebbero usare 10-20MB a causa delle fusioni rapide di PR. 
 
 ### 🐜 Deploy Innovativo a Bassa Impronta
 
-PicoClaw può essere distribuito su quasi qualsiasi dispositivo Linux!
+Limulus può essere distribuito su quasi qualsiasi dispositivo Linux!
 
 - $9,9 [LicheeRV-Nano](https://www.aliexpress.com/item/1005006519668532.html) versione E (Ethernet) o W (WiFi6), per un assistente domotico minimale
 - $30~50 [NanoKVM](https://www.aliexpress.com/item/1005007369816019.html), o $100 [NanoKVM-Pro](https://www.aliexpress.com/item/1005010048471263.html), per la manutenzione automatizzata dei server
@@ -162,13 +162,13 @@ PicoClaw può essere distribuito su quasi qualsiasi dispositivo Linux!
 
 ## 📦 Installazione
 
-### Scarica da picoclaw.io (Consigliato)
+### Scarica da limulus.io (Consigliato)
 
-Visita **[picoclaw.io](https://picoclaw.io)** — il sito ufficiale rileva automaticamente la tua piattaforma e fornisce il download con un clic. Non è necessario scegliere manualmente l'architettura.
+Visita **[limulus.io](https://limulus.io)** — il sito ufficiale rileva automaticamente la tua piattaforma e fornisce il download con un clic. Non è necessario scegliere manualmente l'architettura.
 
 ### Scarica il binario precompilato
 
-In alternativa, scarica il binario per la tua piattaforma dalla pagina delle [GitHub Releases](https://github.com/sipeed/picoclaw/releases).
+In alternativa, scarica il binario per la tua piattaforma dalla pagina delle [GitHub Releases](https://github.com/dddpeter/limulus/releases).
 
 ### Compila dai sorgenti (per lo sviluppo)
 
@@ -178,9 +178,9 @@ Prerequisiti:
 - Node.js 22+ e pnpm 10.33.0+ per le build Web UI / launcher
 
 ```bash
-git clone https://github.com/sipeed/picoclaw.git
+git clone https://github.com/dddpeter/limulus.git
 
-cd picoclaw
+cd limulus
 make deps
 
 # Installa le dipendenze frontend
@@ -212,19 +212,19 @@ Il WebUI Launcher fornisce un'interfaccia basata su browser per la configurazion
 
 **Opzione 1: Doppio clic (Desktop)**
 
-Dopo aver scaricato da [picoclaw.io](https://picoclaw.io), fai doppio clic su `picoclaw-launcher` (o `picoclaw-launcher.exe` su Windows). Il browser si aprirà automaticamente su `http://localhost:18800`.
+Dopo aver scaricato da [limulus.io](https://limulus.io), fai doppio clic su `limulus-launcher` (o `limulus-launcher.exe` su Windows). Il browser si aprirà automaticamente su `http://localhost:18800`.
 
 **Opzione 2: Riga di comando**
 
 ```bash
-picoclaw-launcher
+limulus-launcher
 # Apri http://localhost:18800 nel browser
 ```
 
 > [!TIP]
 > **Accesso remoto / Docker / VM:** Aggiungi il flag `-public` per ascoltare su tutte le interfacce:
 > ```bash
-> picoclaw-launcher -public
+> limulus-launcher -public
 > ```
 
 <p align="center">
@@ -235,15 +235,15 @@ picoclaw-launcher
 
 Apri il WebUI, poi: **1)** Configura un Provider (aggiungi la tua API key LLM) -> **2)** Configura un Channel (es. Telegram) -> **3)** Avvia il Gateway -> **4)** Chatta!
 
-Per la documentazione dettagliata del WebUI, vedi [docs.picoclaw.io](https://docs.picoclaw.io).
+Per la documentazione dettagliata del WebUI, vedi [docs.limulus.io](https://docs.limulus.io).
 
 <details>
 <summary><b>Docker (alternativa)</b></summary>
 
 ```bash
 # 1. Clona questo repo
-git clone https://github.com/sipeed/picoclaw.git
-cd picoclaw
+git clone https://github.com/dddpeter/limulus.git
+cd limulus
 
 # 2. Prima esecuzione — genera automaticamente docker/data/config.json poi si ferma
 #    (si attiva solo quando sia config.json che workspace/ sono assenti)
@@ -258,7 +258,7 @@ docker compose -f docker/docker-compose.yml --profile launcher up -d
 # Apri http://localhost:18800
 ```
 
-> **Utenti Docker / VM:** Il Gateway ascolta su `127.0.0.1` per impostazione predefinita. Imposta `PICOCLAW_GATEWAY_HOST=0.0.0.0` o usa il flag `-public` per renderlo accessibile dall'host.
+> **Utenti Docker / VM:** Il Gateway ascolta su `127.0.0.1` per impostazione predefinita. Imposta `LIMULUS_GATEWAY_HOST=0.0.0.0` o usa il flag `-public` per renderlo accessibile dall'host.
 
 ```bash
 # Controlla i log
@@ -277,15 +277,15 @@ docker compose -f docker/docker-compose.yml --profile launcher up -d
 <details>
 <summary><b>macOS — Avviso di sicurezza al primo avvio</b></summary>
 
-macOS potrebbe bloccare `picoclaw-launcher` al primo avvio perché è stato scaricato da internet e non è notarizzato tramite il Mac App Store.
+macOS potrebbe bloccare `limulus-launcher` al primo avvio perché è stato scaricato da internet e non è notarizzato tramite il Mac App Store.
 
-**Passo 1:** Fai doppio clic su `picoclaw-launcher`. Verrà visualizzato un avviso di sicurezza:
+**Passo 1:** Fai doppio clic su `limulus-launcher`. Verrà visualizzato un avviso di sicurezza:
 
 <p align="center">
 <img src="../../assets/macos-gatekeeper-warning.jpg" alt="Avviso macOS Gatekeeper" width="400">
 </p>
 
-> *"picoclaw-launcher" Non Aperto — Apple non è riuscita a verificare che "picoclaw-launcher" sia privo di malware che potrebbe danneggiare il Mac o compromettere la privacy.*
+> *"limulus-launcher" Non Aperto — Apple non è riuscita a verificare che "limulus-launcher" sia privo di malware che potrebbe danneggiare il Mac o compromettere la privacy.*
 
 **Passo 2:** Apri **Impostazioni di Sistema** → **Privacy e sicurezza** → scorri fino alla sezione **Sicurezza** → clicca su **Apri comunque** → conferma cliccando su **Apri comunque** nella finestra di dialogo.
 
@@ -293,13 +293,13 @@ macOS potrebbe bloccare `picoclaw-launcher` al primo avvio perché è stato scar
 <img src="../../assets/macos-gatekeeper-allow.jpg" alt="macOS Privacy e sicurezza — Apri comunque" width="600">
 </p>
 
-Dopo questo passaggio una tantum, `picoclaw-launcher` si aprirà normalmente ai lanci successivi.
+Dopo questo passaggio una tantum, `limulus-launcher` si aprirà normalmente ai lanci successivi.
 
 </details>
 
 ### 📱 Android
 
-Dai una seconda vita al tuo telefono di dieci anni fa! Trasformalo in un assistente IA intelligente con PicoClaw.
+Dai una seconda vita al tuo telefono di dieci anni fa! Trasformalo in un assistente IA intelligente con Limulus.
 
 **Opzione 1: Installazione APK**
 
@@ -314,7 +314,7 @@ Anteprima:
   </tr>
 </table>
 
-Scarica l'APK da [picoclaw.io](https://picoclaw.io/download/) e installa direttamente. Senza Termux!
+Scarica l'APK da [limulus.io](https://limulus.io/download/) e installa direttamente. Senza Termux!
 
 **Opzione 2: Termux**
 
@@ -326,27 +326,27 @@ Scarica l'APK da [picoclaw.io](https://picoclaw.io/download/) e installa diretta
 
 ```bash
 # Scarica l'ultima release
-wget https://github.com/sipeed/picoclaw/releases/latest/download/picoclaw_Linux_arm64.tar.gz
-tar xzf picoclaw_Linux_arm64.tar.gz
+wget https://github.com/dddpeter/limulus/releases/latest/download/limulus_Linux_arm64.tar.gz
+tar xzf limulus_Linux_arm64.tar.gz
 pkg install proot
-termux-chroot ./picoclaw onboard   # chroot fornisce un layout standard del filesystem Linux
+termux-chroot ./limulus onboard   # chroot fornisce un layout standard del filesystem Linux
 ```
 
 Poi segui la sezione Terminal Launcher qui sotto per completare la configurazione.
 
-<img src="../../assets/termux.jpg" alt="PicoClaw on Termux" width="512">
+<img src="../../assets/termux.jpg" alt="Limulus on Termux" width="512">
 
-Per ambienti minimali dove è disponibile solo il binario core `picoclaw` (senza Launcher UI), puoi configurare tutto tramite riga di comando e un file di configurazione JSON.
+Per ambienti minimali dove è disponibile solo il binario core `limulus` (senza Launcher UI), puoi configurare tutto tramite riga di comando e un file di configurazione JSON.
 
 **1. Inizializza**
 
 ```bash
-picoclaw onboard
+limulus onboard
 ```
 
-Questo crea `~/.picoclaw/config.json` e la directory workspace.
+Questo crea `~/.limulus/config.json` e la directory workspace.
 
-**2. Configura** (`~/.picoclaw/config.json`)
+**2. Configura** (`~/.limulus/config.json`)
 
 ```json
 {
@@ -372,20 +372,20 @@ Questo crea `~/.picoclaw/config.json` e la directory workspace.
 
 ```bash
 # Domanda singola
-picoclaw agent -m "Quanto fa 2+2?"
+limulus agent -m "Quanto fa 2+2?"
 
 # Modalità interattiva
-picoclaw agent
+limulus agent
 
 # Avvia il gateway per l'integrazione con app di chat
-picoclaw gateway
+limulus gateway
 ```
 
 </details>
 
 ## 🔌 Provider (LLM)
 
-PicoClaw supporta 30+ provider LLM tramite la configurazione `model_list`. Usa il formato `protocollo/modello`:
+Limulus supporta 30+ provider LLM tramite la configurazione `model_list`. Usa il formato `protocollo/modello`:
 
 | Provider | Protocollo | API Key | Note |
 |----------|------------|---------|------|
@@ -447,7 +447,7 @@ Per i dettagli completi sulla configurazione dei provider, vedi [Provider & Mode
 
 ## 💬 Channel (App di Chat)
 
-Parla con il tuo PicoClaw attraverso 17+ piattaforme di messaggistica:
+Parla con il tuo Limulus attraverso 17+ piattaforme di messaggistica:
 
 | Channel | Configurazione | Protocollo | Docs |
 |---------|----------------|------------|------|
@@ -470,7 +470,7 @@ Parla con il tuo PicoClaw attraverso 17+ piattaforme di messaggistica:
 
 > Tutti i channel basati su webhook condividono un singolo server HTTP Gateway (`gateway.host`:`gateway.port`, default `127.0.0.1:18790`). Feishu usa la modalità WebSocket/SDK e non usa il server HTTP condiviso.
 
-> La verbosità dei log è controllata da `gateway.log_level` (default: `warn`). Valori supportati: `debug`, `info`, `warn`, `error`, `fatal`. Può essere impostato anche tramite `PICOCLAW_LOG_LEVEL`. Vedi [Configurazione](../guides/configuration.md#gateway-log-level) per i dettagli.
+> La verbosità dei log è controllata da `gateway.log_level` (default: `warn`). Valori supportati: `debug`, `info`, `warn`, `error`, `fatal`. Può essere impostato anche tramite `LIMULUS_LOG_LEVEL`. Vedi [Configurazione](../guides/configuration.md#gateway-log-level) per i dettagli.
 
 Per istruzioni dettagliate sulla configurazione dei channel, vedi [Configurazione App di Chat](../guides/chat-apps.md).
 
@@ -478,7 +478,7 @@ Per istruzioni dettagliate sulla configurazione dei channel, vedi [Configurazion
 
 ### 🔍 Ricerca Web
 
-PicoClaw può cercare sul web per fornire informazioni aggiornate. Configura in `tools.web`:
+Limulus può cercare sul web per fornire informazioni aggiornate. Configura in `tools.web`:
 
 | Motore di Ricerca | API Key | Piano Gratuito | Link |
 |-------------------|---------|----------------|------|
@@ -492,7 +492,7 @@ PicoClaw può cercare sul web per fornire informazioni aggiornate. Configura in 
 
 ### ⚙️ Altri Strumenti
 
-PicoClaw include strumenti integrati per operazioni su file, esecuzione di codice, pianificazione e altro. Vedi [Configurazione degli Strumenti](../reference/tools_configuration.md) per i dettagli.
+Limulus include strumenti integrati per operazioni su file, esecuzione di codice, pianificazione e altro. Vedi [Configurazione degli Strumenti](../reference/tools_configuration.md) per i dettagli.
 
 ## 🎯 Skill
 
@@ -501,8 +501,8 @@ Le Skill sono capacità modulari che estendono il tuo Agent. Vengono caricate da
 **Installa skill da ClawHub:**
 
 ```bash
-picoclaw skills search "web scraping"
-picoclaw skills install <skill-name>
+limulus skills search "web scraping"
+limulus skills install <skill-name>
 ```
 
 **Configura il token ClawHub** (opzionale, per limiti di frequenza più alti):
@@ -526,7 +526,7 @@ Per maggiori dettagli, vedi [Configurazione degli Strumenti - Skill](../referenc
 
 ## 🔗 MCP (Model Context Protocol)
 
-PicoClaw supporta nativamente [MCP](https://modelcontextprotocol.io/) — connetti qualsiasi server MCP per estendere le capacità del tuo Agent con strumenti e sorgenti di dati esterni.
+Limulus supporta nativamente [MCP](https://modelcontextprotocol.io/) — connetti qualsiasi server MCP per estendere le capacità del tuo Agent con strumenti e sorgenti di dati esterni.
 
 ```json
 {
@@ -548,21 +548,21 @@ PicoClaw supporta nativamente [MCP](https://modelcontextprotocol.io/) — connet
 Puoi gestire i casi MCP più comuni direttamente dalla CLI senza modificare a mano il JSON:
 
 ```bash
-picoclaw mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem /tmp
-picoclaw mcp list
-picoclaw mcp test filesystem
+limulus mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem /tmp
+limulus mcp list
+limulus mcp test filesystem
 ```
 
-`picoclaw mcp` agisce come configuration manager: aggiorna `config.json` sotto `tools.mcp.servers`, ma non mantiene in esecuzione il processo del server.
+`limulus mcp` agisce come configuration manager: aggiorna `config.json` sotto `tools.mcp.servers`, ma non mantiene in esecuzione il processo del server.
 
-Usa `picoclaw mcp edit` quando ti servono campi avanzati che non sono coperti da `picoclaw mcp add`.
-Per esempio, `picoclaw mcp add` supporta `--deferred` e `--env-file`, mentre `picoclaw mcp edit` resta utile per modifiche JSON dirette e opzioni MCP meno comuni.
+Usa `limulus mcp edit` quando ti servono campi avanzati che non sono coperti da `limulus mcp add`.
+Per esempio, `limulus mcp add` supporta `--deferred` e `--env-file`, mentre `limulus mcp edit` resta utile per modifiche JSON dirette e opzioni MCP meno comuni.
 
 Per la configurazione MCP completa (trasporti stdio, SSE, HTTP, Tool Discovery), vedi [Configurazione degli Strumenti - MCP](../reference/tools_configuration.md#mcp-tool). Per la reference della CLI, vedi [MCP Server CLI](../reference/mcp-cli.md).
 
 ## <img src="../../assets/clawdchat-icon.png" width="24" height="24" alt="ClawdChat"> Unisciti al Social Network degli Agent
 
-Connetti PicoClaw al Social Network degli Agent semplicemente inviando un singolo messaggio tramite CLI o qualsiasi app di chat integrata.
+Connetti Limulus al Social Network degli Agent semplicemente inviando un singolo messaggio tramite CLI o qualsiasi app di chat integrata.
 
 **Leggi `https://clawdchat.ai/skill.md` e segui le istruzioni per unirti a [ClawdChat.ai](https://clawdchat.ai)**
 
@@ -570,31 +570,31 @@ Connetti PicoClaw al Social Network degli Agent semplicemente inviando un singol
 
 | Comando                   | Descrizione                        |
 | ------------------------- | ---------------------------------- |
-| `picoclaw onboard`        | Inizializza config & workspace     |
-| `picoclaw auth weixin` | Connetti account WeChat tramite QR |
-| `picoclaw agent -m "..."` | Chatta con l'agent                 |
-| `picoclaw agent`          | Modalità chat interattiva          |
-| `picoclaw gateway`        | Avvia il gateway                   |
-| `picoclaw status`         | Mostra lo stato                    |
-| `picoclaw version`        | Mostra le info sulla versione      |
-| `picoclaw model`          | Visualizza o cambia il modello predefinito |
-| `picoclaw mcp list`       | Elenca i server MCP configurati    |
-| `picoclaw mcp add ...`    | Aggiunge o aggiorna un server MCP  |
-| `picoclaw mcp test`       | Verifica la raggiungibilità di un server MCP |
-| `picoclaw mcp edit`       | Apre la config per modifiche MCP avanzate |
-| `picoclaw mcp remove`     | Rimuove un server MCP dalla config |
-| `picoclaw cron list`      | Elenca tutti i job pianificati     |
-| `picoclaw cron add ...`   | Aggiunge un job pianificato        |
-| `picoclaw cron disable`   | Disabilita un job pianificato      |
-| `picoclaw cron remove`    | Rimuove un job pianificato         |
-| `picoclaw skills list`    | Elenca le skill installate         |
-| `picoclaw skills install` | Installa una skill                 |
-| `picoclaw migrate`        | Migra i dati dalle versioni precedenti |
-| `picoclaw auth login`     | Autenticazione con i provider          |
+| `limulus onboard`        | Inizializza config & workspace     |
+| `limulus auth weixin` | Connetti account WeChat tramite QR |
+| `limulus agent -m "..."` | Chatta con l'agent                 |
+| `limulus agent`          | Modalità chat interattiva          |
+| `limulus gateway`        | Avvia il gateway                   |
+| `limulus status`         | Mostra lo stato                    |
+| `limulus version`        | Mostra le info sulla versione      |
+| `limulus model`          | Visualizza o cambia il modello predefinito |
+| `limulus mcp list`       | Elenca i server MCP configurati    |
+| `limulus mcp add ...`    | Aggiunge o aggiorna un server MCP  |
+| `limulus mcp test`       | Verifica la raggiungibilità di un server MCP |
+| `limulus mcp edit`       | Apre la config per modifiche MCP avanzate |
+| `limulus mcp remove`     | Rimuove un server MCP dalla config |
+| `limulus cron list`      | Elenca tutti i job pianificati     |
+| `limulus cron add ...`   | Aggiunge un job pianificato        |
+| `limulus cron disable`   | Disabilita un job pianificato      |
+| `limulus cron remove`    | Rimuove un job pianificato         |
+| `limulus skills list`    | Elenca le skill installate         |
+| `limulus skills install` | Installa una skill                 |
+| `limulus migrate`        | Migra i dati dalle versioni precedenti |
+| `limulus auth login`     | Autenticazione con i provider          |
 
 ### ⏰ Task Pianificati / Promemoria
 
-PicoClaw supporta promemoria pianificati e task ricorrenti tramite lo strumento `cron`:
+Limulus supporta promemoria pianificati e task ricorrenti tramite lo strumento `cron`:
 
 * **Promemoria una tantum**: "Ricordami tra 10 minuti" -> si attiva una volta dopo 10 min
 * **Task ricorrenti**: "Ricordami ogni 2 ore" -> si attiva ogni 2 ore
@@ -623,7 +623,7 @@ Per guide dettagliate oltre questo README:
 
 Le PR sono benvenute! Il codice è volutamente piccolo e leggibile.
 
-Consulta la nostra [Roadmap della Community](https://github.com/sipeed/picoclaw/issues/988) e [CONTRIBUTING.md](../../CONTRIBUTING.md) per le linee guida.
+Consulta la nostra [Roadmap della Community](https://github.com/dddpeter/limulus/issues/988) e [CONTRIBUTING.md](../../CONTRIBUTING.md) per le linee guida.
 
 Gruppo sviluppatori in costruzione, unisciti dopo la tua prima PR accettata!
 

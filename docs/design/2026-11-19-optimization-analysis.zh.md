@@ -17,7 +17,7 @@
 | 会话存储 | `pkg/memory` + `pkg/session` | JSONL 追加式存储 + scope 路由/别名解析 |
 | Launcher 后端 | `web/backend` | Go API：网关生命周期、配置、会话、模型、渠道绑定、插件/技能管理、静态资源服务 |
 | Launcher 前端 | `web/frontend` | React 19 + TanStack Router + jotai + Tailwind v4：聊天页（chat-pi 时间线）、管理页、五套主题、i18n×5 |
-| 其他 | `pkg/picoclient` + `cmd/picoclaw/internal/tui` | 终端 TUI 客户端；`pkg/cron`/`pkg/evolution` 定时任务与自动化建议 |
+| 其他 | `pkg/picoclient` + `cmd/limulus/internal/tui` | 终端 TUI 客户端；`pkg/cron`/`pkg/evolution` 定时任务与自动化建议 |
 
 ## 二、后端优化点
 

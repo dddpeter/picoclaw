@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/agentplugins"
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/agentplugins"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 const (

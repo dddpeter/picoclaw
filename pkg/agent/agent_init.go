@@ -1,4 +1,4 @@
-// PicoClaw - Ultra-lightweight personal AI agent
+// Limulus - Ultra-lightweight personal AI agent
 
 package agent
 
@@ -8,20 +8,20 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/agent/interfaces"
-	"github.com/sipeed/picoclaw/pkg/audio/tts"
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/channels"
-	"github.com/sipeed/picoclaw/pkg/commands"
-	"github.com/sipeed/picoclaw/pkg/config"
-	runtimeevents "github.com/sipeed/picoclaw/pkg/events"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/providers"
-	"github.com/sipeed/picoclaw/pkg/seahorse"
-	"github.com/sipeed/picoclaw/pkg/skills"
-	"github.com/sipeed/picoclaw/pkg/snapshot"
-	"github.com/sipeed/picoclaw/pkg/state"
-	"github.com/sipeed/picoclaw/pkg/tools"
+	"github.com/dddpeter/limulus/pkg/agent/interfaces"
+	"github.com/dddpeter/limulus/pkg/audio/tts"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/channels"
+	"github.com/dddpeter/limulus/pkg/commands"
+	"github.com/dddpeter/limulus/pkg/config"
+	runtimeevents "github.com/dddpeter/limulus/pkg/events"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/seahorse"
+	"github.com/dddpeter/limulus/pkg/skills"
+	"github.com/dddpeter/limulus/pkg/snapshot"
+	"github.com/dddpeter/limulus/pkg/state"
+	"github.com/dddpeter/limulus/pkg/tools"
 )
 
 func NewAgentLoop(
@@ -118,7 +118,7 @@ func NewAgentLoop(
 
 	// Workspace checkpointing (trae borrowing 增量清单 §2.1, default off):
 	// pre-write capture via BeforeTool + version commit on agent.turn.end.
-	// The store lives under ~/.picoclaw/checkpoints (outside every
+	// The store lives under ~/.limulus/checkpoints (outside every
 	// workspace) so exec-scan walks can never self-track.
 	if cfg.Tools.Checkpoint.Enabled {
 		root := snapshot.DefaultRoot()

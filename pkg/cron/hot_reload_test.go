@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-// Hot-reload tests pin the fork behavior that `picoclaw cron add/remove`
+// Hot-reload tests pin the fork behavior that `limulus cron add/remove`
 // (CLI writes jobs.json directly) takes effect on a running service without
 // a gateway restart — see AGENTS.md 运维禁令 and fork-overview §同步注意事项.
 

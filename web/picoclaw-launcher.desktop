@@ -1,9 +1,9 @@
 [Desktop Entry]
 Name=Limulus Launcher
 Comment=Web-based configuration and management UI for Limulus
-Exec=picoclaw-launcher
-Icon=picoclaw-launcher
+Exec=limulus-launcher
+Icon=limulus-launcher
 Terminal=false
 Type=Application
 Categories=Utility;Network;
-Keywords=picoclaw;limulus;ai;agent;bot;
+Keywords=limulus;limulus;ai;agent;bot;

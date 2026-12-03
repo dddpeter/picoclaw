@@ -4,7 +4,7 @@
 
 ## 💬 Aplicativos de Chat
 
-Converse com seu picoclaw através do Telegram, Discord, WhatsApp, Matrix, QQ, DingTalk, LINE, WeCom, Feishu, Slack, IRC, OneBot, MQTT ou MaixCam
+Converse com seu limulus através do Telegram, Discord, WhatsApp, Matrix, QQ, DingTalk, LINE, WeCom, Feishu, Slack, IRC, OneBot, MQTT ou MaixCam
 
 > **Nota**: Todos os canais baseados em webhook (LINE, WeCom, etc.) são servidos em um único servidor HTTP Gateway compartilhado (`gateway.host`:`gateway.port`, padrão `127.0.0.1:18790`). Não há portas por canal para configurar. Nota: Feishu usa o modo WebSocket/SDK e não utiliza o servidor HTTP webhook compartilhado.
 
@@ -25,7 +25,7 @@ Converse com seu picoclaw através do Telegram, Discord, WhatsApp, Matrix, QQ, D
 | **OneBot**           | ⭐⭐ Médio         | Compatível com NapCat/Go-CQHTTP, ecossistema comunitário | [Documentação](../channels/onebot/README.pt-br.md)                                                           |
 | **MQTT**             | ⭐ Fácil           | Qualquer cliente MQTT via broker pub/sub             | [Documentação](../channels/mqtt/README.pt-br.md)                                                            |
 | **MaixCam**          | ⭐ Fácil           | Canal de integração de hardware para câmeras AI Sipeed | [Documentação](../channels/maixcam/README.pt-br.md)                                                            |
-| **Pico**             | ⭐ Fácil           | Canal de protocolo nativo PicoClaw                    |                                                                                                                  |
+| **Pico**             | ⭐ Fácil           | Canal de protocolo nativo Limulus                    |                                                                                                                  |
 
 <a id="telegram"></a>
 <details>
@@ -57,15 +57,15 @@ Converse com seu picoclaw através do Telegram, Discord, WhatsApp, Matrix, QQ, D
 **3. Executar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 **4. Menu de comandos do Telegram (registrado automaticamente na inicialização)**
 
-O PicoClaw agora mantém definições de comandos em um registro compartilhado. Na inicialização, o Telegram registrará automaticamente os comandos de bot suportados (por exemplo `/start`, `/help`, `/show`, `/list`, `/use`, `/btw`) para que o menu de comandos e o comportamento em tempo de execução permaneçam sincronizados.
+O Limulus agora mantém definições de comandos em um registro compartilhado. Na inicialização, o Telegram registrará automaticamente os comandos de bot suportados (por exemplo `/start`, `/help`, `/show`, `/list`, `/use`, `/btw`) para que o menu de comandos e o comportamento em tempo de execução permaneçam sincronizados.
 O registro do menu de comandos do Telegram permanece como descoberta UX local do canal; a execução genérica de comandos é tratada centralmente no loop do agente via commands executor.
 
-Se o registro de comandos falhar (erros transitórios de rede/API), o canal ainda inicia e o PicoClaw tenta novamente o registro em segundo plano.
+Se o registro de comandos falhar (erros transitórios de rede/API), o canal ainda inicia e o Limulus tenta novamente o registro em segundo plano.
 
 Voce tambem pode gerenciar skills instaladas diretamente pelo Telegram:
 
@@ -147,7 +147,7 @@ Você também pode ativar por prefixos de palavras-chave (ex.: `!bot`):
 **6. Executar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 </details>
@@ -156,7 +156,7 @@ picoclaw gateway
 <details>
 <summary><b>WhatsApp</b> (nativo via whatsmeow)</summary>
 
-O PicoClaw pode se conectar ao WhatsApp de duas formas:
+O Limulus pode se conectar ao WhatsApp de duas formas:
 
 - **Nativo (recomendado):** In-process usando [whatsmeow](https://github.com/tulir/whatsmeow). Sem bridge separado. Defina `"use_native": true` e deixe `bridge_url` vazio. Na primeira execução, escaneie o QR code com o WhatsApp (Dispositivos Vinculados). A sessão é armazenada no seu workspace (ex.: `workspace/whatsapp/`). O canal nativo é **opcional** para manter o binário padrão pequeno; compile com `-tags whatsapp_native` (ex.: `make build-whatsapp-native` ou `go build -tags whatsapp_native ./cmd/...`).
 - **Bridge:** Conecte-se a um bridge WebSocket externo. Defina `bridge_url` (ex.: `ws://localhost:3001`) e mantenha `use_native` como false.
@@ -177,7 +177,7 @@ O PicoClaw pode se conectar ao WhatsApp de duas formas:
 }
 ```
 
-Se `session_store_path` estiver vazio, a sessão é armazenada em `<workspace>/whatsapp/`. Execute `picoclaw gateway`; na primeira execução, escaneie o QR code impresso no terminal com WhatsApp → Dispositivos Vinculados.
+Se `session_store_path` estiver vazio, a sessão é armazenada em `<workspace>/whatsapp/`. Execute `limulus gateway`; na primeira execução, escaneie o QR code impresso no terminal com WhatsApp → Dispositivos Vinculados.
 
 </details>
 
@@ -185,13 +185,13 @@ Se `session_store_path` estiver vazio, a sessão é armazenada em `<workspace>/w
 <details>
 <summary><b>Weixin</b> (WeChat Pessoal)</summary>
 
-O PicoClaw suporta conexão com sua conta pessoal do WeChat usando a API oficial Tencent iLink.
+O Limulus suporta conexão com sua conta pessoal do WeChat usando a API oficial Tencent iLink.
 
 **1. Login**
 
 Execute o fluxo de login interativo por QR code:
 ```bash
-picoclaw auth weixin
+limulus auth weixin
 ```
 Escaneie o QR code exibido com seu aplicativo WeChat mobile. Após o login bem-sucedido, o token é salvo na sua configuração.
 
@@ -213,7 +213,7 @@ Escaneie o QR code exibido com seu aplicativo WeChat mobile. Após o login bem-s
 
 **3. Executar**
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 </details>
@@ -228,7 +228,7 @@ A QQ Open Platform oferece uma página de configuração com um clique para bots
 
 1. Abra o [QQ Bot Quick Start](https://q.qq.com/qqbot/openclaw/index.html) e escaneie o QR code para fazer login
 2. Um bot é criado automaticamente — copie o **App ID** e o **App Secret**
-3. Configure o PicoClaw:
+3. Configure o Limulus:
 
 ```json
 {
@@ -244,7 +244,7 @@ A QQ Open Platform oferece uma página de configuração com um clique para bots
 }
 ```
 
-4. Execute `picoclaw gateway` e abra o QQ para conversar com seu bot
+4. Execute `limulus gateway` e abra o QQ para conversar com seu bot
 
 > O App Secret é exibido apenas uma vez. Salve-o imediatamente — visualizá-lo novamente forçará uma redefinição.
 >
@@ -257,7 +257,7 @@ Se preferir criar o bot manualmente:
 * Faça login na [QQ Open Platform](https://q.qq.com/) para se registrar como desenvolvedor
 * Crie um bot QQ — personalize seu avatar e nome
 * Copie o **App ID** e o **App Secret** nas configurações do bot
-* Configure conforme mostrado acima e execute `picoclaw gateway`
+* Configure conforme mostrado acima e execute `limulus gateway`
 
 </details>
 
@@ -292,7 +292,7 @@ Se preferir criar o bot manualmente:
 **3. Executar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 </details>
@@ -315,7 +315,7 @@ Canal de integração projetado especificamente para hardware de câmera AI Sipe
 ```
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 </details>
@@ -350,7 +350,7 @@ picoclaw gateway
 **3. Executar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 Para opções completas (`device_id`, `join_on_invite`, `group_trigger`, `placeholder`, `reasoning_channel_id`), veja o [Guia de Configuração do Canal Matrix](../channels/matrix/README.md).
@@ -400,7 +400,7 @@ Em seguida, defina a URL do Webhook no LINE Developers Console como `https://you
 **4. Executar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 > Em chats de grupo, o bot responde apenas quando @mencionado. As respostas citam a mensagem original.
@@ -411,7 +411,7 @@ picoclaw gateway
 <details>
 <summary><b>WeCom (企业微信)</b></summary>
 
-O PicoClaw suporta três tipos de integração WeCom:
+O Limulus suporta três tipos de integração WeCom:
 
 **Opção 1: WeCom Bot (Bot)** - Configuração mais fácil, suporta chats de grupo
 **Opção 2: WeCom App (App Personalizado)** - Mais recursos, mensagens proativas, apenas chat privado
@@ -482,7 +482,7 @@ Veja o [Guia de Configuração do WeCom](../channels/wecom/README.pt-br.md) para
 **4. Executar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 > **Nota**: Os callbacks de webhook do WeCom são servidos na porta do Gateway (padrão 18790). Use um proxy reverso para HTTPS.
@@ -515,7 +515,7 @@ picoclaw gateway
 **3. Executar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 > **Nota**: O WeCom AI Bot usa protocolo de streaming pull — sem preocupações com timeout de resposta. Tarefas longas (>30 segundos) mudam automaticamente para entrega via `response_url` push.
@@ -526,7 +526,7 @@ picoclaw gateway
 <details>
 <summary><b>Feishu (Lark)</b></summary>
 
-O PicoClaw se conecta ao Feishu via modo WebSocket/SDK — não é necessário URL de webhook público nem servidor de callback.
+O Limulus se conecta ao Feishu via modo WebSocket/SDK — não é necessário URL de webhook público nem servidor de callback.
 
 **1. Criar um aplicativo**
 
@@ -556,7 +556,7 @@ Opcional: `encrypt_key` e `verification_token` para criptografia de eventos (rec
 **3. Executar e conversar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 Abra o Feishu, pesquise o nome do seu bot e comece a conversar. Você também pode adicionar o bot a um grupo — use `group_trigger.mention_only: true` para responder apenas quando @mencionado.
@@ -595,7 +595,7 @@ Para opções completas, veja o [Guia de Configuração do Canal Feishu](../chan
 **3. Executar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 </details>
@@ -614,7 +614,7 @@ picoclaw gateway
       "type": "irc",
       "server": "irc.libera.chat:6697",
       "tls": true,
-      "nick": "picoclaw-bot",
+      "nick": "limulus-bot",
       "channels": ["#your-channel"],
       "password": "",
       "allow_from": []
@@ -628,7 +628,7 @@ Opcional: `nickserv_password` para autenticação NickServ, `sasl_user`/`sasl_pa
 **2. Executar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 O bot se conectará ao servidor IRC e entrará nos canais especificados.
@@ -639,7 +639,7 @@ O bot se conectará ao servidor IRC e entrará nos canais especificados.
 <details>
 <summary><b>OneBot (QQ via protocolo OneBot)</b></summary>
 
-OneBot é um protocolo aberto para bots QQ. O PicoClaw se conecta a qualquer implementação compatível com OneBot v11 (ex.: [Lagrange](https://github.com/LagrangeDev/Lagrange.Core), [NapCat](https://github.com/NapNeko/NapCatQQ)) via WebSocket.
+OneBot é um protocolo aberto para bots QQ. O Limulus se conecta a qualquer implementação compatível com OneBot v11 (ex.: [Lagrange](https://github.com/LagrangeDev/Lagrange.Core), [NapCat](https://github.com/NapNeko/NapCatQQ)) via WebSocket.
 
 **1. Configurar uma implementação OneBot**
 
@@ -670,7 +670,7 @@ Instale e execute um framework de bot QQ compatível com OneBot v11. Habilite se
 **3. Executar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 </details>
@@ -692,7 +692,7 @@ Canal de integração projetado especificamente para hardware de câmera AI Sipe
 ```
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 </details>
@@ -701,7 +701,7 @@ picoclaw gateway
 <details>
 <summary><b>MQTT</b></summary>
 
-Qualquer cliente MQTT pode se comunicar com o PicoClaw via broker. Dispositivos ou serviços publicam requisições para o broker; o PicoClaw assina, processa e publica as respostas de volta.
+Qualquer cliente MQTT pode se comunicar com o Limulus via broker. Dispositivos ou serviços publicam requisições para o broker; o Limulus assina, processa e publica as respostas de volta.
 
 **1. Configurar**
 
@@ -714,7 +714,7 @@ Qualquer cliente MQTT pode se comunicar com o PicoClaw via broker. Dispositivos 
       "settings": {
         "broker": "ssl://seu-broker:8883",
         "agent_id": "assistant",
-        "topic_prefix": "/picoclaw",
+        "topic_prefix": "/limulus",
         "keep_alive": 60,
         "qos": 0
       }
@@ -723,7 +723,7 @@ Qualquer cliente MQTT pode se comunicar com o PicoClaw via broker. Dispositivos 
 }
 ```
 
-Nome de usuário e senha em `~/.picoclaw/.security.yml`:
+Nome de usuário e senha em `~/.limulus/.security.yml`:
 
 ```yaml
 channel_list:
@@ -736,8 +736,8 @@ channel_list:
 **Formato dos tópicos**
 
 ```
-{prefix}/{agent_id}/{client_id}/request    # Cliente → PicoClaw
-{prefix}/{agent_id}/{client_id}/response   # PicoClaw → Cliente
+{prefix}/{agent_id}/{client_id}/request    # Cliente → Limulus
+{prefix}/{agent_id}/{client_id}/response   # Limulus → Cliente
 ```
 
 O `client_id` é definido pela sua aplicação cliente para identificar dispositivos ou sessões.
@@ -745,16 +745,16 @@ O `client_id` é definido pela sua aplicação cliente para identificar disposit
 **2. Iniciar**
 
 ```bash
-picoclaw gateway
+limulus gateway
 ```
 
 **3. Testar**
 
 ```bash
-mosquitto_pub -t "/picoclaw/assistant/device1/request" \
+mosquitto_pub -t "/limulus/assistant/device1/request" \
   -m '{"text": "Olá"}'
 
-mosquitto_sub -t "/picoclaw/assistant/device1/response"
+mosquitto_sub -t "/limulus/assistant/device1/response"
 ```
 
 Para todas as opções de configuração, veja a [Documentação do Canal MQTT](../channels/mqtt/README.pt-br.md).

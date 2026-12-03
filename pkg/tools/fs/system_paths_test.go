@@ -21,10 +21,10 @@ func TestSystemPathProtection(t *testing.T) {
 			t.Skip("SystemRoot not set")
 		}
 		protected = filepath.Join(root, "System32", "drivers", "etc", "hosts")
-		allowed = filepath.Join(os.TempDir(), "picoclaw-test", "file.txt")
+		allowed = filepath.Join(os.TempDir(), "limulus-test", "file.txt")
 	} else {
 		protected = "/etc/passwd"
-		allowed = "/tmp/picoclaw-test/file.txt"
+		allowed = "/tmp/limulus-test/file.txt"
 	}
 
 	if !IsProtectedSystemPath(protected) {
@@ -103,7 +103,7 @@ func TestSystemPathProtectionLocalUNCAliases(t *testing.T) {
 		}
 	}
 	allowed := []string{
-		`\\localhost\C$\Users\picoclaw-test\file.txt`,
+		`\\localhost\C$\Users\limulus-test\file.txt`,
 		`\\definitely-not-this-host\C$\Windows\win.ini`,
 		`\\localhost\IPC$`,
 		`\\localhost\share\file.txt`,

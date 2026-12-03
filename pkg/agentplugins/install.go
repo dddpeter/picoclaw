@@ -55,7 +55,7 @@ func installValidated(src, installRoot string) (string, error) {
 	target := filepath.Join(installRoot, m.Name)
 	if _, err := os.Lstat(target); err == nil {
 		return "", fmt.Errorf(
-			"plugin %q already installed at %s (run `picoclaw plugin remove %s` first)",
+			"plugin %q already installed at %s (run `limulus plugin remove %s` first)",
 			m.Name,
 			target,
 			m.Name,
@@ -92,7 +92,7 @@ func InstallFromGit(gitURL string, ref string, installRoot string) (string, erro
 	if gitURL == "" {
 		return "", fmt.Errorf("git URL is required")
 	}
-	tmp, err := os.MkdirTemp("", "picoclaw-plugin-*")
+	tmp, err := os.MkdirTemp("", "limulus-plugin-*")
 	if err != nil {
 		return "", err
 	}

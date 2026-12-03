@@ -16,8 +16,8 @@ import (
 	"github.com/gomarkdown/markdown/parser"
 	"gopkg.in/yaml.v3"
 
-	"github.com/sipeed/picoclaw/pkg/agentplugins"
-	"github.com/sipeed/picoclaw/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/agentplugins"
+	"github.com/dddpeter/limulus/pkg/logger"
 )
 
 const (
@@ -67,7 +67,7 @@ func (info SkillInfo) validate() error {
 const (
 	SourceWorkspace = "workspace" // <workspace>/skills (installer target)
 	SourceProject   = "project"   // <workspace>/.skills (hand-managed, project-level)
-	SourceGlobal    = "global"    // ~/.picoclaw/skills and ~/.agents/skills
+	SourceGlobal    = "global"    // ~/.limulus/skills and ~/.agents/skills
 	SourceBuiltin   = "builtin"
 )
 
@@ -97,9 +97,9 @@ type SkillsLoader struct {
 // ResolveSkillRoots lists the skill directories in resolution priority order:
 // <workspace>/skills > <workspace>/.skills > globalSkills > <home>/.agents/skills
 // > builtinSkills. Empty and duplicate directories are dropped. home is the
-// user's home directory, not PICOCLAW_HOME: ~/.agents/skills is the
+// user's home directory, not LIMULUS_HOME: ~/.agents/skills is the
 // cross-tool skills convention shared with other coding agents, so it must not
-// move with picoclaw's own config root.
+// move with limulus's own config root.
 func ResolveSkillRoots(workspace, globalSkills, builtinSkills, home string) []SkillRoot {
 	candidates := []SkillRoot{
 		{Dir: filepath.Join(workspace, "skills"), Source: SourceWorkspace},
@@ -239,7 +239,7 @@ func (sl *SkillsLoader) ListSkills() []SkillInfo {
 				}
 				// Directory SYMLINKS (npm/junction installs) read as
 				// non-dir entries — resolve and descend when they point
-				// at directories (pi follows symlinks; picoclaw used to
+				// at directories (pi follows symlinks; limulus used to
 				// skip them silently).
 				if e.Type()&fs.ModeSymlink != 0 {
 					target, err := os.Stat(filepath.Join(dir, e.Name()))

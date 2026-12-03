@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 // m-5: with a shared state_dir the drafts file spans workspaces; the /drafts

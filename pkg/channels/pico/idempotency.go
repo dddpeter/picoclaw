@@ -3,7 +3,7 @@ package pico
 import (
 	"sync"
 
-	"github.com/sipeed/picoclaw/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/logger"
 )
 
 // Inbound request idempotency (trae borrowing 增量清单 §2.2).

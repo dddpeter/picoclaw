@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 // Status-path caches. GET /api/gateway/status is polled every 2s by the
@@ -66,7 +66,7 @@ func cachedConfigFor(path string) (*config.Config, error) {
 // pidClassifyTTL bounds how long a pid command-line classification
 // (matcher = one ps fork) is reused. The pid-file read path re-confirms
 // liveness via Signal(0) on every call, so the cache only memoizes the
-// "is this live pid a picoclaw gateway" verdict — PID-reuse inside the TTL
+// "is this live pid a limulus gateway" verdict — PID-reuse inside the TTL
 // window is vanishingly rare and non-security-relevant (the verdict gates
 // attach/telemetry, not access).
 const pidClassifyTTL = 30 * time.Second

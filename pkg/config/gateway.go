@@ -5,21 +5,21 @@ import (
 	"os"
 	"strings"
 
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/netbind"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/netbind"
 )
 
 const DefaultGatewayLogLevel = "warn"
 
 type GatewayConfig struct {
-	Host      string `json:"host"                 env:"PICOCLAW_GATEWAY_HOST"`
-	Port      int    `json:"port"                 env:"PICOCLAW_GATEWAY_PORT"`
-	HotReload bool   `json:"hot_reload"           env:"PICOCLAW_GATEWAY_HOT_RELOAD"`
-	LogLevel  string `json:"log_level,omitempty"  env:"PICOCLAW_LOG_LEVEL"`
+	Host      string `json:"host"                 env:"LIMULUS_GATEWAY_HOST"`
+	Port      int    `json:"port"                 env:"LIMULUS_GATEWAY_PORT"`
+	HotReload bool   `json:"hot_reload"           env:"LIMULUS_GATEWAY_HOT_RELOAD"`
+	LogLevel  string `json:"log_level,omitempty"  env:"LIMULUS_LOG_LEVEL"`
 	// AutoStart controls the launcher watchdog that keeps the gateway running:
 	// probe on an interval, restart it when down, go silent after repeated
 	// failures. Default true (out-of-the-box); set false to disable.
-	AutoStart *bool `json:"auto_start,omitempty" env:"PICOCLAW_GATEWAY_AUTO_START"`
+	AutoStart *bool `json:"auto_start,omitempty" env:"LIMULUS_GATEWAY_AUTO_START"`
 	// A2A serves the A2A v1.0 JSON-RPC endpoint (agent card + message/send)
 	// on the shared gateway HTTP mux. Disabled by default (iron rule: the
 	// Pico WS channel and health endpoints are untouched when disabled).
@@ -98,7 +98,7 @@ func normalizeGatewayHostInput(host string) (string, error) {
 
 // ResolveGatewayLogLevel reads the configured gateway log level without triggering
 // the full config loader, so startup code can apply logging before config load logs run.
-// The PICOCLAW_LOG_LEVEL environment variable overrides the file value.
+// The LIMULUS_LOG_LEVEL environment variable overrides the file value.
 func ResolveGatewayLogLevel(path string) string {
 	cfg := struct {
 		Gateway GatewayConfig `json:"gateway"`
@@ -116,7 +116,7 @@ func ResolveGatewayLogLevel(path string) string {
 		}
 	}
 
-	if envLevel := os.Getenv("PICOCLAW_LOG_LEVEL"); envLevel != "" {
+	if envLevel := os.Getenv("LIMULUS_LOG_LEVEL"); envLevel != "" {
 		cfg.Gateway.LogLevel = envLevel
 	}
 

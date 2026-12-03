@@ -13,13 +13,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 // streamReqBody builds a message/stream JSON-RPC body.
 func streamReqBody(messageID, contextID string) string {
-	return fmt.Sprintf(`{"jsonrpc":"2.0","id":1,"method":"message/stream","params":{"message":{"role":"user","parts":[{"kind":"text","text":"q"}],"messageId":%q,"contextId":%q}}}`,
-		messageID, contextID)
+	return fmt.Sprintf(
+		`{"jsonrpc":"2.0","id":1,"method":"message/stream","params":{"message":{"role":"user","parts":[{"kind":"text","text":"q"}],"messageId":%q,"contextId":%q}}}`,
+		messageID,
+		contextID,
+	)
 }
 
 // postStream issues a real-TCP message/stream request; the caller reads

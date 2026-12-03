@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/evolution"
-	"github.com/sipeed/picoclaw/pkg/providers"
-	"github.com/sipeed/picoclaw/pkg/skills"
+	"github.com/dddpeter/limulus/pkg/evolution"
+	"github.com/dddpeter/limulus/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/skills"
 )
 
 type recordingDraftGenerator struct {

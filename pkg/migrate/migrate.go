@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/sipeed/picoclaw/pkg/migrate/internal"
-	"github.com/sipeed/picoclaw/pkg/migrate/sources/openclaw"
+	"github.com/dddpeter/limulus/pkg/migrate/internal"
+	"github.com/dddpeter/limulus/pkg/migrate/sources/openclaw"
 )
 
 type (
@@ -95,7 +95,7 @@ func (m *MigrateInstance) Run(opts Options) (*Result, error) {
 		return nil, err
 	}
 
-	fmt.Println("Migrating from Source to PicoClaw")
+	fmt.Println("Migrating from Source to Limulus")
 	fmt.Printf("  Source:      %s\n", sourceHome)
 	fmt.Printf("  Target: %s\n", targetHome)
 	fmt.Println()
@@ -141,7 +141,7 @@ func (m *MigrateInstance) Plan(opts Options, sourceHome, targetHome string) ([]A
 				Type:        ActionConvertConfig,
 				Source:      configPath,
 				Target:      filepath.Join(targetHome, "config.json"),
-				Description: "convert Source config to PicoClaw format",
+				Description: "convert Source config to Limulus format",
 			})
 		}
 	}

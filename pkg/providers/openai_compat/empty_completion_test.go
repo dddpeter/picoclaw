@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/providers/common"
+	"github.com/dddpeter/limulus/pkg/providers/common"
 )
 
 // 空响应检测盲区回归（fork 2026-10-05）：网关截断超限 prompt 时返回

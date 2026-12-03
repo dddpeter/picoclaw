@@ -7,6 +7,6 @@ const (
 	// AppName is the name of the app
 	AppName = "Limulus"
 
-	DefaultPicoClawHome = ".picoclaw"
-	WorkspaceName       = "workspace"
+	DefaultLimulusHome = ".limulus"
+	WorkspaceName      = "workspace"
 )

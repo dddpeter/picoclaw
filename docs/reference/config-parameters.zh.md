@@ -28,13 +28,13 @@
 
 | 机制 | 说明 |
 |---|---|
-| 文件路径 | 默认 `~/.picoclaw/config.json`，可用 `PICOCLAW_CONFIG` 覆盖；数据根目录可用 `PICOCLAW_HOME` 覆盖 |
+| 文件路径 | 默认 `~/.limulus/config.json`，可用 `LIMULUS_CONFIG` 覆盖；数据根目录可用 `LIMULUS_HOME` 覆盖 |
 | 打底逻辑 | `DefaultConfig()` 先构建完整默认值，再用用户 JSON 覆盖（`loadConfigLenient`）。**文档中的"默认值"即 `DefaultConfig()` 中的值** |
 | 严格模式 | 未知字段 → 加载失败并回退旧配置（错误日志 `unknown field`）；launcher 面板走宽松模式（降级为 warning） |
 | 版本迁移 | `version` 字段缺省/0/1/2 时自动迁移到 V3 并写回 + 自动备份（`MakeBackup`） |
 | 热加载 | `gateway.hot_reload: true` 时文件变更自动 reload，无需重启 |
 | 密钥分离 | `.security.yml` 中的敏感值优先于 config.json 同名字段 |
-| 环境变量 | 几乎所有字段都有 `PICOCLAW_*` 环境变量别名（见各表"Env"列），**环境变量优先于配置文件** |
+| 环境变量 | 几乎所有字段都有 `LIMULUS_*` 环境变量别名（见各表"Env"列），**环境变量优先于配置文件** |
 
 ---
 
@@ -67,10 +67,10 @@
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `gateway.host` | string | `localhost` | `PICOCLAW_GATEWAY_HOST` | 监听地址 |
-| `gateway.port` | int | `18790` | `PICOCLAW_GATEWAY_PORT` | 监听端口 |
-| `gateway.hot_reload` | bool | `false` | `PICOCLAW_GATEWAY_HOT_RELOAD` | 配置热加载 |
-| `gateway.log_level` | string | `warn` | `PICOCLAW_LOG_LEVEL` | 可选 `debug/info/warn/error/fatal`，非法值回落 `warn` |
+| `gateway.host` | string | `localhost` | `LIMULUS_GATEWAY_HOST` | 监听地址 |
+| `gateway.port` | int | `18790` | `LIMULUS_GATEWAY_PORT` | 监听端口 |
+| `gateway.hot_reload` | bool | `false` | `LIMULUS_GATEWAY_HOT_RELOAD` | 配置热加载 |
+| `gateway.log_level` | string | `warn` | `LIMULUS_LOG_LEVEL` | 可选 `debug/info/warn/error/fatal`，非法值回落 `warn` |
 
 ---
 
@@ -82,34 +82,34 @@
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `workspace` | string | `~/.picoclaw/workspace` | `PICOCLAW_AGENTS_DEFAULTS_WORKSPACE` | 工作区根目录 |
-| `restrict_to_workspace` | bool | `false`（fork；上游 `true`） | `PICOCLAW_AGENTS_DEFAULTS_RESTRICT_TO_WORKSPACE` | 限制写入仅在工作区内（主 agent / subagent / 心跳任务同一边界）；fork 以 `tools.protect_system_paths` 兜底系统目录 |
-| `allow_read_outside_workspace` | bool | `false` | `PICOCLAW_AGENTS_DEFAULTS_ALLOW_READ_OUTSIDE_WORKSPACE` | 允许读工作区外路径 |
-| `provider` | string | `""` | `PICOCLAW_AGENTS_DEFAULTS_PROVIDER` | 旧版全局 provider（建议用 model_name） |
-| `model_name` | string | `""` | `PICOCLAW_AGENTS_DEFAULTS_MODEL_NAME` | **默认模型**，取 `model_list[].model_name` 之一 |
+| `workspace` | string | `~/.limulus/workspace` | `LIMULUS_AGENTS_DEFAULTS_WORKSPACE` | 工作区根目录 |
+| `restrict_to_workspace` | bool | `false`（fork；上游 `true`） | `LIMULUS_AGENTS_DEFAULTS_RESTRICT_TO_WORKSPACE` | 限制写入仅在工作区内（主 agent / subagent / 心跳任务同一边界）；fork 以 `tools.protect_system_paths` 兜底系统目录 |
+| `allow_read_outside_workspace` | bool | `false` | `LIMULUS_AGENTS_DEFAULTS_ALLOW_READ_OUTSIDE_WORKSPACE` | 允许读工作区外路径 |
+| `provider` | string | `""` | `LIMULUS_AGENTS_DEFAULTS_PROVIDER` | 旧版全局 provider（建议用 model_name） |
+| `model_name` | string | `""` | `LIMULUS_AGENTS_DEFAULTS_MODEL_NAME` | **默认模型**，取 `model_list[].model_name` 之一 |
 | `model_fallbacks` | string[] | `[]` | — | 主模型失败后的回退链 |
-| `image_model` | string | `""` | `PICOCLAW_AGENTS_DEFAULTS_IMAGE_MODEL` | 图像模型 |
+| `image_model` | string | `""` | `LIMULUS_AGENTS_DEFAULTS_IMAGE_MODEL` | 图像模型 |
 | `image_model_fallbacks` | string[] | `[]` | — | 图像模型回退链 |
-| `max_tokens` | int | `32768` | `PICOCLAW_AGENTS_DEFAULTS_MAX_TOKENS` | 单次回复上限；显式设 `0` 时运行时回落 `8192` |
-| `context_window` | int | `0`（自动 = max(max_tokens × 4, **256k 下限**)） | `PICOCLAW_AGENTS_DEFAULTS_CONTEXT_WINDOW` | 上下文窗口；0 表示按启发式推导（fork：下限 256k，现代模型 75% 阈值 ≈192k 才触发压缩）。声明值大于供应商实际值时超出部分会被截断 |
-| `temperature` | float\|null | `null`（供应商默认） | `PICOCLAW_AGENTS_DEFAULTS_TEMPERATURE` | 采样温度 |
-| `max_tool_iterations` | int | `50` | `PICOCLAW_AGENTS_DEFAULTS_MAX_TOOL_ITERATIONS` | 单 turn 工具调用上限 |
-| `auto_continue_turns` | int | `2` | `PICOCLAW_AGENTS_DEFAULTS_AUTO_CONTINUE_TURNS` | fork 长任务：turn 因迭代到顶结束且无最终答复时自动续接的额外 turn 数；`0` = 关闭（负值按 0） |
-| `progress_heartbeat_seconds` | int | `180` | `PICOCLAW_AGENTS_DEFAULTS_PROGRESS_HEARTBEAT_SECONDS` | fork 长任务：流式面板闲置超该秒数后发布进度心跳（节流至每周期一拍；无流式 publisher 时降级为 outbound）；`0` = 关闭 |
-| `progress_stall_interrupt_seconds` | int | `600` | `PICOCLAW_AGENTS_DEFAULTS_PROGRESS_STALL_INTERRUPT_SECONDS` | fork 卡死监护：turn 完全无活动超该秒数后两级升级（先 graceful interrupt + 取消在途 LLM 调用，再静默一个心跳周期后 hard abort）；阈值自动钳到 ≥ 2× 心跳间隔；`0` = 关闭（负值按 0） |
-| `summarize_message_threshold` | int | `20` | `PICOCLAW_AGENTS_DEFAULTS_SUMMARIZE_MESSAGE_THRESHOLD` | 触发摘要的消息条数 |
-| `summarize_token_percent` | int | `75` | `PICOCLAW_AGENTS_DEFAULTS_SUMMARIZE_TOKEN_PERCENT` | 触发摘要的上下文占比 |
-| `max_media_size` | int | `20971520`（20 MB） | `PICOCLAW_AGENTS_DEFAULTS_MAX_MEDIA_SIZE` | 媒体大小上限 |
-| `steering_mode` | string | `one-at-a-time` | `PICOCLAW_AGENTS_DEFAULTS_STEERING_MODE` | 同会话排队策略：`one-at-a-time` / `all` |
-| `max_parallel_turns` | int | `0`（=1 串行） | `PICOCLAW_AGENTS_DEFAULTS_MAX_PARALLEL_TURNS` | 跨会话 turn 并发数；0/1 串行 |
-| `split_on_marker` | bool | `false` | `PICOCLAW_AGENTS_DEFAULTS_SPLIT_ON_MARKER` | 按 `<|[SPLIT]|>` 标记拆分消息 |
-| `context_manager` | string | `""`（= `legacy`） | `PICOCLAW_AGENTS_DEFAULTS_CONTEXT_MANAGER` | 上下文管理器；已注册 `legacy` / `seahorse`（seahorse 仅非 mipsle/netbsd/freebsd-arm 平台） |
-| `context_manager_config` | object | — | `PICOCLAW_AGENTS_DEFAULTS_CONTEXT_MANAGER_CONFIG` | 上下文管理器附加参数（raw JSON） |
-| `max_llm_retries` | int | `2` | `PICOCLAW_AGENTS_DEFAULTS_MAX_LLM_RETRIES` | LLM 调用重试次数 |
-| `llm_retry_backoff_secs` | int | `2` | `PICOCLAW_AGENTS_DEFAULTS_LLM_RETRY_BACKOFF_SECS` | 重试退避秒数 |
-| `compact_usage_threshold` | float | `0.75` | `PICOCLAW_AGENTS_DEFAULTS_COMPACT_USAGE_THRESHOLD` | fork：回合尾压缩使用率门槛；用量低于 `该值×(context_window−max_tokens)` 时完全跳过压缩（原始历史保留，pi 语义）。有效范围 (0, 0.98] |
-| `fresh_tail_messages` | int | `128` | `PICOCLAW_AGENTS_DEFAULTS_FRESH_TAIL_MESSAGES` | fork：seahorse 压缩永不摘要的最近消息条数（原 32，编码场景不够用） |
-| `cooldown_enabled` | *bool | 未配置视为 `true` | `PICOCLAW_AGENTS_DEFAULTS_COOLDOWN_ENABLED` | fork：模型故障冷却总开关；`false` = 失败不设冷却、候选永不被冷却跳过（回退链对"全冷却"的强制尝试与该开关无关，始终生效） |
+| `max_tokens` | int | `32768` | `LIMULUS_AGENTS_DEFAULTS_MAX_TOKENS` | 单次回复上限；显式设 `0` 时运行时回落 `8192` |
+| `context_window` | int | `0`（自动 = max(max_tokens × 4, **256k 下限**)） | `LIMULUS_AGENTS_DEFAULTS_CONTEXT_WINDOW` | 上下文窗口；0 表示按启发式推导（fork：下限 256k，现代模型 75% 阈值 ≈192k 才触发压缩）。声明值大于供应商实际值时超出部分会被截断 |
+| `temperature` | float\|null | `null`（供应商默认） | `LIMULUS_AGENTS_DEFAULTS_TEMPERATURE` | 采样温度 |
+| `max_tool_iterations` | int | `50` | `LIMULUS_AGENTS_DEFAULTS_MAX_TOOL_ITERATIONS` | 单 turn 工具调用上限 |
+| `auto_continue_turns` | int | `2` | `LIMULUS_AGENTS_DEFAULTS_AUTO_CONTINUE_TURNS` | fork 长任务：turn 因迭代到顶结束且无最终答复时自动续接的额外 turn 数；`0` = 关闭（负值按 0） |
+| `progress_heartbeat_seconds` | int | `180` | `LIMULUS_AGENTS_DEFAULTS_PROGRESS_HEARTBEAT_SECONDS` | fork 长任务：流式面板闲置超该秒数后发布进度心跳（节流至每周期一拍；无流式 publisher 时降级为 outbound）；`0` = 关闭 |
+| `progress_stall_interrupt_seconds` | int | `600` | `LIMULUS_AGENTS_DEFAULTS_PROGRESS_STALL_INTERRUPT_SECONDS` | fork 卡死监护：turn 完全无活动超该秒数后两级升级（先 graceful interrupt + 取消在途 LLM 调用，再静默一个心跳周期后 hard abort）；阈值自动钳到 ≥ 2× 心跳间隔；`0` = 关闭（负值按 0） |
+| `summarize_message_threshold` | int | `20` | `LIMULUS_AGENTS_DEFAULTS_SUMMARIZE_MESSAGE_THRESHOLD` | 触发摘要的消息条数 |
+| `summarize_token_percent` | int | `75` | `LIMULUS_AGENTS_DEFAULTS_SUMMARIZE_TOKEN_PERCENT` | 触发摘要的上下文占比 |
+| `max_media_size` | int | `20971520`（20 MB） | `LIMULUS_AGENTS_DEFAULTS_MAX_MEDIA_SIZE` | 媒体大小上限 |
+| `steering_mode` | string | `one-at-a-time` | `LIMULUS_AGENTS_DEFAULTS_STEERING_MODE` | 同会话排队策略：`one-at-a-time` / `all` |
+| `max_parallel_turns` | int | `0`（=1 串行） | `LIMULUS_AGENTS_DEFAULTS_MAX_PARALLEL_TURNS` | 跨会话 turn 并发数；0/1 串行 |
+| `split_on_marker` | bool | `false` | `LIMULUS_AGENTS_DEFAULTS_SPLIT_ON_MARKER` | 按 `<|[SPLIT]|>` 标记拆分消息 |
+| `context_manager` | string | `""`（= `legacy`） | `LIMULUS_AGENTS_DEFAULTS_CONTEXT_MANAGER` | 上下文管理器；已注册 `legacy` / `seahorse`（seahorse 仅非 mipsle/netbsd/freebsd-arm 平台） |
+| `context_manager_config` | object | — | `LIMULUS_AGENTS_DEFAULTS_CONTEXT_MANAGER_CONFIG` | 上下文管理器附加参数（raw JSON） |
+| `max_llm_retries` | int | `2` | `LIMULUS_AGENTS_DEFAULTS_MAX_LLM_RETRIES` | LLM 调用重试次数 |
+| `llm_retry_backoff_secs` | int | `2` | `LIMULUS_AGENTS_DEFAULTS_LLM_RETRY_BACKOFF_SECS` | 重试退避秒数 |
+| `compact_usage_threshold` | float | `0.75` | `LIMULUS_AGENTS_DEFAULTS_COMPACT_USAGE_THRESHOLD` | fork：回合尾压缩使用率门槛；用量低于 `该值×(context_window−max_tokens)` 时完全跳过压缩（原始历史保留，pi 语义）。有效范围 (0, 0.98] |
+| `fresh_tail_messages` | int | `128` | `LIMULUS_AGENTS_DEFAULTS_FRESH_TAIL_MESSAGES` | fork：seahorse 压缩永不摘要的最近消息条数（原 32，编码场景不够用） |
+| `cooldown_enabled` | *bool | 未配置视为 `true` | `LIMULUS_AGENTS_DEFAULTS_COOLDOWN_ENABLED` | fork：模型故障冷却总开关；`false` = 失败不设冷却、候选永不被冷却跳过（回退链对"全冷却"的强制尝试与该开关无关，始终生效） |
 | `project_docs` | string[] | `["AGENTS.md", "README.md", "CLAUDE.md"]` | — | 注入系统提示的工作区文档；显式 `[]` 可关闭 |
 
 ### agents.defaults.restart_recovery（fork：重启恢复）
@@ -118,10 +118,10 @@
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `restart_recovery.enabled` | *bool | 未配置视为 `true` | `PICOCLAW_AGENTS_DEFAULTS_RESTART_RECOVERY_ENABLED` | 总开关；`false` = 不封口不通知 |
-| `restart_recovery.notify_window_hours` | int | `24` | `PICOCLAW_AGENTS_DEFAULTS_RESTART_RECOVERY_NOTIFY_WINDOW_HOURS` | 通知新鲜度窗口：只通知落盘记录在该窗口内变更过的会话；`0` = 不通知（封口仍执行）。注意是新鲜度过滤，不是重发间隔 |
-| `restart_recovery.reminder_interval_minutes` | int | `30` | `PICOCLAW_AGENTS_DEFAULTS_RESTART_RECOVERY_REMINDER_INTERVAL_MINUTES` | 首次通知后用户未回复时重发提醒的间隔；`0` = 关闭重提醒 |
-| `restart_recovery.reminder_max` | int | `3` | `PICOCLAW_AGENTS_DEFAULTS_RESTART_RECOVERY_REMINDER_MAX` | 每个会话重发提醒次数上限 |
+| `restart_recovery.enabled` | *bool | 未配置视为 `true` | `LIMULUS_AGENTS_DEFAULTS_RESTART_RECOVERY_ENABLED` | 总开关；`false` = 不封口不通知 |
+| `restart_recovery.notify_window_hours` | int | `24` | `LIMULUS_AGENTS_DEFAULTS_RESTART_RECOVERY_NOTIFY_WINDOW_HOURS` | 通知新鲜度窗口：只通知落盘记录在该窗口内变更过的会话；`0` = 不通知（封口仍执行）。注意是新鲜度过滤，不是重发间隔 |
+| `restart_recovery.reminder_interval_minutes` | int | `30` | `LIMULUS_AGENTS_DEFAULTS_RESTART_RECOVERY_REMINDER_INTERVAL_MINUTES` | 首次通知后用户未回复时重发提醒的间隔；`0` = 关闭重提醒 |
+| `restart_recovery.reminder_max` | int | `3` | `LIMULUS_AGENTS_DEFAULTS_RESTART_RECOVERY_REMINDER_MAX` | 每个会话重发提醒次数上限 |
 
 ### agents.defaults.routing（智能路由）
 
@@ -135,11 +135,11 @@
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `subturn.max_depth` | int | `3` | `PICOCLAW_AGENTS_DEFAULTS_SUBTURN_MAX_DEPTH` | 子 turn 最大嵌套深度 |
-| `subturn.max_concurrent` | int | `5` | `PICOCLAW_AGENTS_DEFAULTS_SUBTURN_MAX_CONCURRENT` | 并发子 turn 上限 |
-| `subturn.default_timeout_minutes` | int | `5` | `PICOCLAW_AGENTS_DEFAULTS_SUBTURN_DEFAULT_TIMEOUT_MINUTES` | 子 turn 默认超时 |
-| `subturn.default_token_budget` | int | `0`（不限） | `PICOCLAW_AGENTS_DEFAULTS_SUBTURN_DEFAULT_TOKEN_BUDGET` | 子 turn token 预算 |
-| `subturn.concurrency_timeout_sec` | int | `30` | `PICOCLAW_AGENTS_DEFAULTS_SUBTURN_CONCURRENCY_TIMEOUT_SEC` | 等待并发槽位超时 |
+| `subturn.max_depth` | int | `3` | `LIMULUS_AGENTS_DEFAULTS_SUBTURN_MAX_DEPTH` | 子 turn 最大嵌套深度 |
+| `subturn.max_concurrent` | int | `5` | `LIMULUS_AGENTS_DEFAULTS_SUBTURN_MAX_CONCURRENT` | 并发子 turn 上限 |
+| `subturn.default_timeout_minutes` | int | `5` | `LIMULUS_AGENTS_DEFAULTS_SUBTURN_DEFAULT_TIMEOUT_MINUTES` | 子 turn 默认超时 |
+| `subturn.default_token_budget` | int | `0`（不限） | `LIMULUS_AGENTS_DEFAULTS_SUBTURN_DEFAULT_TOKEN_BUDGET` | 子 turn token 预算 |
+| `subturn.concurrency_timeout_sec` | int | `30` | `LIMULUS_AGENTS_DEFAULTS_SUBTURN_CONCURRENCY_TIMEOUT_SEC` | 等待并发槽位超时 |
 
 ### agents.defaults.tool_feedback
 
@@ -255,58 +255,58 @@
 
 | 渠道 | 键（settings.*） | 类型 | 默认值 | Env |
 |---|---|---|---|---|
-| **pico** | `token` | secret | 必填 | `PICOCLAW_CHANNELS_PICO_TOKEN` |
+| **pico** | `token` | secret | 必填 | `LIMULUS_CHANNELS_PICO_TOKEN` |
 | | `allow_token_query` / `allow_origins` | bool / string[] | — | — |
 | | `streaming.enabled` | bool | `true` | — |
 | | `ping_interval` / `read_timeout` / `write_timeout` / `max_connections` | int | `30` / `60` / `10` / `100` | — |
-| **pico_client** | `url` / `token` / `session_id` | string | — | `PICOCLAW_CHANNELS_PICO_CLIENT_URL` / `_TOKEN` |
+| **pico_client** | `url` / `token` / `session_id` | string | — | `LIMULUS_CHANNELS_PICO_CLIENT_URL` / `_TOKEN` |
 | | `ping_interval` / `read_timeout` | int | — | — |
-| **telegram** | `token` | secret | 必填 | `PICOCLAW_CHANNELS_TELEGRAM_TOKEN` |
+| **telegram** | `token` | secret | 必填 | `LIMULUS_CHANNELS_TELEGRAM_TOKEN` |
 | | `base_url` / `proxy` | string | — | `..._BASE_URL` / `..._PROXY` |
 | | `use_markdown_v2` | bool | `false` | `..._USE_MARKDOWN_V2` |
 | | `media_group_delay_ms` | int | `500` | `..._MEDIA_GROUP_DELAY_MS` |
 | | `streaming.*` | object | 关 | — |
-| **feishu** | `app_id` / `app_secret` | string | 必填 | `PICOCLAW_CHANNELS_FEISHU_APP_ID` / `_APP_SECRET` |
+| **feishu** | `app_id` / `app_secret` | string | 必填 | `LIMULUS_CHANNELS_FEISHU_APP_ID` / `_APP_SECRET` |
 | | `encrypt_key` / `verification_token` | secret | — | `..._ENCRYPT_KEY` / `..._VERIFICATION_TOKEN` |
-| | `is_lark` | bool | `false` | `PICOCLAW_CHANNELS_FEISHU_IS_LARK` |
+| | `is_lark` | bool | `false` | `LIMULUS_CHANNELS_FEISHU_IS_LARK` |
 | | `random_reaction_emoji` | string[] | — | `..._RANDOM_REACTION_EMOJI` |
 | | `streaming.*` | object | 关 | — |
-| **discord** | `token` | secret | 必填 | `PICOCLAW_CHANNELS_DISCORD_TOKEN` |
+| **discord** | `token` | secret | 必填 | `LIMULUS_CHANNELS_DISCORD_TOKEN` |
 | | `proxy` / `mention_only` | string / bool | — | `..._PROXY` / `..._MENTION_ONLY` |
-| **weixin** | `token` | secret | 必填 | `PICOCLAW_CHANNELS_WEIXIN_TOKEN` |
+| **weixin** | `token` | secret | 必填 | `LIMULUS_CHANNELS_WEIXIN_TOKEN` |
 | | `account_id` / `base_url` / `cdn_base_url` / `proxy` | string | `https://ilinkai.weixin.qq.com/` / `https://novac2c.cdn.weixin.qq.com/c2c` | `..._ACCOUNT_ID` / `_BASE_URL` / `_CDN_BASE_URL` / `_PROXY` |
-| **wecom** | `bot_id` / `secret` | string | 必填 | `BOT_ID` / `SECRET`（注意：无 PICOCLAW 前缀） |
+| **wecom** | `bot_id` / `secret` | string | 必填 | `BOT_ID` / `SECRET`（注意：无 LIMULUS 前缀） |
 | | `websocket_url` | string | `wss://openws.work.weixin.qq.com` | `WEBSOCKET_URL` |
 | | `send_thinking_message` | bool | `true` | `SEND_THINKING_MESSAGE` |
 | | `streaming.*` | object | 关 | — |
-| **dingtalk** | `client_id` / `client_secret` | string | 必填 | `PICOCLAW_CHANNELS_DINGTALK_CLIENT_ID` / `_CLIENT_SECRET` |
-| **slack** | `bot_token` / `app_token` | secret | 必填 | `PICOCLAW_CHANNELS_SLACK_BOT_TOKEN` / `_APP_TOKEN` |
-| **matrix** | `homeserver` / `user_id` / `access_token` | string | `https://matrix.org` | `PICOCLAW_CHANNELS_MATRIX_HOMESERVER` / `_USER_ID` / `_ACCESS_TOKEN` |
+| **dingtalk** | `client_id` / `client_secret` | string | 必填 | `LIMULUS_CHANNELS_DINGTALK_CLIENT_ID` / `_CLIENT_SECRET` |
+| **slack** | `bot_token` / `app_token` | secret | 必填 | `LIMULUS_CHANNELS_SLACK_BOT_TOKEN` / `_APP_TOKEN` |
+| **matrix** | `homeserver` / `user_id` / `access_token` | string | `https://matrix.org` | `LIMULUS_CHANNELS_MATRIX_HOMESERVER` / `_USER_ID` / `_ACCESS_TOKEN` |
 | | `device_id` / `join_on_invite` / `message_format` | — | `join_on_invite` 默认 `true` | — |
 | | `crypto_database_path` / `crypto_passphrase` | string | — | — |
-| **deltachat** | `email` / `password` | string | `email` 必填 | `PICOCLAW_CHANNELS_DELTACHAT_EMAIL` / `_PASSWORD` |
+| **deltachat** | `email` / `password` | string | `email` 必填 | `LIMULUS_CHANNELS_DELTACHAT_EMAIL` / `_PASSWORD` |
 | | `display_name` / `avatar_image` / `data_dir` / `rpc_server_path` / `invite_link` / `allow_crosspost` | — | — | 同名 Env |
 | | `imap_server` / `imap_port` / `smtp_server` / `smtp_port` | — | — | — |
-| **line** | `channel_secret` / `channel_access_token` | secret | 必填 | `PICOCLAW_CHANNELS_LINE_CHANNEL_SECRET` / `_CHANNEL_ACCESS_TOKEN` |
+| **line** | `channel_secret` / `channel_access_token` | secret | 必填 | `LIMULUS_CHANNELS_LINE_CHANNEL_SECRET` / `_CHANNEL_ACCESS_TOKEN` |
 | | `webhook_host` / `webhook_port` / `webhook_path` | — | `0.0.0.0` / `18791` / `/webhook/line` | `..._WEBHOOK_HOST` / `_PORT` / `_PATH` |
-| **onebot** | `ws_url` / `access_token` | string | `ws://127.0.0.1:3001` | `PICOCLAW_CHANNELS_ONEBOT_WS_URL` / `_ACCESS_TOKEN` |
+| **onebot** | `ws_url` / `access_token` | string | `ws://127.0.0.1:3001` | `LIMULUS_CHANNELS_ONEBOT_WS_URL` / `_ACCESS_TOKEN` |
 | | `reconnect_interval` | int | `5` | `..._RECONNECT_INTERVAL` |
 | | `group_trigger_prefix` | string[] | — | `..._GROUP_TRIGGER_PREFIX` |
-| **qq** | `app_id` / `app_secret` | string | 必填 | `PICOCLAW_CHANNELS_QQ_APP_ID` / `_APP_SECRET` |
+| **qq** | `app_id` / `app_secret` | string | 必填 | `LIMULUS_CHANNELS_QQ_APP_ID` / `_APP_SECRET` |
 | | `max_message_length` | int | `2000` | `..._MAX_MESSAGE_LENGTH` |
 | | `max_base64_file_size_mib` | int64 | — | `..._MAX_BASE64_FILE_SIZE_MIB` |
 | | `send_markdown` | bool | — | `..._SEND_MARKDOWN` |
-| **irc** | `server` / `tls` / `nick` / `user` / `real_name` / `password` | — | `tls` 默认 `true`，`nick` 默认 `picoclaw` | `PICOCLAW_CHANNELS_IRC_*` |
+| **irc** | `server` / `tls` / `nick` / `user` / `real_name` / `password` | — | `tls` 默认 `true`，`nick` 默认 `limulus` | `LIMULUS_CHANNELS_IRC_*` |
 | | `nickserv_password` / `sasl_user` / `sasl_password` / `channels` / `request_caps` | — | — | 同名 Env |
-| **vk** | `token` / `group_id` | — | 必填 | `PICOCLAW_CHANNELS_VK_TOKEN` / `_GROUP_ID` |
-| **maixcam** | `host` / `port` | — | `0.0.0.0` / `18790` | `PICOCLAW_CHANNELS_MAIXCAM_HOST` / `_PORT` |
-| **whatsapp** | `bridge_url` | string | `ws://localhost:3001` | `PICOCLAW_CHANNELS_WHATSAPP_BRIDGE_URL` |
+| **vk** | `token` / `group_id` | — | 必填 | `LIMULUS_CHANNELS_VK_TOKEN` / `_GROUP_ID` |
+| **maixcam** | `host` / `port` | — | `0.0.0.0` / `18790` | `LIMULUS_CHANNELS_MAIXCAM_HOST` / `_PORT` |
+| **whatsapp** | `bridge_url` | string | `ws://localhost:3001` | `LIMULUS_CHANNELS_WHATSAPP_BRIDGE_URL` |
 | | `use_native` / `session_store_path` | — | — | `..._USE_NATIVE` / `..._SESSION_STORE_PATH` |
 | **teams_webhook** | `webhooks.<name>.webhook_url` | secret | — | — |
 | | `webhooks.<name>.title` | string | — | — |
 | **slack_webhook** | `webhooks.<name>.webhook_url` | secret | — | — |
 | | `webhooks.<name>.username` / `icon_emoji` | string | — | — |
-| **mqtt** | `broker` / `agent_id` | string | 必填 | `PICOCLAW_CHANNELS_MQTT_BROKER` / `_AGENT_ID` |
+| **mqtt** | `broker` / `agent_id` | string | 必填 | `LIMULUS_CHANNELS_MQTT_BROKER` / `_AGENT_ID` |
 | | `topic_prefix` / `username` / `password` / `client_id` | — | — | 同名 Env |
 | | `keep_alive` / `qos` | int | — | `..._KEEP_ALIVE` / `..._QOS` |
 
@@ -382,11 +382,11 @@
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `tools.allow_read_paths` | string[] | `[]` | `PICOCLAW_TOOLS_ALLOW_READ_PATHS` | 额外允许读的路径（**按正则编译**，需匹配绝对路径，`~` 不展开） |
-| `tools.allow_write_paths` | string[] | `[]` | `PICOCLAW_TOOLS_ALLOW_WRITE_PATHS` | 额外允许写的路径（正则语义同上） |
-| `tools.protect_system_paths` | *bool | 未配置视为 `true` | `PICOCLAW_TOOLS_PROTECT_SYSTEM_PATHS` | 系统目录保护（fork）：文件工具拒绝读写 OS 系统目录，与 restrict 无关；显式 `false` 关闭 |
-| `tools.filter_sensitive_data` | bool | `true` | `PICOCLAW_TOOLS_FILTER_SENSITIVE_DATA` | 工具结果回传 LLM 前过滤敏感值 |
-| `tools.filter_min_length` | int | `8` | `PICOCLAW_TOOLS_FILTER_MIN_LENGTH` | 短于此长度不做过滤（性能） |
+| `tools.allow_read_paths` | string[] | `[]` | `LIMULUS_TOOLS_ALLOW_READ_PATHS` | 额外允许读的路径（**按正则编译**，需匹配绝对路径，`~` 不展开） |
+| `tools.allow_write_paths` | string[] | `[]` | `LIMULUS_TOOLS_ALLOW_WRITE_PATHS` | 额外允许写的路径（正则语义同上） |
+| `tools.protect_system_paths` | *bool | 未配置视为 `true` | `LIMULUS_TOOLS_PROTECT_SYSTEM_PATHS` | 系统目录保护（fork）：文件工具拒绝读写 OS 系统目录，与 restrict 无关；显式 `false` 关闭 |
+| `tools.filter_sensitive_data` | bool | `true` | `LIMULUS_TOOLS_FILTER_SENSITIVE_DATA` | 工具结果回传 LLM 前过滤敏感值 |
+| `tools.filter_min_length` | int | `8` | `LIMULUS_TOOLS_FILTER_MIN_LENGTH` | 短于此长度不做过滤（性能） |
 
 ### 单工具开关（enabled 型）
 
@@ -394,25 +394,25 @@
 
 | 键 | 默认 | Env 前缀 |
 |---|---|---|
-| `tools.append_file` | `true` | `PICOCLAW_TOOLS_APPEND_FILE_` |
-| `tools.edit_file` | `true` | `PICOCLAW_TOOLS_EDIT_FILE_` |
-| `tools.find_skills` | `true` | `PICOCLAW_TOOLS_FIND_SKILLS_` |
-| `tools.install_skill` | `true` | `PICOCLAW_TOOLS_INSTALL_SKILL_` |
-| `tools.list_dir` | `true` | `PICOCLAW_TOOLS_LIST_DIR_` |
-| `tools.load_image` | `true` | `PICOCLAW_TOOLS_LOAD_IMAGE_` |
-| `tools.message` | `true` | `PICOCLAW_TOOLS_MESSAGE_` |
+| `tools.append_file` | `true` | `LIMULUS_TOOLS_APPEND_FILE_` |
+| `tools.edit_file` | `true` | `LIMULUS_TOOLS_EDIT_FILE_` |
+| `tools.find_skills` | `true` | `LIMULUS_TOOLS_FIND_SKILLS_` |
+| `tools.install_skill` | `true` | `LIMULUS_TOOLS_INSTALL_SKILL_` |
+| `tools.list_dir` | `true` | `LIMULUS_TOOLS_LIST_DIR_` |
+| `tools.load_image` | `true` | `LIMULUS_TOOLS_LOAD_IMAGE_` |
+| `tools.message` | `true` | `LIMULUS_TOOLS_MESSAGE_` |
 | | （`message.media_enabled` 默认 `false`，`..._MEDIA_ENABLED`） | |
-| `tools.read_file` | `true` | `PICOCLAW_TOOLS_READ_FILE_` |
-| `tools.send_file` | `true` | `PICOCLAW_TOOLS_SEND_FILE_` |
-| `tools.send_tts` | `false` | `PICOCLAW_TOOLS_SEND_TTS_` |
-| `tools.spawn` | `true` | `PICOCLAW_TOOLS_SPAWN_` |
-| `tools.spawn_status` | `false` | `PICOCLAW_TOOLS_SPAWN_STATUS_` |
-| `tools.subagent` | `true` | `PICOCLAW_TOOLS_SUBAGENT_` |
-| `tools.web_fetch` | `true` | `PICOCLAW_TOOLS_WEB_FETCH_` |
-| `tools.write_file` | `true` | `PICOCLAW_TOOLS_WRITE_FILE_` |
-| `tools.i2c` | `false`（Linux 硬件） | `PICOCLAW_TOOLS_I2C_` |
-| `tools.spi` | `false`（Linux 硬件） | `PICOCLAW_TOOLS_SPI_` |
-| `tools.serial` | `false`（需串口） | `PICOCLAW_TOOLS_SERIAL_` |
+| `tools.read_file` | `true` | `LIMULUS_TOOLS_READ_FILE_` |
+| `tools.send_file` | `true` | `LIMULUS_TOOLS_SEND_FILE_` |
+| `tools.send_tts` | `false` | `LIMULUS_TOOLS_SEND_TTS_` |
+| `tools.spawn` | `true` | `LIMULUS_TOOLS_SPAWN_` |
+| `tools.spawn_status` | `false` | `LIMULUS_TOOLS_SPAWN_STATUS_` |
+| `tools.subagent` | `true` | `LIMULUS_TOOLS_SUBAGENT_` |
+| `tools.web_fetch` | `true` | `LIMULUS_TOOLS_WEB_FETCH_` |
+| `tools.write_file` | `true` | `LIMULUS_TOOLS_WRITE_FILE_` |
+| `tools.i2c` | `false`（Linux 硬件） | `LIMULUS_TOOLS_I2C_` |
+| `tools.spi` | `false`（Linux 硬件） | `LIMULUS_TOOLS_SPI_` |
+| `tools.serial` | `false`（需串口） | `LIMULUS_TOOLS_SERIAL_` |
 
 `tools.read_file` 额外字段：`mode`（`bytes` 默认 / `lines`）、`max_read_file_size`（默认 `65536` = 64KB）。
 
@@ -420,35 +420,35 @@
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `tools.web.enabled` | bool | `true` | `PICOCLAW_TOOLS_WEB_ENABLED` | 搜索/抓取总开关 |
-| `tools.web.provider` | string | `auto` | `PICOCLAW_TOOLS_WEB_PROVIDER` | `auto/brave/tavily/kagi/sogou/duckduckgo/gemini/perplexity/searxng/glm/baidu` |
-| `tools.web.prefer_native` | bool | `true` | `PICOCLAW_TOOLS_WEB_PREFER_NATIVE` | LLM 支持原生搜索时隐藏客户端 web_search 避免重复 |
-| `tools.web.proxy` | string | `""` | `PICOCLAW_TOOLS_WEB_PROXY` | http/https/socks5/socks5h |
-| `tools.web.fetch_limit_bytes` | int64 | `10485760`（10MB） | `PICOCLAW_TOOLS_WEB_FETCH_LIMIT_BYTES` | 抓取体积上限 |
-| `tools.web.format` | string | `plaintext` | `PICOCLAW_TOOLS_WEB_FORMAT` | 抓取输出格式 |
-| `tools.web.private_host_whitelist` | string[] | `[]` | `PICOCLAW_TOOLS_WEB_PRIVATE_HOST_WHITELIST` | 允许抓取的内网主机 |
-| `tools.web.brave` | object | 关，max_results 5 | `PICOCLAW_TOOLS_WEB_BRAVE_*` | `{enabled, api_keys[], max_results}` |
-| `tools.web.tavily` | object | 关，max_results 5 | `PICOCLAW_TOOLS_WEB_TAVILY_*` | 同上 + `base_url` |
-| `tools.web.kagi` | object | 关（base_url `https://kagi.com/api/v1/search`） | `PICOCLAW_TOOLS_WEB_KAGI_*` | 同上 |
-| `tools.web.sogou` | object | **开**，max_results 5 | `PICOCLAW_TOOLS_WEB_SOGOU_*` | `{enabled, max_results}`（免 key） |
-| `tools.web.duckduckgo` | object | 关，max_results 5 | `PICOCLAW_TOOLS_WEB_DUCKDUCKGO_*` | 免 key |
-| `tools.web.gemini` | object | 关（model `gemini-2.5-flash`） | `PICOCLAW_TOOLS_WEB_GEMINI_*` | `{enabled, api_key, model, max_results}` |
-| `tools.web.perplexity` | object | 关，max_results 5 | `PICOCLAW_TOOLS_WEB_PERPLEXITY_*` | `{enabled, api_keys[], max_results}` |
-| `tools.web.searxng` | object | 关 | `PICOCLAW_TOOLS_WEB_SEARXNG_*` | `{enabled, base_url, max_results}` |
-| `tools.web.glm_search` | object | 关（base_url bigmodel，engine `search_std`） | `PICOCLAW_TOOLS_WEB_GLM_*` | engine 可选 `search_std/search_pro/search_pro_sogou/search_pro_quark` |
-| `tools.web.baidu_search` | object | 关（base_url 千帆，max_results 10） | `PICOCLAW_TOOLS_WEB_BAIDU_*` | `{enabled, api_key, base_url, max_results}` |
+| `tools.web.enabled` | bool | `true` | `LIMULUS_TOOLS_WEB_ENABLED` | 搜索/抓取总开关 |
+| `tools.web.provider` | string | `auto` | `LIMULUS_TOOLS_WEB_PROVIDER` | `auto/brave/tavily/kagi/sogou/duckduckgo/gemini/perplexity/searxng/glm/baidu` |
+| `tools.web.prefer_native` | bool | `true` | `LIMULUS_TOOLS_WEB_PREFER_NATIVE` | LLM 支持原生搜索时隐藏客户端 web_search 避免重复 |
+| `tools.web.proxy` | string | `""` | `LIMULUS_TOOLS_WEB_PROXY` | http/https/socks5/socks5h |
+| `tools.web.fetch_limit_bytes` | int64 | `10485760`（10MB） | `LIMULUS_TOOLS_WEB_FETCH_LIMIT_BYTES` | 抓取体积上限 |
+| `tools.web.format` | string | `plaintext` | `LIMULUS_TOOLS_WEB_FORMAT` | 抓取输出格式 |
+| `tools.web.private_host_whitelist` | string[] | `[]` | `LIMULUS_TOOLS_WEB_PRIVATE_HOST_WHITELIST` | 允许抓取的内网主机 |
+| `tools.web.brave` | object | 关，max_results 5 | `LIMULUS_TOOLS_WEB_BRAVE_*` | `{enabled, api_keys[], max_results}` |
+| `tools.web.tavily` | object | 关，max_results 5 | `LIMULUS_TOOLS_WEB_TAVILY_*` | 同上 + `base_url` |
+| `tools.web.kagi` | object | 关（base_url `https://kagi.com/api/v1/search`） | `LIMULUS_TOOLS_WEB_KAGI_*` | 同上 |
+| `tools.web.sogou` | object | **开**，max_results 5 | `LIMULUS_TOOLS_WEB_SOGOU_*` | `{enabled, max_results}`（免 key） |
+| `tools.web.duckduckgo` | object | 关，max_results 5 | `LIMULUS_TOOLS_WEB_DUCKDUCKGO_*` | 免 key |
+| `tools.web.gemini` | object | 关（model `gemini-2.5-flash`） | `LIMULUS_TOOLS_WEB_GEMINI_*` | `{enabled, api_key, model, max_results}` |
+| `tools.web.perplexity` | object | 关，max_results 5 | `LIMULUS_TOOLS_WEB_PERPLEXITY_*` | `{enabled, api_keys[], max_results}` |
+| `tools.web.searxng` | object | 关 | `LIMULUS_TOOLS_WEB_SEARXNG_*` | `{enabled, base_url, max_results}` |
+| `tools.web.glm_search` | object | 关（base_url bigmodel，engine `search_std`） | `LIMULUS_TOOLS_WEB_GLM_*` | engine 可选 `search_std/search_pro/search_pro_sogou/search_pro_quark` |
+| `tools.web.baidu_search` | object | 关（base_url 千帆，max_results 10） | `LIMULUS_TOOLS_WEB_BAIDU_*` | `{enabled, api_key, base_url, max_results}` |
 
 ### tools.exec
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `tools.exec.enabled` | bool | `true` | `PICOCLAW_TOOLS_EXEC_ENABLED` | exec 总开关 |
-| `tools.exec.enable_deny_patterns` | bool | `true` | `PICOCLAW_TOOLS_EXEC_ENABLE_DENY_PATTERNS` | 启用内置拦截（fork 内置表为"毁灭性 + 系统目录写入"，一般命令与脚本放行） |
-| `tools.exec.enable_custom_deny_patterns` | bool | `false` | `PICOCLAW_TOOLS_EXEC_ENABLE_CUSTOM_DENY_PATTERNS` | 启用自定义正则规则 |
-| `tools.exec.custom_deny_patterns` | string[] | `[]` | `PICOCLAW_TOOLS_EXEC_CUSTOM_DENY_PATTERNS` | 自定义拦截正则 |
-| `tools.exec.custom_allow_patterns` | string[] | `[]` | `PICOCLAW_TOOLS_EXEC_CUSTOM_ALLOW_PATTERNS` | 自定义放行正则（优先于 deny） |
-| `tools.exec.allow_remote` | bool | `true` | `PICOCLAW_TOOLS_EXEC_ALLOW_REMOTE` | 允许远程渠道执行命令 |
-| `tools.exec.timeout_seconds` | int | `120` | `PICOCLAW_TOOLS_EXEC_TIMEOUT_SECONDS` | 0 = 用默认（fork：60s→120s，per-call `timeout` 参数可覆盖） |
+| `tools.exec.enabled` | bool | `true` | `LIMULUS_TOOLS_EXEC_ENABLED` | exec 总开关 |
+| `tools.exec.enable_deny_patterns` | bool | `true` | `LIMULUS_TOOLS_EXEC_ENABLE_DENY_PATTERNS` | 启用内置拦截（fork 内置表为"毁灭性 + 系统目录写入"，一般命令与脚本放行） |
+| `tools.exec.enable_custom_deny_patterns` | bool | `false` | `LIMULUS_TOOLS_EXEC_ENABLE_CUSTOM_DENY_PATTERNS` | 启用自定义正则规则 |
+| `tools.exec.custom_deny_patterns` | string[] | `[]` | `LIMULUS_TOOLS_EXEC_CUSTOM_DENY_PATTERNS` | 自定义拦截正则 |
+| `tools.exec.custom_allow_patterns` | string[] | `[]` | `LIMULUS_TOOLS_EXEC_CUSTOM_ALLOW_PATTERNS` | 自定义放行正则（优先于 deny） |
+| `tools.exec.allow_remote` | bool | `true` | `LIMULUS_TOOLS_EXEC_ALLOW_REMOTE` | 允许远程渠道执行命令 |
+| `tools.exec.timeout_seconds` | int | `120` | `LIMULUS_TOOLS_EXEC_TIMEOUT_SECONDS` | 0 = 用默认（fork：60s→120s，per-call `timeout` 参数可覆盖） |
 
 > 另有 symlink 解析防逃逸（默认开启）；guard 只检查直接命令行，不递归查 make/go run 等拉起的子进程。
 
@@ -456,41 +456,41 @@
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `tools.cron.enabled` | bool | `true` | `PICOCLAW_TOOLS_CRON_ENABLED` | 定时任务开关 |
-| `tools.cron.exec_timeout_minutes` | int | `5` | `PICOCLAW_TOOLS_CRON_EXEC_TIMEOUT_MINUTES` | 0 = 不限时 |
-| `tools.cron.allow_command` | bool | `true` | `PICOCLAW_TOOLS_CRON_ALLOW_COMMAND` | 允许定时跑 shell |
-| `tools.cron.command_allowed_remotes` | string[] | `[]` | `PICOCLAW_TOOLS_CRON_COMMAND_ALLOWED_REMOTES` | 允许 command 型任务投递的远程渠道 |
+| `tools.cron.enabled` | bool | `true` | `LIMULUS_TOOLS_CRON_ENABLED` | 定时任务开关 |
+| `tools.cron.exec_timeout_minutes` | int | `5` | `LIMULUS_TOOLS_CRON_EXEC_TIMEOUT_MINUTES` | 0 = 不限时 |
+| `tools.cron.allow_command` | bool | `true` | `LIMULUS_TOOLS_CRON_ALLOW_COMMAND` | 允许定时跑 shell |
+| `tools.cron.command_allowed_remotes` | string[] | `[]` | `LIMULUS_TOOLS_CRON_COMMAND_ALLOWED_REMOTES` | 允许 command 型任务投递的远程渠道 |
 
 ### tools.skills
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `tools.skills.enabled` | bool | `true` | `PICOCLAW_TOOLS_SKILLS_ENABLED` | skills 总开关 |
+| `tools.skills.enabled` | bool | `true` | `LIMULUS_TOOLS_SKILLS_ENABLED` | skills 总开关 |
 | `tools.skills.registries` | object/array | `clawhub`（clawhub.ai）+ `github`（github.com）双开 | — | 兼容 map 与数组两种写法；每项 `{name, enabled, base_url, auth_token, param}`，未识别键进 `param`；`_` 开头键不落盘 |
-| `tools.skills.github` | object | — | `PICOCLAW_TOOLS_SKILLS_GITHUB_*` | 旧版写法（base_url/token/proxy），被 registries.github 取代 |
-| `tools.skills.max_concurrent_searches` | int | `2` | `PICOCLAW_TOOLS_SKILLS_MAX_CONCURRENT_SEARCHES` | 并发搜索数 |
-| `tools.skills.search_cache.max_size` | int | `50` | `PICOCLAW_SKILLS_SEARCH_CACHE_MAX_SIZE` | 搜索缓存条数 |
-| `tools.skills.search_cache.ttl_seconds` | int | `300` | `PICOCLAW_SKILLS_SEARCH_CACHE_TTL_SECONDS` | 缓存 TTL |
+| `tools.skills.github` | object | — | `LIMULUS_TOOLS_SKILLS_GITHUB_*` | 旧版写法（base_url/token/proxy），被 registries.github 取代 |
+| `tools.skills.max_concurrent_searches` | int | `2` | `LIMULUS_TOOLS_SKILLS_MAX_CONCURRENT_SEARCHES` | 并发搜索数 |
+| `tools.skills.search_cache.max_size` | int | `50` | `LIMULUS_SKILLS_SEARCH_CACHE_MAX_SIZE` | 搜索缓存条数 |
+| `tools.skills.search_cache.ttl_seconds` | int | `300` | `LIMULUS_SKILLS_SEARCH_CACHE_TTL_SECONDS` | 缓存 TTL |
 
 ### tools.media_cleanup
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `tools.media_cleanup.enabled` | bool | `true` | `PICOCLAW_MEDIA_CLEANUP_ENABLED` | 媒体清理 |
-| `tools.media_cleanup.max_age_minutes` | int | `30` | `PICOCLAW_MEDIA_CLEANUP_MAX_AGE` | 超龄清理 |
-| `tools.media_cleanup.interval_minutes` | int | `5` | `PICOCLAW_MEDIA_CLEANUP_INTERVAL` | 巡检间隔 |
+| `tools.media_cleanup.enabled` | bool | `true` | `LIMULUS_MEDIA_CLEANUP_ENABLED` | 媒体清理 |
+| `tools.media_cleanup.max_age_minutes` | int | `30` | `LIMULUS_MEDIA_CLEANUP_MAX_AGE` | 超龄清理 |
+| `tools.media_cleanup.interval_minutes` | int | `5` | `LIMULUS_MEDIA_CLEANUP_INTERVAL` | 巡检间隔 |
 
 ### tools.mcp
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `tools.mcp.enabled` | bool | `false` | `PICOCLAW_TOOLS_MCP_ENABLED` | MCP 总开关 |
-| `tools.mcp.discovery.enabled` | bool | `false` | `PICOCLAW_TOOLS_DISCOVERY_ENABLED` | 工具发现（延迟注册）模式 |
-| `tools.mcp.discovery.ttl` | int | `5` | `PICOCLAW_TOOLS_DISCOVERY_TTL` | 发现结果缓存 TTL |
-| `tools.mcp.discovery.max_search_results` | int | `5` | `PICOCLAW_MAX_SEARCH_RESULTS` | 搜索返回上限 |
-| `tools.mcp.discovery.use_bm25` | bool | `true` | `PICOCLAW_TOOLS_DISCOVERY_USE_BM25` | BM25 检索 |
-| `tools.mcp.discovery.use_regex` | bool | `false` | `PICOCLAW_TOOLS_DISCOVERY_USE_REGEX` | 正则检索 |
-| `tools.mcp.max_inline_text_chars` | int | `16384`（16KB） | `PICOCLAW_TOOLS_MCP_MAX_INLINE_TEXT_CHARS` | 超出转 artifact |
+| `tools.mcp.enabled` | bool | `false` | `LIMULUS_TOOLS_MCP_ENABLED` | MCP 总开关 |
+| `tools.mcp.discovery.enabled` | bool | `false` | `LIMULUS_TOOLS_DISCOVERY_ENABLED` | 工具发现（延迟注册）模式 |
+| `tools.mcp.discovery.ttl` | int | `5` | `LIMULUS_TOOLS_DISCOVERY_TTL` | 发现结果缓存 TTL |
+| `tools.mcp.discovery.max_search_results` | int | `5` | `LIMULUS_MAX_SEARCH_RESULTS` | 搜索返回上限 |
+| `tools.mcp.discovery.use_bm25` | bool | `true` | `LIMULUS_TOOLS_DISCOVERY_USE_BM25` | BM25 检索 |
+| `tools.mcp.discovery.use_regex` | bool | `false` | `LIMULUS_TOOLS_DISCOVERY_USE_REGEX` | 正则检索 |
+| `tools.mcp.max_inline_text_chars` | int | `16384`（16KB） | `LIMULUS_TOOLS_MCP_MAX_INLINE_TEXT_CHARS` | 超出转 artifact |
 | `tools.mcp.servers.<name>` | object | `{}` | — | 见下 |
 
 `tools.mcp.servers.<name>` 字段：
@@ -512,24 +512,24 @@
 
 | 键 | 类型 | 默认值 | Env | 说明 |
 |---|---|---|---|---|
-| `heartbeat.enabled` | bool | `true` | `PICOCLAW_HEARTBEAT_ENABLED` | 心跳总开关 |
-| `heartbeat.interval` | int（分钟） | `30` | `PICOCLAW_HEARTBEAT_INTERVAL` | 最小 5 分钟（<5 自动钳到 5；0 = 关闭） |
+| `heartbeat.enabled` | bool | `true` | `LIMULUS_HEARTBEAT_ENABLED` | 心跳总开关 |
+| `heartbeat.interval` | int（分钟） | `30` | `LIMULUS_HEARTBEAT_INTERVAL` | 最小 5 分钟（<5 自动钳到 5；0 = 关闭） |
 
 ### devices
 
 | 键 | 类型 | 默认值 | Env |
 |---|---|---|---|
-| `devices.enabled` | bool | `false` | `PICOCLAW_DEVICES_ENABLED` |
-| `devices.monitor_usb` | bool | `true` | `PICOCLAW_DEVICES_MONITOR_USB` |
+| `devices.enabled` | bool | `false` | `LIMULUS_DEVICES_ENABLED` |
+| `devices.monitor_usb` | bool | `true` | `LIMULUS_DEVICES_MONITOR_USB` |
 
 ### voice
 
 | 键 | 类型 | 默认值 | Env |
 |---|---|---|---|
-| `voice.model_name` | string | `""` | `PICOCLAW_VOICE_MODEL_NAME` |
-| `voice.tts_model_name` | string | `""` | `PICOCLAW_VOICE_TTS_MODEL_NAME` |
-| `voice.echo_transcription` | bool | `false` | `PICOCLAW_VOICE_ECHO_TRANSCRIPTION` |
-| `voice.elevenlabs_api_key` | string | `""` | `PICOCLAW_VOICE_ELEVENLABS_API_KEY` |
+| `voice.model_name` | string | `""` | `LIMULUS_VOICE_MODEL_NAME` |
+| `voice.tts_model_name` | string | `""` | `LIMULUS_VOICE_TTS_MODEL_NAME` |
+| `voice.echo_transcription` | bool | `false` | `LIMULUS_VOICE_ECHO_TRANSCRIPTION` |
+| `voice.elevenlabs_api_key` | string | `""` | `LIMULUS_VOICE_ELEVENLABS_API_KEY` |
 
 ### memory
 
@@ -553,17 +553,17 @@
 
 | 变量 | 作用 | 默认 |
 |---|---|---|
-| `PICOCLAW_HOME` | 数据根目录 | `~/.picoclaw` |
-| `PICOCLAW_CONFIG` | config.json 完整路径 | `$PICOCLAW_HOME/config.json` |
-| `PICOCLAW_BUILTIN_SKILLS` | 内置 skill 目录 | `<cwd>/skills` |
-| `PICOCLAW_BINARY` | picoclaw 可执行文件路径（launcher 用） | 当前可执行文件同目录 |
-| `PICOCLAW_GATEWAY_HOST` | 网关地址 | `localhost` |
-| `PICOCLAW_LOG_LEVEL` | 网关日志级别（优先于 config） | `warn` |
+| `LIMULUS_HOME` | 数据根目录 | `~/.limulus` |
+| `LIMULUS_CONFIG` | config.json 完整路径 | `$LIMULUS_HOME/config.json` |
+| `LIMULUS_BUILTIN_SKILLS` | 内置 skill 目录 | `<cwd>/skills` |
+| `LIMULUS_BINARY` | limulus 可执行文件路径（launcher 用） | 当前可执行文件同目录 |
+| `LIMULUS_GATEWAY_HOST` | 网关地址 | `localhost` |
+| `LIMULUS_LOG_LEVEL` | 网关日志级别（优先于 config） | `warn` |
 
 ### 字段级 Env 命名规则
 
-- 顶层 + 字段路径拼接：`agents.defaults.model_name` → `PICOCLAW_AGENTS_DEFAULTS_MODEL_NAME`
-- 工具组：`tools.web.brave.max_results` → `PICOCLAW_TOOLS_WEB_BRAVE_MAX_RESULTS`
+- 顶层 + 字段路径拼接：`agents.defaults.model_name` → `LIMULUS_AGENTS_DEFAULTS_MODEL_NAME`
+- 工具组：`tools.web.brave.max_results` → `LIMULUS_TOOLS_WEB_BRAVE_MAX_RESULTS`
 - 例外：`wecom` 渠道用裸变量名（`BOT_ID` / `SECRET` / `WEBSOCKET_URL` / `SEND_THINKING_MESSAGE`）
 - 所有字段级 Env 都**优先于** config.json 中的同名值
 
@@ -573,7 +573,7 @@
 
 源码：`pkg/config/security.go`、`example_security_usage.go`
 
-与 config.json 同目录（`~/.picoclaw/.security.yml`），YAML 格式，**值优先于 config.json**：
+与 config.json 同目录（`~/.limulus/.security.yml`），YAML 格式，**值优先于 config.json**：
 
 ```yaml
 model_list:

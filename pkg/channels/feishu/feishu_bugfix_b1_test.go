@@ -14,7 +14,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 // --- B4: truncation suffix counts runes, not bytes ---

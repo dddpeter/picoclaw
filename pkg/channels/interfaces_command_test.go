@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/commands"
+	"github.com/dddpeter/limulus/pkg/commands"
 )
 
 type mockRegistrar struct{}

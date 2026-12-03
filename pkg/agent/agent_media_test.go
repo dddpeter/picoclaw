@@ -1,4 +1,4 @@
-// PicoClaw - Ultra-lightweight personal AI agent
+// Limulus - Ultra-lightweight personal AI agent
 
 package agent
 
@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/media"
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/media"
+	"github.com/dddpeter/limulus/pkg/providers"
 )
 
 func storeTestImage(t *testing.T, store *media.FileMediaStore, name string) string {

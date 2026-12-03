@@ -13,7 +13,7 @@ type PluginSkill struct {
 	Dir  string // absolute path of the skill directory
 }
 
-// skillDirNameRe mirrors picoclaw's skill name rule (pkg/skills
+// skillDirNameRe mirrors limulus's skill name rule (pkg/skills
 // ValidateSkillName): alphanumeric groups joined by single hyphens. Plugin
 // skill directory names must pass it so the bridge into SkillsLoader is not
 // rejected downstream.
@@ -27,8 +27,8 @@ var skillDirNameRe = regexp.MustCompile(`^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$`)
 // (§6.2). Individual invalid skills are skipped with a warning (§7.1).
 //
 // Host hardening (NOT a spec requirement): the SKILL.md frontmatter name must
-// equal the directory name and the directory name must pass picoclaw's skill
-// name rule — otherwise the skill is skipped. This is PicoClaw's D2
+// equal the directory name and the directory name must pass limulus's skill
+// name rule — otherwise the skill is skipped. This is Limulus's D2
 // addressing policy.
 func DiscoverSkills(root string, r *Report) []PluginSkill {
 	skillsDir := filepath.Join(root, "skills")
@@ -73,7 +73,7 @@ func DiscoverSkills(root string, r *Report) []PluginSkill {
 		}
 
 		// Host hardening (D2 policy, not spec): dir name must be a valid
-		// picoclaw skill name and frontmatter name must match it.
+		// limulus skill name and frontmatter name must match it.
 		if !skillDirNameRe.MatchString(name) {
 			r.Warnf("skill %q skipped: directory name is not a valid skill name (host policy)", name)
 			continue

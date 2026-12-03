@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/sipeed/picoclaw/pkg/fileutil"
+	"github.com/dddpeter/limulus/pkg/fileutil"
 )
 
 const (
@@ -17,7 +17,7 @@ const (
 	// DefaultPort is the default port for the web launcher.
 	DefaultPort = 18800
 	// EnvLauncherHost overrides launcher listen host.
-	EnvLauncherHost = "PICOCLAW_LAUNCHER_HOST"
+	EnvLauncherHost = "LIMULUS_LAUNCHER_HOST"
 )
 
 // Config stores launch parameters for the web backend service.

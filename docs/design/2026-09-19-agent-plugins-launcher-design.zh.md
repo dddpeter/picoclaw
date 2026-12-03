@@ -1,15 +1,15 @@
-# PicoClaw Launcher 的 Agent Plugins 管理 — 设计文档
+# Limulus Launcher 的 Agent Plugins 管理 — 设计文档
 
 - 日期：2026-09-19
 - 状态：草案（待用户批准后出实施计划）
-- 目标仓库：`D:\code\picoclaw`
-- 前置：`docs/design/2026-09-19-agent-plugins-client.md`（客户端实施计划，已全部落地——14 个功能提交 + 评审小修，`pkg/agentplugins` 纯逻辑包 + `picoclaw plugin` CLI + gateway 桥接）
+- 目标仓库：`D:\code\limulus`
+- 前置：`docs/design/2026-09-19-agent-plugins-client.md`（客户端实施计划，已全部落地——14 个功能提交 + 评审小修，`pkg/agentplugins` 纯逻辑包 + `limulus plugin` CLI + gateway 桥接）
 
 ## 1. 背景
 
 Agent Plugins Spec 1.0 客户端已实现，但**只有 CLI 入口**。launcher（`web/`，独立进程：Go backend + React 前端）对插件零感知，缺失分三层：
 
-1. **无管理功能**：backend 无任何 plugins API（`web/backend/api/` 46 个文件无 plugins 路由），前端无对应页面。安装/启停/移除/诊断只能 SSH/终端跑 `picoclaw plugin ...`。
+1. **无管理功能**：backend 无任何 plugins API（`web/backend/api/` 46 个文件无 plugins 路由），前端无对应页面。安装/启停/移除/诊断只能 SSH/终端跑 `limulus plugin ...`。
 2. **skills 页看不到插件技能**：launcher backend 的 `api/skills.go:519` 用自己的 `newSkillsLoader`（`skills.NewSkillsLoader` 标准 roots），不含插件段——插件 roots 只在 gateway 进程的 `pkg/agent/context.go newDefaultSkillsLoader` 里追加，两处代码各写一份追加逻辑，launcher 侧干脆没写。
 3. **MCP 页看不到插件 server**：`api/mcp.go` 只读写 config.json 的 `Tools.MCP`；插件桥接键 `plugin/<name>/<server>` 只存在于 gateway 进程内存（设计 D1：内存合并不落盘）。
 

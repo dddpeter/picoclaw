@@ -57,7 +57,7 @@ var minimaxTailTags = regexp.MustCompile(`(?:</(?:tool_call|minimax:tool_call|in
 // minimaxLeakStarts lists markers a leaked pseudo tool-call block may start
 // with, ordered by preference: the outer block tags first (a complete leak
 // begins there), then the inner markers models fall back to when the outer
-// wrapper is absent — picoclaw's own seahorse history format the model
+// wrapper is absent — limulus's own seahorse history format the model
 // parrots (`[tool_use: name, args: ...]`) among them.
 var minimaxLeakStarts = [][]string{
 	{"<minimax:tool_call", "<tool_call"},

@@ -1,16 +1,16 @@
-# PicoClaw A2A Server 实现计划
+# Limulus A2A Server 实现计划
 
 > **面向 AI 代理的工作者：** 按任务顺序逐个实现，步骤使用复选框（`- [ ]`）跟踪。每任务 TDD：先写测试→确认失败→实现→确认通过→commit。
 
-**目标：** 给 PicoClaw gateway 增加标准 A2A v1.0 JSON-RPC HTTP 端点，让外部调用方（GroupBridge 桥、未来任何 agent）用标准协议派活，替代自研 Pico WS 适配器。
+**目标：** 给 Limulus gateway 增加标准 A2A v1.0 JSON-RPC HTTP 端点，让外部调用方（GroupBridge 桥、未来任何 agent）用标准协议派活，替代自研 Pico WS 适配器。
 
-**架构：** 在 gateway 既有共享 HTTP mux（现挂 `/health` `/ready` `/reload`，端口 `cfg.Gateway.Port`）上新增 `pkg/a2a` 包，提供 Agent Card 发现 + `message/send` 同步调用。A2A 请求映射到既有 agent loop 入口 `(prompt, channel="a2a", chatID=contextId)`，会话上下文复用 picoclaw 现有 session 持久化——**不新建任何会话机制**。
+**架构：** 在 gateway 既有共享 HTTP mux（现挂 `/health` `/ready` `/reload`，端口 `cfg.Gateway.Port`）上新增 `pkg/a2a` 包，提供 Agent Card 发现 + `message/send` 同步调用。A2A 请求映射到既有 agent loop 入口 `(prompt, channel="a2a", chatID=contextId)`，会话上下文复用 limulus 现有 session 持久化——**不新建任何会话机制**。
 
-**技术栈：** Go 1.26（`module github.com/sipeed/picoclaw`），stdlib `net/http` + `encoding/json`，零新依赖。
+**技术栈：** Go 1.26（`module github.com/dddpeter/limulus`），stdlib `net/http` + `encoding/json`，零新依赖。
 
 **规格要点（背景，读这一节就不用翻别的文档）：**
 - A2A v1.0 = HTTP + JSON-RPC 2.0。发现：`GET /.well-known/agent-card.json`。调用：`POST <base-url>`，method `message/send`。
-- 2026 现状：MCP（agent↔工具）+ A2A（agent↔agent，Linux Foundation）是事实标准栈。picoclaw 当前只有自研 Pico WS（seq ring/会话语义私有），这是 GroupBridge 被迫手搓适配器、出现丢帧/失忆缺陷的根因。
+- 2026 现状：MCP（agent↔工具）+ A2A（agent↔agent，Linux Foundation）是事实标准栈。limulus 当前只有自研 Pico WS（seq ring/会话语义私有），这是 GroupBridge 被迫手搓适配器、出现丢帧/失忆缺陷的根因。
 - 验收 oracle：GroupBridge 的 A2A 客户端 `/works/workspace/tools/groupbridge/internal/agents/a2a.go` 已经按 A2A v1.0 说话——实现完拿它当测试客户端，通了就是标准兼容。
 
 ## 全局约束
@@ -55,7 +55,7 @@ docs/design/a2a/        # 本计划所在目录
 
 ```go
 func TestAgentCard(t *testing.T) {
-    card := AgentCard("虾酱", "PicoClaw 虾酱", "http://127.0.0.1:18790", true)
+    card := AgentCard("虾酱", "Limulus 虾酱", "http://127.0.0.1:18790", true)
     // 断言：protocolVersion=="1.0"，url==base，capabilities.streaming==false，
     // securitySchemes 含 bearer，defaultInputModes==["text"]，defaultOutputModes==["text"]
 }
@@ -154,7 +154,7 @@ func TestLocalBypass(t *testing.T) {
 ```
 
 - [x] **步骤 2：预期 FAIL**
-- [x] **步骤 3：实现**——config 新增（跟随 picoclaw config 拒未知字段的惯例，确认 tag 名）：
+- [x] **步骤 3：实现**——config 新增（跟随 limulus config 拒未知字段的惯例，确认 tag 名）：
 
 ```go
 type A2AConfig struct {
@@ -195,20 +195,20 @@ curl -s -X POST localhost:18790 -H 'Authorization: Bearer <token>' \
 
 **文件：** 无代码；产出验收记录贴回协作群
 
-- [x] **步骤 1：桥切通道**——`/works/workspace/tools/groupbridge/configs/groupbridge.yaml` 把 xiajiang/ailoshi 的类型从 picoclaw 改 a2a（endpoint 不变，token 填 gateway.a2a.token），重建 `bin/groupbridge`
+- [x] **步骤 1：桥切通道**——`/works/workspace/tools/groupbridge/configs/groupbridge.yaml` 把 xiajiang/ailoshi 的类型从 limulus 改 a2a（endpoint 不变，token 填 gateway.a2a.token），重建 `bin/groupbridge`
 - [x] **步骤 2：四路冒烟**——`./bin/groupbridge-smoke -agent <key>` × 4（xiajiang/ailoshi 走新 A2A 路径，xiaoaima/xiazai 原 A2A 不动），全部 SMOKE_OK
 - [x] **步骤 3：上下文验收**——smoke 连发两问：「我叫什么名字」（先报名字）→「我刚才说我叫什么」——第二问答案必须含第一问的名字（contextId 复用生效）
-- [x] **步骤 4：Pico WS 回归**——切回 picoclaw 类型再跑一次冒烟，确认旧通道未受影响
+- [x] **步骤 4：Pico WS 回归**——切回 limulus 类型再跑一次冒烟，确认旧通道未受影响
 - [x] **步骤 5：验收记录 commit** `docs(a2a): e2e acceptance record`
 
 ## 升级路径（P2，本期不做）
 
 - `message/stream`（SSE）替代同步阻塞——治长任务客户端超时
 - `tasks/get` + push notification（A2A 异步任务语义）
-- GroupBridge 桥删除 `internal/agents/picoclaw.go`（A2A 全覆盖后，桥瘦身为纯飞书↔A2A 转发器）
+- GroupBridge 桥删除 `internal/agents/limulus.go`（A2A 全覆盖后，桥瘦身为纯飞书↔A2A 转发器）
 
 ---
-*计划人：小爱马 🐴 · 2026-11-27 · 侦察基线：picoclaw HEAD `3a6966d9`，验收 oracle `groupbridge/internal/agents/a2a.go`*
+*计划人：小爱马 🐴 · 2026-11-27 · 侦察基线：limulus HEAD `3a6966d9`，验收 oracle `groupbridge/internal/agents/a2a.go`*
 
 ---
 
@@ -222,7 +222,7 @@ curl -s -X POST localhost:18790 -H 'Authorization: Bearer <token>' \
 | message/send 同步调用 | ✅ 本机虾酱 + 远端爱老师双端，答案正常、contextId 生成回传 |
 | 四路冒烟（桥切 A2A 通道） | ✅ xiazai/xiaoaima（原 A2A 不动）+ xiajiang/ailoshi（新 A2A 路径）全部 SMOKE_OK 并报出名字 |
 | contextId 会话延续 | ✅ 两连发「我叫 Peter」→「我刚才说我叫什么」→ 精确答出 Peter（session key `a2a-<contextId>` 复用现有 session 持久化） |
-| Pico WS 回归 | ✅ 切回 picoclaw 通道 xiajiang 1m34s / ailoshi 1m36s SMOKE_OK，turn.status 终结帧照常工作 |
+| Pico WS 回归 | ✅ 切回 limulus 通道 xiajiang 1m34s / ailoshi 1m36s SMOKE_OK，turn.status 终结帧照常工作 |
 | 默认关闭铁律 | ✅ `gateway.a2a` 缺省时零 handler 注册（TestGatewayA2ADefaultsOff 钉死）；本机网关开闸前 /health /ready 不受影响 |
 | 测试 | ✅ pkg/a2a 11 测试全绿；pkg/channels、gateway、health 回归全绿；config 包 2 个失败为既有（git stash 基线同败，TestSaveConfig_FilePermissions / TestSaveAndLoadSecurityConfig，与 A2A 无关） |
 

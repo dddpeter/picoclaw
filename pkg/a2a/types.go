@@ -141,10 +141,10 @@ func NewAgentCard(spec CardSpec, baseURL string, withAuth bool) AgentCard {
 // spec file left empty, then builds the card.
 func newCardFromSpec(spec CardSpec, baseURL string, withAuth bool) AgentCard {
 	if spec.Name == "" {
-		spec.Name = "PicoClaw"
+		spec.Name = "Limulus"
 	}
 	if spec.Description == "" {
-		spec.Description = "PicoClaw personal AI agent"
+		spec.Description = "Limulus personal AI agent"
 	}
 	return NewAgentCard(spec, baseURL, withAuth)
 }

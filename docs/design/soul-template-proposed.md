@@ -16,7 +16,7 @@ mv workspace/SOUL.md.proposal workspace/SOUL.md
 
 ## 注意事项
 
-1. **只改 repo 模板** `workspace/SOUL.md`（影响新装机默认）；本机 `~/.picoclaw/workspace/SOUL.md` 是 Peter 的令狐冲定制版（含"见图必 vision"铁律），**不要动**。
+1. **只改 repo 模板** `workspace/SOUL.md`（影响新装机默认）；本机 `~/.limulus/workspace/SOUL.md` 是 Peter 的令狐冲定制版（含"见图必 vision"铁律），**不要动**。
 2. 保留骨架：Personality 收敛为 2 条（删泛泛形容词），Values 收敛为 3 条，新增 Boundaries（4 条）与 Anti-sycophancy（2 条）。
 
 ## 实测记录（2026-10-09，agnes-3.0-flash + 新二进制）

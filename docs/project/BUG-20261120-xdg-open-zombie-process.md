@@ -2,9 +2,9 @@
 
 ## Quick Summary
 
-`OpenBrowser` 等函数用 `exec.Command(...).Start()` 启动 `xdg-open` 后**从不调用 `Wait()`**。Go 运行时不会自动回收子进程，父进程（`picoclaw-launcher`）也没有 reap 逻辑，导致每次打开浏览器链接都在进程表里留下一条 `<defunct>` 僵尸记录。
+`OpenBrowser` 等函数用 `exec.Command(...).Start()` 启动 `xdg-open` 后**从不调用 `Wait()`**。Go 运行时不会自动回收子进程，父进程（`limulus-launcher`）也没有 reap 逻辑，导致每次打开浏览器链接都在进程表里留下一条 `<defunct>` 僵尸记录。
 
-**实测**：机器连续运行 1 天 12 小时后，`picoclaw-launcher` 下累积 2 条僵尸：
+**实测**：机器连续运行 1 天 12 小时后，`limulus-launcher` 下累积 2 条僵尸：
 
 ```
 32915   3882296 Z    [xdg-open] <defunct>   12:32:19
@@ -15,15 +15,15 @@
 
 ## Environment & Tools
 
-- **PicoClaw Version:** v0.6.1（commit `043870ce`）
+- **Limulus Version:** v0.6.1（commit `043870ce`）
 - **Go Version:** go1.26.8
 - **Operating System:** Ubuntu 22.04 / Linux x86_64（Wayland 会话）
-- **父进程:** `/usr/bin/picoclaw-launcher -port 18800 -no-browser`（PID 3882296）
+- **父进程:** `/usr/bin/limulus-launcher -port 18800 -no-browser`（PID 3882296）
 - **复现路径:** 任何触发 OAuth 浏览器授权、或 launcher 前端「打开浏览器」的动作
 
 ## 📸 Steps to Reproduce
 
-1. 启动 `picoclaw-launcher`（Web UI，:18800）
+1. 启动 `limulus-launcher`（Web UI，:18800）
 2. 触发任意 `OpenBrowser` 调用（OAuth 登录跳转 / 前端打开外部链接）
 3. 等待 `xdg-open` 进程退出（通常 1-2 秒）
 4. 观察进程表：
@@ -116,4 +116,4 @@ ps -eo pid,ppid,stat,args | awk '$2==<launcher_pid> && $3 ~ /^Z/'
 ## 📎 Related
 
 - 现象与本仓库 `docs/operations/troubleshooting.zh.md` 的「进程残留」排查项相关，可补充僵尸进程条目。
-- 该问题影响所有以 `picoclaw-launcher` 为父进程长期运行的服务实例。
+- 该问题影响所有以 `limulus-launcher` 为父进程长期运行的服务实例。

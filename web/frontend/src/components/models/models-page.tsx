@@ -700,9 +700,9 @@ export function ModelsPage() {
     const onModelsChanged = () => {
       void refreshAfterModelChange()
     }
-    window.addEventListener("picoclaw:models-changed", onModelsChanged)
+    window.addEventListener("limulus:models-changed", onModelsChanged)
     return () =>
-      window.removeEventListener("picoclaw:models-changed", onModelsChanged)
+      window.removeEventListener("limulus:models-changed", onModelsChanged)
   }, [refreshAfterModelChange])
 
   useEffect(() => {

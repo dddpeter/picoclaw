@@ -155,7 +155,7 @@ func (s *Server) cancelRun(taskID string) bool {
 // terminal tasks get -32002 (TaskNotCancelableError).
 func (s *Server) serveTasksCancel(w http.ResponseWriter, r *http.Request, req JSONRPCRequest) {
 	if !s.authorized(r) {
-		w.Header().Set("WWW-Authenticate", `Bearer realm="picoclaw-a2a"`)
+		w.Header().Set("WWW-Authenticate", `Bearer realm="limulus-a2a"`)
 		writeJSONRPC(w, http.StatusUnauthorized, nil, nil, &JSONRPCError{
 			Code: http.StatusUnauthorized, Message: "missing or invalid bearer token",
 		})
@@ -199,7 +199,7 @@ func (s *Server) serveTasksCancel(w http.ResponseWriter, r *http.Request, req JS
 // delivery). Result is a Task snapshot; unknown ids get -32002.
 func (s *Server) serveTasksGet(w http.ResponseWriter, r *http.Request, req JSONRPCRequest) {
 	if !s.authorized(r) {
-		w.Header().Set("WWW-Authenticate", `Bearer realm="picoclaw-a2a"`)
+		w.Header().Set("WWW-Authenticate", `Bearer realm="limulus-a2a"`)
 		writeJSONRPC(w, http.StatusUnauthorized, nil, nil, &JSONRPCError{
 			Code: http.StatusUnauthorized, Message: "missing or invalid bearer token",
 		})
@@ -230,8 +230,10 @@ func (s *Server) serveTasksGet(w http.ResponseWriter, r *http.Request, req JSONR
 			task.Artifacts = []A2AArtifact{{Parts: []A2APart{{Kind: "text", Text: text}}}}
 		}
 	case TaskStateFailed:
-		task.Status = TaskStatus{State: TaskStateFailed,
-			Message: &A2AMessage{Role: "agent", Parts: []A2APart{{Kind: "text", Text: text}}}}
+		task.Status = TaskStatus{
+			State:   TaskStateFailed,
+			Message: &A2AMessage{Role: "agent", Parts: []A2APart{{Kind: "text", Text: text}}},
+		}
 	default:
 		task.Status = TaskStatus{State: state}
 	}

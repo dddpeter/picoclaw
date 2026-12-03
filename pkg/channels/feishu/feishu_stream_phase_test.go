@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 // feishuLoadingTextAnswer mirrors feishuLoadingText(feishuPhaseAnswer) for

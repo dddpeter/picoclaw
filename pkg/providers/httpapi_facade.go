@@ -2,7 +2,7 @@
 
 package providers
 
-import httpapi "github.com/sipeed/picoclaw/pkg/providers/httpapi"
+import httpapi "github.com/dddpeter/limulus/pkg/providers/httpapi"
 
 type (
 	GeminiProvider = httpapi.GeminiProvider

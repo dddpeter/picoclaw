@@ -1,6 +1,6 @@
 # Agent Self-Evolution
 
-Agent self-evolution lets PicoClaw learn from completed turns and turn repeated successful behavior into skill improvements. The runtime is controlled by the top-level `evolution` config block.
+Agent self-evolution lets Limulus learn from completed turns and turn repeated successful behavior into skill improvements. The runtime is controlled by the top-level `evolution` config block.
 
 ## Flow
 

@@ -1,8 +1,8 @@
-// PicoClaw - Ultra-lightweight personal AI agent
+// Limulus - Ultra-lightweight personal AI agent
 // Inspired by and based on nanobot: https://github.com/HKUDS/nanobot
 // License: MIT
 //
-// Copyright (c) 2026 PicoClaw contributors
+// Copyright (c) 2026 Limulus contributors
 
 package agent
 
@@ -14,11 +14,11 @@ import (
 	"reflect"
 	"sync"
 
-	"github.com/sipeed/picoclaw/pkg/agentplugins"
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/mcp"
-	"github.com/sipeed/picoclaw/pkg/tools"
+	"github.com/dddpeter/limulus/pkg/agentplugins"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/mcp"
+	"github.com/dddpeter/limulus/pkg/tools"
 )
 
 type mcpRuntime struct {

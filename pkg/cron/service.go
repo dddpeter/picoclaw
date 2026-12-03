@@ -13,7 +13,7 @@ import (
 
 	"github.com/adhocore/gronx"
 
-	"github.com/sipeed/picoclaw/pkg/fileutil"
+	"github.com/dddpeter/limulus/pkg/fileutil"
 )
 
 type CronSchedule struct {
@@ -145,7 +145,7 @@ func (cs *CronService) runLoop(stopChan chan struct{}) {
 	defer timer.Stop()
 
 	for {
-		// Pick up edits made behind our back (picoclaw cron CLI writes
+		// Pick up edits made behind our back (limulus cron CLI writes
 		// jobs.json directly). Cheap mtime probe each iteration.
 		cs.reloadStoreIfChanged()
 
@@ -225,7 +225,7 @@ func (cs *CronService) checkJobs() {
 
 		// Persist only when state actually changed. An unconditional save here
 		// would (a) burn flash write cycles every tick and (b) clobber external
-		// jobs.json edits (e.g. the picoclaw cron CLI) with our in-memory view
+		// jobs.json edits (e.g. the limulus cron CLI) with our in-memory view
 		// before the run-loop mtime probe ever gets a chance to reload them.
 		if err := cs.saveStoreUnsafe(); err != nil {
 			log.Printf("[cron] failed to save store: %v", err)
@@ -448,7 +448,7 @@ func (cs *CronService) Load() error {
 }
 
 // reloadStoreIfChanged re-reads the store when the file's mtime moved since
-// we last read or wrote it. Called from the run loop so `picoclaw cron add`
+// we last read or wrote it. Called from the run loop so `limulus cron add`
 // and friends take effect without restarting the gateway.
 func (cs *CronService) reloadStoreIfChanged() {
 	mod, ok := cs.statStoreModTime()

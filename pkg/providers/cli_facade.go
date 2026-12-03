@@ -2,7 +2,7 @@
 package providers
 
 import (
-	cliprovider "github.com/sipeed/picoclaw/pkg/providers/cli"
+	cliprovider "github.com/dddpeter/limulus/pkg/providers/cli"
 )
 
 type (

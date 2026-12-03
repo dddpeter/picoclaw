@@ -114,7 +114,7 @@ export function MessageCodeBlock({
       : t("chat.copyCode")
     return (
       <span
-        data-picoclaw-code-inline=""
+        data-limulus-code-inline=""
         className={cn(
           "my-1 inline-flex max-w-full items-center gap-1.5 rounded-md border border-[#d0d7de] bg-[#f6f8fa] px-2 py-0.5 align-middle dark:border-[#30363d] dark:bg-[#0d1117]",
           className,
@@ -140,7 +140,7 @@ export function MessageCodeBlock({
 
   return (
     <div
-      data-picoclaw-code-block=""
+      data-limulus-code-block=""
       className={cn(
         "not-prose my-4 overflow-hidden rounded-lg border border-[#d0d7de] bg-[#f6f8fa] text-[#24292f] shadow-xs dark:border-[#30363d] dark:bg-[#0d1117] dark:text-[#c9d1d9]",
         className,

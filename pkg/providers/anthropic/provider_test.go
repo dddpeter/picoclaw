@@ -12,7 +12,7 @@ import (
 
 	"github.com/anthropics/anthropic-sdk-go"
 
-	"github.com/sipeed/picoclaw/pkg/providers/common"
+	"github.com/dddpeter/limulus/pkg/providers/common"
 )
 
 func TestBuildParams_BasicMessage(t *testing.T) {

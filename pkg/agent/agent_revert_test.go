@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	runtimeevents "github.com/sipeed/picoclaw/pkg/events"
-	"github.com/sipeed/picoclaw/pkg/snapshot"
+	"github.com/dddpeter/limulus/pkg/config"
+	runtimeevents "github.com/dddpeter/limulus/pkg/events"
+	"github.com/dddpeter/limulus/pkg/snapshot"
 )
 
 func newTestRevertLoop(t *testing.T) (*AgentLoop, *snapshot.Store, string) {

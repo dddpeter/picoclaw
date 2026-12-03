@@ -11,7 +11,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/sipeed/picoclaw/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/logger"
 )
 
 type BraveSearchProvider struct {

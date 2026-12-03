@@ -6,11 +6,11 @@ import (
 )
 
 type ToolDiscoveryConfig struct {
-	Enabled          bool `json:"enabled"            env:"PICOCLAW_TOOLS_DISCOVERY_ENABLED"`
-	TTL              int  `json:"ttl"                env:"PICOCLAW_TOOLS_DISCOVERY_TTL"`
-	MaxSearchResults int  `json:"max_search_results" env:"PICOCLAW_MAX_SEARCH_RESULTS"`
-	UseBM25          bool `json:"use_bm25"           env:"PICOCLAW_TOOLS_DISCOVERY_USE_BM25"`
-	UseRegex         bool `json:"use_regex"          env:"PICOCLAW_TOOLS_DISCOVERY_USE_REGEX"`
+	Enabled          bool `json:"enabled"            env:"LIMULUS_TOOLS_DISCOVERY_ENABLED"`
+	TTL              int  `json:"ttl"                env:"LIMULUS_TOOLS_DISCOVERY_TTL"`
+	MaxSearchResults int  `json:"max_search_results" env:"LIMULUS_MAX_SEARCH_RESULTS"`
+	UseBM25          bool `json:"use_bm25"           env:"LIMULUS_TOOLS_DISCOVERY_USE_BM25"`
+	UseRegex         bool `json:"use_regex"          env:"LIMULUS_TOOLS_DISCOVERY_USE_REGEX"`
 }
 
 type ToolConfig struct {
@@ -18,70 +18,70 @@ type ToolConfig struct {
 }
 
 type MessageToolsConfig struct {
-	ToolConfig `yaml:"-" envPrefix:"PICOCLAW_TOOLS_MESSAGE_"`
+	ToolConfig `yaml:"-" envPrefix:"LIMULUS_TOOLS_MESSAGE_"`
 
-	MediaEnabled bool `json:"media_enabled" yaml:"-" env:"PICOCLAW_TOOLS_MESSAGE_MEDIA_ENABLED"`
+	MediaEnabled bool `json:"media_enabled" yaml:"-" env:"LIMULUS_TOOLS_MESSAGE_MEDIA_ENABLED"`
 }
 
 type WebToolsConfig struct {
-	ToolConfig  `                    yaml:"-"                      envPrefix:"PICOCLAW_TOOLS_WEB_"`
-	Brave       BraveConfig        `yaml:"brave,omitempty"                                        json:"brave"`
-	Tavily      TavilyConfig       `yaml:"tavily,omitempty"                                       json:"tavily"`
-	Kagi        KagiConfig         `yaml:"kagi,omitempty"                                         json:"kagi"`
-	Sogou       SogouConfig        `yaml:"-"                                                      json:"sogou"`
-	DuckDuckGo  DuckDuckGoConfig   `yaml:"-"                                                      json:"duckduckgo"`
-	Gemini      GeminiSearchConfig `yaml:"gemini,omitempty"                                       json:"gemini"`
-	Perplexity  PerplexityConfig   `yaml:"perplexity,omitempty"                                   json:"perplexity"`
-	SearXNG     SearXNGConfig      `yaml:"-"                                                      json:"searxng"`
-	GLMSearch   GLMSearchConfig    `yaml:"glm_search,omitempty"                                   json:"glm_search"`
-	BaiduSearch BaiduSearchConfig  `yaml:"baidu_search,omitempty"                                 json:"baidu_search"`
-	Provider    string             `yaml:"-"                                                      json:"provider,omitempty"               env:"PICOCLAW_TOOLS_WEB_PROVIDER"`
+	ToolConfig  `                    yaml:"-"                      envPrefix:"LIMULUS_TOOLS_WEB_"`
+	Brave       BraveConfig        `yaml:"brave,omitempty"                                       json:"brave"`
+	Tavily      TavilyConfig       `yaml:"tavily,omitempty"                                      json:"tavily"`
+	Kagi        KagiConfig         `yaml:"kagi,omitempty"                                        json:"kagi"`
+	Sogou       SogouConfig        `yaml:"-"                                                     json:"sogou"`
+	DuckDuckGo  DuckDuckGoConfig   `yaml:"-"                                                     json:"duckduckgo"`
+	Gemini      GeminiSearchConfig `yaml:"gemini,omitempty"                                      json:"gemini"`
+	Perplexity  PerplexityConfig   `yaml:"perplexity,omitempty"                                  json:"perplexity"`
+	SearXNG     SearXNGConfig      `yaml:"-"                                                     json:"searxng"`
+	GLMSearch   GLMSearchConfig    `yaml:"glm_search,omitempty"                                  json:"glm_search"`
+	BaiduSearch BaiduSearchConfig  `yaml:"baidu_search,omitempty"                                json:"baidu_search"`
+	Provider    string             `yaml:"-"                                                     json:"provider,omitempty"               env:"LIMULUS_TOOLS_WEB_PROVIDER"`
 	// PreferNative controls whether to use provider-native web search when
 	// the active LLM supports it (e.g. OpenAI web_search_preview). When true,
 	// the client-side web_search tool is hidden to avoid duplicate search surfaces,
 	// and the provider's built-in search is used instead. Falls back to client-side
 	// search when the provider does not support native search.
-	PreferNative bool `yaml:"-"                                                      json:"prefer_native"                    env:"PICOCLAW_TOOLS_WEB_PREFER_NATIVE"`
+	PreferNative bool `yaml:"-"                                                     json:"prefer_native"                    env:"LIMULUS_TOOLS_WEB_PREFER_NATIVE"`
 	// Proxy is an optional proxy URL for web tools (http/https/socks5/socks5h).
 	// For authenticated proxies, prefer HTTP_PROXY/HTTPS_PROXY env vars instead of embedding credentials in config.
-	Proxy                string              `yaml:"-"                                                      json:"proxy,omitempty"                  env:"PICOCLAW_TOOLS_WEB_PROXY"`
-	FetchLimitBytes      int64               `yaml:"-"                                                      json:"fetch_limit_bytes,omitempty"      env:"PICOCLAW_TOOLS_WEB_FETCH_LIMIT_BYTES"`
-	Format               string              `yaml:"-"                                                      json:"format,omitempty"                 env:"PICOCLAW_TOOLS_WEB_FORMAT"`
-	PrivateHostWhitelist FlexibleStringSlice `yaml:"-"                                                      json:"private_host_whitelist,omitempty" env:"PICOCLAW_TOOLS_WEB_PRIVATE_HOST_WHITELIST"`
+	Proxy                string              `yaml:"-"                                                     json:"proxy,omitempty"                  env:"LIMULUS_TOOLS_WEB_PROXY"`
+	FetchLimitBytes      int64               `yaml:"-"                                                     json:"fetch_limit_bytes,omitempty"      env:"LIMULUS_TOOLS_WEB_FETCH_LIMIT_BYTES"`
+	Format               string              `yaml:"-"                                                     json:"format,omitempty"                 env:"LIMULUS_TOOLS_WEB_FORMAT"`
+	PrivateHostWhitelist FlexibleStringSlice `yaml:"-"                                                     json:"private_host_whitelist,omitempty" env:"LIMULUS_TOOLS_WEB_PRIVATE_HOST_WHITELIST"`
 }
 
 type CronToolsConfig struct {
-	ToolConfig `         envPrefix:"PICOCLAW_TOOLS_CRON_"`
+	ToolConfig `         envPrefix:"LIMULUS_TOOLS_CRON_"`
 	// 0 means no timeout.
-	ExecTimeoutMinutes    int      `                                 json:"exec_timeout_minutes"    env:"PICOCLAW_TOOLS_CRON_EXEC_TIMEOUT_MINUTES"`
-	AllowCommand          bool     `                                 json:"allow_command"           env:"PICOCLAW_TOOLS_CRON_ALLOW_COMMAND"`
-	CommandAllowedRemotes []string `                                 json:"command_allowed_remotes" env:"PICOCLAW_TOOLS_CRON_COMMAND_ALLOWED_REMOTES"`
+	ExecTimeoutMinutes    int      `                                json:"exec_timeout_minutes"    env:"LIMULUS_TOOLS_CRON_EXEC_TIMEOUT_MINUTES"`
+	AllowCommand          bool     `                                json:"allow_command"           env:"LIMULUS_TOOLS_CRON_ALLOW_COMMAND"`
+	CommandAllowedRemotes []string `                                json:"command_allowed_remotes" env:"LIMULUS_TOOLS_CRON_COMMAND_ALLOWED_REMOTES"`
 }
 
 type ExecConfig struct {
-	ToolConfig               `         envPrefix:"PICOCLAW_TOOLS_EXEC_"`
-	EnableDenyPatterns       bool     `                                 json:"enable_deny_patterns"        env:"PICOCLAW_TOOLS_EXEC_ENABLE_DENY_PATTERNS"`
-	EnableCustomDenyPatterns bool     `                                 json:"enable_custom_deny_patterns" env:"PICOCLAW_TOOLS_EXEC_ENABLE_CUSTOM_DENY_PATTERNS"`
-	DenyProfile              string   `                                 json:"deny_profile"                env:"PICOCLAW_TOOLS_EXEC_DENY_PROFILE"`
-	AllowRemote              bool     `                                 json:"allow_remote"                env:"PICOCLAW_TOOLS_EXEC_ALLOW_REMOTE"`
-	CustomDenyPatterns       []string `                                 json:"custom_deny_patterns"        env:"PICOCLAW_TOOLS_EXEC_CUSTOM_DENY_PATTERNS"`
-	CustomAllowPatterns      []string `                                 json:"custom_allow_patterns"       env:"PICOCLAW_TOOLS_EXEC_CUSTOM_ALLOW_PATTERNS"`
-	TimeoutSeconds           int      `                                 json:"timeout_seconds"             env:"PICOCLAW_TOOLS_EXEC_TIMEOUT_SECONDS"` // 0 means use default (60s)
+	ToolConfig               `         envPrefix:"LIMULUS_TOOLS_EXEC_"`
+	EnableDenyPatterns       bool     `                                json:"enable_deny_patterns"        env:"LIMULUS_TOOLS_EXEC_ENABLE_DENY_PATTERNS"`
+	EnableCustomDenyPatterns bool     `                                json:"enable_custom_deny_patterns" env:"LIMULUS_TOOLS_EXEC_ENABLE_CUSTOM_DENY_PATTERNS"`
+	DenyProfile              string   `                                json:"deny_profile"                env:"LIMULUS_TOOLS_EXEC_DENY_PROFILE"`
+	AllowRemote              bool     `                                json:"allow_remote"                env:"LIMULUS_TOOLS_EXEC_ALLOW_REMOTE"`
+	CustomDenyPatterns       []string `                                json:"custom_deny_patterns"        env:"LIMULUS_TOOLS_EXEC_CUSTOM_DENY_PATTERNS"`
+	CustomAllowPatterns      []string `                                json:"custom_allow_patterns"       env:"LIMULUS_TOOLS_EXEC_CUSTOM_ALLOW_PATTERNS"`
+	TimeoutSeconds           int      `                                json:"timeout_seconds"             env:"LIMULUS_TOOLS_EXEC_TIMEOUT_SECONDS"` // 0 means use default (60s)
 }
 
 type SkillsToolsConfig struct {
-	ToolConfig `                       yaml:"-"                    envPrefix:"PICOCLAW_TOOLS_SKILLS_"`
-	Registries SkillsRegistriesConfig `yaml:"registries,omitempty"                                    json:"registries"`
+	ToolConfig `                       yaml:"-"                    envPrefix:"LIMULUS_TOOLS_SKILLS_"`
+	Registries SkillsRegistriesConfig `yaml:"registries,omitempty"                                   json:"registries"`
 	// Deprecated: use registries.github instead.
-	Github                SkillsGithubConfig `yaml:"github,omitempty"                                        json:"github"`
-	MaxConcurrentSearches int                `yaml:"-"                                                       json:"max_concurrent_searches" env:"PICOCLAW_TOOLS_SKILLS_MAX_CONCURRENT_SEARCHES"`
-	SearchCache           SearchCacheConfig  `yaml:"-"                                                       json:"search_cache"`
+	Github                SkillsGithubConfig `yaml:"github,omitempty"                                       json:"github"`
+	MaxConcurrentSearches int                `yaml:"-"                                                      json:"max_concurrent_searches" env:"LIMULUS_TOOLS_SKILLS_MAX_CONCURRENT_SEARCHES"`
+	SearchCache           SearchCacheConfig  `yaml:"-"                                                      json:"search_cache"`
 }
 
 type MediaCleanupConfig struct {
-	ToolConfig `    envPrefix:"PICOCLAW_MEDIA_CLEANUP_"`
-	MaxAge     int `                                    json:"max_age_minutes"  env:"PICOCLAW_MEDIA_CLEANUP_MAX_AGE"`
-	Interval   int `                                    json:"interval_minutes" env:"PICOCLAW_MEDIA_CLEANUP_INTERVAL"`
+	ToolConfig `    envPrefix:"LIMULUS_MEDIA_CLEANUP_"`
+	MaxAge     int `                                   json:"max_age_minutes"  env:"LIMULUS_MEDIA_CLEANUP_MAX_AGE"`
+	Interval   int `                                   json:"interval_minutes" env:"LIMULUS_MEDIA_CLEANUP_INTERVAL"`
 }
 
 type ReadFileToolConfig struct {
@@ -112,31 +112,31 @@ func (c ReadFileToolConfig) EffectiveMode() string {
 }
 
 type ToolsConfig struct {
-	AllowReadPaths  []string `json:"allow_read_paths"                yaml:"-"                env:"PICOCLAW_TOOLS_ALLOW_READ_PATHS"`
-	AllowWritePaths []string `json:"allow_write_paths"               yaml:"-"                env:"PICOCLAW_TOOLS_ALLOW_WRITE_PATHS"`
+	AllowReadPaths  []string `json:"allow_read_paths"                yaml:"-"                env:"LIMULUS_TOOLS_ALLOW_READ_PATHS"`
+	AllowWritePaths []string `json:"allow_write_paths"               yaml:"-"                env:"LIMULUS_TOOLS_ALLOW_WRITE_PATHS"`
 	// ProtectSystemPaths keeps OS system directories off-limits to file
 	// tools (read and write) regardless of restrict_to_workspace. nil counts
 	// as enabled — the same nil=on convention as loop_detection. Explicit
 	// false disables the guard entirely (not recommended).
-	ProtectSystemPaths *bool `json:"protect_system_paths,omitzero"   yaml:"-"                env:"PICOCLAW_TOOLS_PROTECT_SYSTEM_PATHS"`
+	ProtectSystemPaths *bool `json:"protect_system_paths,omitzero"   yaml:"-"                env:"LIMULUS_TOOLS_PROTECT_SYSTEM_PATHS"`
 	// RenderUI enables the render_ui tool (A2UI web render, fork feature).
 	// nil counts as enabled — the same nil=on convention as
 	// protect_system_paths/loop_detection. Explicit false removes the tool
 	// from the agent registry entirely.
-	RenderUI *bool `json:"render_ui,omitzero"              yaml:"-"                env:"PICOCLAW_TOOLS_RENDER_UI"`
+	RenderUI *bool `json:"render_ui,omitzero"              yaml:"-"                env:"LIMULUS_TOOLS_RENDER_UI"`
 	// FilterSensitiveData controls whether to filter sensitive values (API keys,
 	// tokens, secrets) from tool results before sending to the LLM.
 	// Default: true (enabled)
-	FilterSensitiveData bool `json:"filter_sensitive_data"           yaml:"-"                env:"PICOCLAW_TOOLS_FILTER_SENSITIVE_DATA"`
+	FilterSensitiveData bool `json:"filter_sensitive_data"           yaml:"-"                env:"LIMULUS_TOOLS_FILTER_SENSITIVE_DATA"`
 	// FilterMinLength is the minimum content length required for filtering.
 	// Content shorter than this will be returned unchanged for performance.
 	// Default: 8
-	FilterMinLength int `json:"filter_min_length"               yaml:"-"                env:"PICOCLAW_TOOLS_FILTER_MIN_LENGTH"`
+	FilterMinLength int `json:"filter_min_length"               yaml:"-"                env:"LIMULUS_TOOLS_FILTER_MIN_LENGTH"`
 	// MaxToolOutputBytes caps the ForLLM content of any single tool result as
 	// a last-resort backstop (tools that have no budget of their own: MCP
 	// servers, third-party tools). Built-in tools stay below the default.
 	// 0 = default (128KB), negative = unlimited.
-	MaxToolOutputBytes int               `json:"max_tool_output_bytes,omitempty" yaml:"-"                env:"PICOCLAW_TOOLS_MAX_TOOL_OUTPUT_BYTES"`
+	MaxToolOutputBytes int               `json:"max_tool_output_bytes,omitempty" yaml:"-"                env:"LIMULUS_TOOLS_MAX_TOOL_OUTPUT_BYTES"`
 	Web                WebToolsConfig    `json:"web"                             yaml:"web,omitempty"`
 	Cron               CronToolsConfig   `json:"cron"                            yaml:"-"`
 	Exec               ExecConfig        `json:"exec"                            yaml:"-"`
@@ -152,26 +152,26 @@ type ToolsConfig struct {
 	// unlike loop_detection/streaming there is no legacy behavior to
 	// preserve, so the *bool nil=on convention does not apply.
 	Checkpoint   CheckpointConfig   `json:"checkpoint"                      yaml:"-"`
-	AppendFile   ToolConfig         `json:"append_file"                     yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_APPEND_FILE_"`
-	EditFile     ToolConfig         `json:"edit_file"                       yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_EDIT_FILE_"`
-	FindSkills   ToolConfig         `json:"find_skills"                     yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_FIND_SKILLS_"`
-	I2C          ToolConfig         `json:"i2c"                             yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_I2C_"`
-	InstallSkill ToolConfig         `json:"install_skill"                   yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_INSTALL_SKILL_"`
-	ListDir      ToolConfig         `json:"list_dir"                        yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_LIST_DIR_"`
-	Glob         ToolConfig         `json:"glob"                            yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_GLOB_"`
-	Grep         ToolConfig         `json:"grep"                            yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_GREP_"`
-	LoadImage    ToolConfig         `json:"load_image"                      yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_LOAD_IMAGE_"`
+	AppendFile   ToolConfig         `json:"append_file"                     yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_APPEND_FILE_"`
+	EditFile     ToolConfig         `json:"edit_file"                       yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_EDIT_FILE_"`
+	FindSkills   ToolConfig         `json:"find_skills"                     yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_FIND_SKILLS_"`
+	I2C          ToolConfig         `json:"i2c"                             yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_I2C_"`
+	InstallSkill ToolConfig         `json:"install_skill"                   yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_INSTALL_SKILL_"`
+	ListDir      ToolConfig         `json:"list_dir"                        yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_LIST_DIR_"`
+	Glob         ToolConfig         `json:"glob"                            yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_GLOB_"`
+	Grep         ToolConfig         `json:"grep"                            yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_GREP_"`
+	LoadImage    ToolConfig         `json:"load_image"                      yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_LOAD_IMAGE_"`
 	Message      MessageToolsConfig `json:"message"                         yaml:"-"`
-	ReadFile     ReadFileToolConfig `json:"read_file"                       yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_READ_FILE_"`
-	Serial       ToolConfig         `json:"serial"                          yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_SERIAL_"`
-	SendFile     ToolConfig         `json:"send_file"                       yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_SEND_FILE_"`
-	SendTTS      ToolConfig         `json:"send_tts"                        yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_SEND_TTS_"`
-	Spawn        ToolConfig         `json:"spawn"                           yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_SPAWN_"`
-	SpawnStatus  ToolConfig         `json:"spawn_status"                    yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_SPAWN_STATUS_"`
-	SPI          ToolConfig         `json:"spi"                             yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_SPI_"`
-	Subagent     ToolConfig         `json:"subagent"                        yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_SUBAGENT_"`
-	WebFetch     ToolConfig         `json:"web_fetch"                       yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_WEB_FETCH_"`
-	WriteFile    ToolConfig         `json:"write_file"                      yaml:"-"                                                           envPrefix:"PICOCLAW_TOOLS_WRITE_FILE_"`
+	ReadFile     ReadFileToolConfig `json:"read_file"                       yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_READ_FILE_"`
+	Serial       ToolConfig         `json:"serial"                          yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_SERIAL_"`
+	SendFile     ToolConfig         `json:"send_file"                       yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_SEND_FILE_"`
+	SendTTS      ToolConfig         `json:"send_tts"                        yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_SEND_TTS_"`
+	Spawn        ToolConfig         `json:"spawn"                           yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_SPAWN_"`
+	SpawnStatus  ToolConfig         `json:"spawn_status"                    yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_SPAWN_STATUS_"`
+	SPI          ToolConfig         `json:"spi"                             yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_SPI_"`
+	Subagent     ToolConfig         `json:"subagent"                        yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_SUBAGENT_"`
+	WebFetch     ToolConfig         `json:"web_fetch"                       yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_WEB_FETCH_"`
+	WriteFile    ToolConfig         `json:"write_file"                      yaml:"-"                                                          envPrefix:"LIMULUS_TOOLS_WRITE_FILE_"`
 }
 
 // CheckpointConfig bounds the workspace snapshot store (trae borrowing
@@ -180,30 +180,30 @@ type ToolsConfig struct {
 // silently dropped.
 type CheckpointConfig struct {
 	// Enabled turns workspace checkpointing on. Default off.
-	Enabled bool `json:"enabled"         yaml:"-" env:"PICOCLAW_TOOLS_CHECKPOINT_ENABLED"`
+	Enabled bool `json:"enabled"         yaml:"-" env:"LIMULUS_TOOLS_CHECKPOINT_ENABLED"`
 	// TrackExec covers file changes made through the exec tool via an
 	// incremental mtime scan around each exec call. Default true when
 	// checkpointing is on.
-	TrackExec bool `json:"track_exec"      yaml:"-" env:"PICOCLAW_TOOLS_CHECKPOINT_TRACK_EXEC"`
+	TrackExec bool `json:"track_exec"      yaml:"-" env:"LIMULUS_TOOLS_CHECKPOINT_TRACK_EXEC"`
 	// MaxVersions caps retained versions per session; the oldest are evicted
 	// at commit time. 0 = default (20).
-	MaxVersions int `json:"max_versions"    yaml:"-" env:"PICOCLAW_TOOLS_CHECKPOINT_MAX_VERSIONS"`
+	MaxVersions int `json:"max_versions"    yaml:"-" env:"LIMULUS_TOOLS_CHECKPOINT_MAX_VERSIONS"`
 	// MaxTotalBytes caps stored pre-image bytes per session (content-addressed,
 	// deduplicated across versions). The cap is hard for history but soft for
 	// the newest version: a turn larger than the whole budget is retained and
 	// noted rather than instantly discarded (undoing the last turn is the
 	// primary use case). 0 = default (128MB).
-	MaxTotalBytes int64 `json:"max_total_bytes" yaml:"-" env:"PICOCLAW_TOOLS_CHECKPOINT_MAX_TOTAL_BYTES"`
+	MaxTotalBytes int64 `json:"max_total_bytes" yaml:"-" env:"LIMULUS_TOOLS_CHECKPOINT_MAX_TOTAL_BYTES"`
 	// MaxFileSize caps the size of a single captured file. Larger files are
 	// recorded as changed but their pre-image is not retained. 0 = default
 	// (4MB).
-	MaxFileSize int64 `json:"max_file_size"   yaml:"-" env:"PICOCLAW_TOOLS_CHECKPOINT_MAX_FILE_SIZE"`
+	MaxFileSize int64 `json:"max_file_size"   yaml:"-" env:"LIMULUS_TOOLS_CHECKPOINT_MAX_FILE_SIZE"`
 	// ScanDepth bounds the exec-change-scan workspace walk depth. 0 = default
 	// (24, aligned with the glob tool).
-	ScanDepth int `json:"scan_depth"      yaml:"-" env:"PICOCLAW_TOOLS_CHECKPOINT_SCAN_DEPTH"`
+	ScanDepth int `json:"scan_depth"      yaml:"-" env:"LIMULUS_TOOLS_CHECKPOINT_SCAN_DEPTH"`
 	// ScanMaxFiles bounds the exec-change-scan walk entry count. 0 = default
 	// (20000).
-	ScanMaxFiles int `json:"scan_max_files"  yaml:"-" env:"PICOCLAW_TOOLS_CHECKPOINT_SCAN_MAX_FILES"`
+	ScanMaxFiles int `json:"scan_max_files"  yaml:"-" env:"LIMULUS_TOOLS_CHECKPOINT_SCAN_MAX_FILES"`
 }
 
 // EffectiveMaxVersions applies the default version cap.
@@ -260,8 +260,8 @@ func (c *ToolsConfig) GetFilterMinLength() int {
 }
 
 type SearchCacheConfig struct {
-	MaxSize    int `json:"max_size"    env:"PICOCLAW_SKILLS_SEARCH_CACHE_MAX_SIZE"`
-	TTLSeconds int `json:"ttl_seconds" env:"PICOCLAW_SKILLS_SEARCH_CACHE_TTL_SECONDS"`
+	MaxSize    int `json:"max_size"    env:"LIMULUS_SKILLS_SEARCH_CACHE_MAX_SIZE"`
+	TTLSeconds int `json:"ttl_seconds" env:"LIMULUS_SKILLS_SEARCH_CACHE_TTL_SECONDS"`
 }
 
 type SkillsRegistriesConfig []*SkillRegistryConfig
@@ -303,9 +303,9 @@ func (c *SkillsRegistriesConfig) Set(name string, cfg SkillRegistryConfig) {
 }
 
 type SkillsGithubConfig struct {
-	BaseURL string       `json:"base_url,omitempty" yaml:"-"               env:"PICOCLAW_TOOLS_SKILLS_GITHUB_BASE_URL"`
-	Token   SecureString `json:"token,omitzero"     yaml:"token,omitempty" env:"PICOCLAW_TOOLS_SKILLS_GITHUB_TOKEN"`
-	Proxy   string       `json:"proxy,omitempty"    yaml:"-"               env:"PICOCLAW_TOOLS_SKILLS_GITHUB_PROXY"`
+	BaseURL string       `json:"base_url,omitempty" yaml:"-"               env:"LIMULUS_TOOLS_SKILLS_GITHUB_BASE_URL"`
+	Token   SecureString `json:"token,omitzero"     yaml:"token,omitempty" env:"LIMULUS_TOOLS_SKILLS_GITHUB_TOKEN"`
+	Proxy   string       `json:"proxy,omitempty"    yaml:"-"               env:"LIMULUS_TOOLS_SKILLS_GITHUB_PROXY"`
 }
 
 type SkillRegistryConfig struct {
@@ -317,19 +317,19 @@ type SkillRegistryConfig struct {
 }
 
 const (
-	envSkillsClawHubEnabled         = "PICOCLAW_SKILLS_REGISTRIES_CLAWHUB_ENABLED"
-	envSkillsClawHubBaseURL         = "PICOCLAW_SKILLS_REGISTRIES_CLAWHUB_BASE_URL"
-	envSkillsClawHubAuthToken       = "PICOCLAW_SKILLS_REGISTRIES_CLAWHUB_AUTH_TOKEN"
-	envSkillsClawHubSearchPath      = "PICOCLAW_SKILLS_REGISTRIES_CLAWHUB_SEARCH_PATH"
-	envSkillsClawHubSkillsPath      = "PICOCLAW_SKILLS_REGISTRIES_CLAWHUB_SKILLS_PATH"
-	envSkillsClawHubDownloadPath    = "PICOCLAW_SKILLS_REGISTRIES_CLAWHUB_DOWNLOAD_PATH"
-	envSkillsClawHubTimeout         = "PICOCLAW_SKILLS_REGISTRIES_CLAWHUB_TIMEOUT"
-	envSkillsClawHubMaxZipSize      = "PICOCLAW_SKILLS_REGISTRIES_CLAWHUB_MAX_ZIP_SIZE"
-	envSkillsClawHubMaxResponseSize = "PICOCLAW_SKILLS_REGISTRIES_CLAWHUB_MAX_RESPONSE_SIZE"
-	envSkillsGitHubEnabled          = "PICOCLAW_SKILLS_REGISTRIES_GITHUB_ENABLED"
-	envSkillsGitHubBaseURL          = "PICOCLAW_SKILLS_REGISTRIES_GITHUB_BASE_URL"
-	envSkillsGitHubAuthToken        = "PICOCLAW_SKILLS_REGISTRIES_GITHUB_AUTH_TOKEN"
-	envSkillsGitHubProxy            = "PICOCLAW_SKILLS_REGISTRIES_GITHUB_PROXY"
+	envSkillsClawHubEnabled         = "LIMULUS_SKILLS_REGISTRIES_CLAWHUB_ENABLED"
+	envSkillsClawHubBaseURL         = "LIMULUS_SKILLS_REGISTRIES_CLAWHUB_BASE_URL"
+	envSkillsClawHubAuthToken       = "LIMULUS_SKILLS_REGISTRIES_CLAWHUB_AUTH_TOKEN"
+	envSkillsClawHubSearchPath      = "LIMULUS_SKILLS_REGISTRIES_CLAWHUB_SEARCH_PATH"
+	envSkillsClawHubSkillsPath      = "LIMULUS_SKILLS_REGISTRIES_CLAWHUB_SKILLS_PATH"
+	envSkillsClawHubDownloadPath    = "LIMULUS_SKILLS_REGISTRIES_CLAWHUB_DOWNLOAD_PATH"
+	envSkillsClawHubTimeout         = "LIMULUS_SKILLS_REGISTRIES_CLAWHUB_TIMEOUT"
+	envSkillsClawHubMaxZipSize      = "LIMULUS_SKILLS_REGISTRIES_CLAWHUB_MAX_ZIP_SIZE"
+	envSkillsClawHubMaxResponseSize = "LIMULUS_SKILLS_REGISTRIES_CLAWHUB_MAX_RESPONSE_SIZE"
+	envSkillsGitHubEnabled          = "LIMULUS_SKILLS_REGISTRIES_GITHUB_ENABLED"
+	envSkillsGitHubBaseURL          = "LIMULUS_SKILLS_REGISTRIES_GITHUB_BASE_URL"
+	envSkillsGitHubAuthToken        = "LIMULUS_SKILLS_REGISTRIES_GITHUB_AUTH_TOKEN"
+	envSkillsGitHubProxy            = "LIMULUS_SKILLS_REGISTRIES_GITHUB_PROXY"
 )
 
 func (c *SkillRegistryConfig) DecodeParam(target any) error {
@@ -386,18 +386,18 @@ type MCPServerConfig struct {
 
 // MCPConfig defines configuration for all MCP servers
 type MCPConfig struct {
-	ToolConfig `                           envPrefix:"PICOCLAW_TOOLS_MCP_"`
-	Discovery  ToolDiscoveryConfig `                                json:"discovery"`
+	ToolConfig `                           envPrefix:"LIMULUS_TOOLS_MCP_"`
+	Discovery  ToolDiscoveryConfig `                               json:"discovery"`
 	// MaxInlineTextChars controls how much MCP text stays inline before it is saved as an artifact.
-	MaxInlineTextChars int `                                json:"max_inline_text_chars,omitempty"   env:"PICOCLAW_TOOLS_MCP_MAX_INLINE_TEXT_CHARS"`
+	MaxInlineTextChars int `                               json:"max_inline_text_chars,omitempty"   env:"LIMULUS_TOOLS_MCP_MAX_INLINE_TEXT_CHARS"`
 	// DeferredThreshold enables fine-grained progressive tool loading
 	// (octop borrowing §六): when the connected MCP tool count exceeds this
 	// threshold, not-yet-loaded MCP tools go to the LLM as lightweight
 	// deferred references and a tool_search meta-tool loads full schemas on
 	// demand (session-sticky). 0/absent = default (20); NEGATIVE disables.
-	DeferredThreshold int `                                json:"deferred_tool_threshold,omitempty" env:"PICOCLAW_TOOLS_MCP_DEFERRED_TOOL_THRESHOLD"`
+	DeferredThreshold int `                               json:"deferred_tool_threshold,omitempty" env:"LIMULUS_TOOLS_MCP_DEFERRED_TOOL_THRESHOLD"`
 	// Servers is a map of server name to server configuration
-	Servers map[string]MCPServerConfig `                                json:"servers,omitempty"`
+	Servers map[string]MCPServerConfig `                               json:"servers,omitempty"`
 }
 
 const DefaultMCPMaxInlineTextChars = 16 * 1024

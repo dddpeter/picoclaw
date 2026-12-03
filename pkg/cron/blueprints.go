@@ -12,7 +12,7 @@ import (
 // weekdays, so nobody ever types a raw cron expression — which also makes the
 // "残缺表达式静默永不匹配" failure mode unreachable for blueprint jobs.
 // Slot schema borrowed from hermes-agent's blueprint catalog (docs/design/
-// hermes-borrowing-analysis.zh.md); scoped to what picoclaw can deliver.
+// hermes-borrowing-analysis.zh.md); scoped to what limulus can deliver.
 
 // Slot types the fill validator understands.
 const (

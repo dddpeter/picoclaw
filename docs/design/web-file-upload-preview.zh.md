@@ -2,7 +2,7 @@
 
 > 状态：设计定稿（待实施）。调研基准：本仓库 2026-11-16 工作区状态；参考实现为本地 `/docs/myworks/Octop`（TencentCloud/Octop，FastAPI + React18/Vite/AntD）。
 >
-> 结论先行：两个功能可行，且 picoclaw 底层管线已就位约七成——缺的是"任意文件的 HTTP 上下车通道"（上传/读取端点）和"右侧预览面板"。模型侧消费路径（path tag 机制）无需改动即可承接上传文件；用户侧回放需一条轻量附件链路（D9）。预估总规模：后端 Go 约 760~1060 行（含测试），前端约 1100~1500 行（含预览与文件管理两期）。
+> 结论先行：两个功能可行，且 limulus 底层管线已就位约七成——缺的是"任意文件的 HTTP 上下车通道"（上传/读取端点）和"右侧预览面板"。模型侧消费路径（path tag 机制）无需改动即可承接上传文件；用户侧回放需一条轻量附件链路（D9）。预估总规模：后端 Go 约 760~1060 行（含测试），前端约 1100~1500 行（含预览与文件管理两期）。
 
 ---
 
@@ -10,7 +10,7 @@
 
 ### 1.1 问题
 
-picoclaw web 聊天（pico 通道）当前在文件能力上有两个缺口：
+limulus web 聊天（pico 通道）当前在文件能力上有两个缺口：
 
 1. **用户只能传图片**：`web/frontend/src/features/chat/image-input.ts` 限定 5 种图片 MIME、单文件 7MB，前端读成 data URL 塞进 WS `payload.media`；任意类型文件（文档/压缩包/数据集）无法进入对话。
 2. **生成文件无法在线预览**：agent 产出文件后，用户侧只有"下载链接"（`send_file` 附件 `/pico/media/{id}`）或纯文本工具反馈，没有"点击文件 → 右侧面板看内容"的体验。
@@ -30,7 +30,7 @@ picoclaw web 聊天（pico 通道）当前在文件能力上有两个缺口：
 
 ## 2. 现状与差距（调研结论）
 
-### 2.1 picoclaw 现有链路（关键代码事实）
+### 2.1 limulus 现有链路（关键代码事实）
 
 **整体架构（双层）**：
 
@@ -39,7 +39,7 @@ picoclaw web 聊天（pico 通道）当前在文件能力上有两个缺口：
                                         │  /pico/ws        ──WS 代理──┐
                                         │  /pico/media/{id} ──HTTP 代理（注入 Bearer token）──┐
                                         ▼                                │
-                                   picoclaw gateway（pkg/channels/pico，挂 /pico/ 前缀）◄──┘
+                                   limulus gateway（pkg/channels/pico，挂 /pico/ 前缀）◄──┘
 ```
 
 - launcher 中间件栈：`web/backend/main.go:641-682`——`LauncherDashboardAuth`（cookie）+ `IPAllowlist` + Recoverer/Logger/ReferrerPolicy。所有 `/pico/*` 代理路由自动受保护。
@@ -63,7 +63,7 @@ picoclaw web 聊天（pico 通道）当前在文件能力上有两个缺口：
 **mediaStore（现状与局限）**：
 
 - `FileMediaStore`（`pkg/media/store.go`）：ref 表**纯内存**，gateway 重启后旧 `/pico/media/{id}` 全部 404（文件本体不删）。预览功能因此**必须走路径而非 ref**（路径在 workspace 内稳定存在）。
-- 临时目录：`media.TempDir()` = `os.TempDir()/picoclaw_media`。
+- 临时目录：`media.TempDir()` = `os.TempDir()/limulus_media`。
 
 **路径安全（可复用的既有资产）**：
 
@@ -88,7 +88,7 @@ picoclaw web 聊天（pico 通道）当前在文件能力上有两个缺口：
 
 ### 2.2 Octop 参考实现要点（可移植的架构模式）
 
-| 模式 | Octop 位置 | picoclaw 对应物 |
+| 模式 | Octop 位置 | limulus 对应物 |
 | --- | --- | --- |
 | multipart 上传 → workspace `inbound/` → 返回 path | `POST /api/agents/{aid}/upload` → `write_inbound` | F1 的 `/pico/upload` |
 | 按路径读文件（流式 + 宿主路径白名单） | `GET /workspace/file` / `download`，`is_allowed_host_download_abs_path` | F2 的 `/pico/file` |
@@ -98,7 +98,7 @@ picoclaw web 聊天（pico 通道）当前在文件能力上有两个缺口：
 | 富格式渲染矩阵 | `DocumentPreviewCore.tsx`（pdfjs/docx-preview/SheetJS） | §5.6 渲染器矩阵 |
 | 上传大小限制服务端下发 | `/settings/upload` | 复用 `max_media_size` 配置体系 |
 
-**不能直接抄**：技术栈完全不同（FastAPI+AntD+less vs Go+radix+Tailwind4），UI 层按 picoclaw 现有组件体系重写，只移植信息架构与交互模式。
+**不能直接抄**：技术栈完全不同（FastAPI+AntD+less vs Go+radix+Tailwind4），UI 层按 limulus 现有组件体系重写，只移植信息架构与交互模式。
 
 ### 2.3 差距清单
 
@@ -144,7 +144,7 @@ composer 选择/拖拽/粘贴文件
   c) content 正则匹配 [file:/path] tag 与 "Full output: <path>"
 点击 → GET /pico/file?path=…（launcher 代理 + token）
   → gateway：白名单校验（workspace 内 ∪ 配置 roots ∪ 系统目录一票否决）
-  → 响应头 X-Picoclaw-File-Kind（text/image/audio/video/binary）+ 流式 body
+  → 响应头 X-Limulus-File-Kind（text/image/audio/video/binary）+ 流式 body
   → 右侧面板按 Kind 分派渲染器
 ```
 
@@ -159,7 +159,7 @@ composer 选择/拖拽/粘贴文件
 | D5 | 附件携带源路径：`providers.Attachment` 加 `Path` 字段，链路四处贯通（§5.3） | 预览必须走稳定路径（D3 同理由）；ref 404 问题在媒体链路重启后已存在，路径化是唯一根治。 |
 | D6 | `/pico/file` 路径白名单 = workspace 内 ∪ `web.file_access_roots` 配置 ∪ mediaStore ref 变体，`IsProtectedSystemPath` 一票否决 | 复用 `validatePathWithAllowPaths(restrict=true)` 现成实现（含 symlink 双重防逃逸）；fork 的"开放默认三件套"是 **agent 工具**的取向，web 是网络入口，必须单独收紧（参考 Octop `is_allowed_host_download_abs_path` 的同类设计）。 |
 | D7 | 右侧面板 MVP = 单面板栈（后进先出）+ 拖宽 + 移动端全屏 Dialog | Octop 的多 tab/三模式（right/bottom/popup）是成熟形态但非首期必需（KISS）；结构上预留演进。 |
-| D8 | 文件类型判定以服务端为准（响应头 `X-Picoclaw-File-Kind`） | 服务端已有 `h2non/filetype` magic 检测（`send_file.go detectMediaType` 同款）；前端扩展名表做 UI 预判，服务端 Kind 做最终分派。 |
+| D8 | 文件类型判定以服务端为准（响应头 `X-Limulus-File-Kind`） | 服务端已有 `h2non/filetype` magic 检测（`send_file.go detectMediaType` 同款）；前端扩展名表做 UI 预判，服务端 Kind 做最终分派。 |
 | D9 | 上传文件**双挂载**：content 里的 tag（模型可见）+ `providers.Attachment`（用户气泡可回放） | 只挂 tag 时刷新页面用户气泡文件 chip 丢失（回放链路只读 `Attachments`，不解析 content tag）；只挂附件时模型看不到路径（`SerializeMessages` 忽略非 data URL）。两者职责不同，不可互相替代。 |
 | D10 | tag 与附件中的路径一律用 **workspace 相对路径**，不用绝对路径 | 绝对路径泄露家目录结构与用户名（进用户可见正文 + 模型上下文）；相对路径被 fs 工具按 workspace 锚定解析，前端检测正则也能直接用。 |
 | D11 | 文件管理采用 **(a) 本会话视图 + (b) 工作区浏览** 双入口 | (a) 零后端成本（路径信息已在消息里），刷新后从历史复原；(b) 覆盖跨会话产物与 agent 主动写的文件。两者语义不同不混：默认 (a)，显式切换 (b)。 |
@@ -232,7 +232,7 @@ mux.HandleFunc("POST /pico/upload", h.handlePicoMediaProxy())
 
 **路径形态决策：用 workspace 相对路径，不用绝对路径。**
 
-绝对路径（如 `/home/dddpeter/.picoclaw/workspace/inbound/...`）会随 tag 一起进用户可见的正文与模型上下文，泄露家目录结构与用户名。相对路径（`inbound/20261116/xxx.csv`）同时满足三件事：(a) 模型按 workspace 根解析（`validatePathWithAllowPaths` 本就以 workspace 锚定相对路径）；(b) 前端检测正则 `\[file:([^\]]+)\]` 拿到即可预览；(c) 不泄露宿主路径。**上传端点直接返回相对路径**（后端 `filepath.Rel(workspace, abs)`），gateway 拼 tag 与写索引均用相对路径；落盘的绝对位置由后端自己掌握，不外传。
+绝对路径（如 `/home/dddpeter/.limulus/workspace/inbound/...`）会随 tag 一起进用户可见的正文与模型上下文，泄露家目录结构与用户名。相对路径（`inbound/20261116/xxx.csv`）同时满足三件事：(a) 模型按 workspace 根解析（`validatePathWithAllowPaths` 本就以 workspace 锚定相对路径）；(b) 前端检测正则 `\[file:([^\]]+)\]` 拿到即可预览；(c) 不泄露宿主路径。**上传端点直接返回相对路径**（后端 `filepath.Rel(workspace, abs)`），gateway 拼 tag 与写索引均用相对路径；落盘的绝对位置由后端自己掌握，不外传。
 
 ### 4.5 agent 消费链路（含附件回放，非零改动）
 
@@ -337,8 +337,8 @@ export interface ChatAttachment {
 6. 响应：
 
 ```text
-X-Picoclaw-File-Kind: text|image|audio|video|binary
-X-Picoclaw-File-Name: <清洗后文件名>（URL 编码）
+X-Limulus-File-Kind: text|image|audio|video|binary
+X-Limulus-File-Name: <清洗后文件名>（URL 编码）
 Content-Type: <MIME；文本类补 charset=utf-8>
 Content-Disposition: inline|attachment; filename=...（复用 handleMediaDownload 的 mime.FormatMediaType 模式；SVG 强制 attachment）
 ```
@@ -357,7 +357,7 @@ body 用 `http.ServeContent`（Range/If-Modified-Since 免费获得，视频拖�
 
 **一票否决**：`IsProtectedSystemPath(absPath)` 命中即 403（`validatePathWithAllowPaths` 内部已含此检查，无需重复调用，但测试需钉住）。
 
-**配置示例**（`~/.picoclaw/config.json`）：
+**配置示例**（`~/.limulus/config.json`）：
 
 ```jsonc
 {
@@ -425,7 +425,7 @@ export function detectFiles(messages: ChatMessage[]): DetectedFile[]
 
 - 状态：jotai `filePreviewAtom: { path, filename } | null`（`store/chat.ts` 或独立 atoms 文件）。
 - 结构：头部（文件名 + Kind 徽标 + 下载按钮 + 关闭）+ 内容区（按 Kind 分派 §5.6 渲染器）+ 底部状态行（大小/路径 tooltip）。
-- 宽度：默认 420px，`min 320 / max min(720, 50vw)`；左缘拖拽调宽（pointer events，参考现有 `useDragOffset` 思路自实现 ~40 行，不引库）。宽度持久化 localStorage（`picoclaw:file-preview:width`）。
+- 宽度：默认 420px，`min 320 / max min(720, 50vw)`；左缘拖拽调宽（pointer events，参考现有 `useDragOffset` 思路自实现 ~40 行，不引库）。宽度持久化 localStorage（`limulus:file-preview:width`）。
 - 打开来源：`setFilePreview({path, filename})`（§5.4 全部点击点调用）。
 - 关闭：X 按钮 / Esc；再次点击同文件不重复入栈（MVP 单文件栈，无历史导航——多 tab 留 P2）。
 - 移动端（`< md`）：不渲染侧列，改为 radix `Dialog` 全屏承载同一内容组件。
@@ -435,7 +435,7 @@ export function detectFiles(messages: ChatMessage[]): DetectedFile[]
 
 ### 5.6 渲染器矩阵
 
-| Kind | 判定（服务端 `X-Picoclaw-File-Kind` 为准） | P1 渲染 | P2 渲染 |
+| Kind | 判定（服务端 `X-Limulus-File-Kind` 为准） | P1 渲染 | P2 渲染 |
 | --- | --- | --- | --- |
 | text | MIME `text/*`、json/xml/yaml/js/ts/go/py/sql/csv/md 等 | `<pre>` + highlight.js（已有依赖；超 1MB 截断）| — |
 | text + `.md` | 扩展名 | `react-markdown`（复用 `chat-pi/markdown.tsx` 组件，含代码高亮） | — |
@@ -586,7 +586,7 @@ P2 依赖引入走 `vite` 动态导入 + `package.json` devDependencies 评审�
 1. `authenticate(r)` → 401。
 2. 路径校验：**复用 §5.2 同一套白名单**（`validatePathWithAllowPaths(restrict=true)` + `web.file_access_roots`），不过 → 403。
 3. 目录列举：`os.ReadDir`（路径已通过白名单校验，无穿越风险）；`depth>1` 时递归，**总条目上限 2000**，超出置 `truncated: true` 并停止（防超大 workspace 卡住请求）。
-4. 隐藏项：跳过以 `.` 开头的条目（`.git`、`.picoclaw` 等）与 `node_modules`（除非显式请求该路径）。
+4. 隐藏项：跳过以 `.` 开头的条目（`.git`、`.limulus` 等）与 `node_modules`（除非显式请求该路径）。
 5. 条目路径**统一返回 workspace 相对路径**（与 D10 一致），便于前端直接拼 `/pico/file?path=`。
 6. `mtime` 用 RFC3339；`size` 对目录为 0。
 

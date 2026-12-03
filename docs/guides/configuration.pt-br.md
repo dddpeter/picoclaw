@@ -4,31 +4,31 @@
 
 ## ⚙️ Configuração
 
-Arquivo de configuração: `~/.picoclaw/config.json`
+Arquivo de configuração: `~/.limulus/config.json`
 
 ### Variáveis de Ambiente
 
-Você pode substituir os caminhos padrão usando variáveis de ambiente. Isso é útil para instalações portáteis, implantações em contêineres ou execução do picoclaw como serviço do sistema. Essas variáveis são independentes e controlam caminhos diferentes.
+Você pode substituir os caminhos padrão usando variáveis de ambiente. Isso é útil para instalações portáteis, implantações em contêineres ou execução do limulus como serviço do sistema. Essas variáveis são independentes e controlam caminhos diferentes.
 
 | Variável          | Descrição                                                                                                                             | Caminho Padrão              |
 |-------------------|-----------------------------------------------------------------------------------------------------------------------------------------|---------------------------|
-| `PICOCLAW_CONFIG` | Substitui o caminho para o arquivo de configuração. Isso indica diretamente ao picoclaw qual `config.json` carregar, ignorando todos os outros locais. | `~/.picoclaw/config.json` |
-| `PICOCLAW_HOME`   | Substitui o diretório raiz para dados do picoclaw. Isso altera o local padrão do `workspace` e outros diretórios de dados.          | `~/.picoclaw`             |
+| `LIMULUS_CONFIG` | Substitui o caminho para o arquivo de configuração. Isso indica diretamente ao limulus qual `config.json` carregar, ignorando todos os outros locais. | `~/.limulus/config.json` |
+| `LIMULUS_HOME`   | Substitui o diretório raiz para dados do limulus. Isso altera o local padrão do `workspace` e outros diretórios de dados.          | `~/.limulus`             |
 
 **Exemplos:**
 
 ```bash
-# Executar picoclaw usando um arquivo de configuração específico
+# Executar limulus usando um arquivo de configuração específico
 # O caminho do workspace será lido de dentro desse arquivo de configuração
-PICOCLAW_CONFIG=/etc/picoclaw/production.json picoclaw gateway
+LIMULUS_CONFIG=/etc/limulus/production.json limulus gateway
 
-# Executar picoclaw com todos os dados armazenados em /opt/picoclaw
-# A configuração será carregada do padrão ~/.picoclaw/config.json
-# O workspace será criado em /opt/picoclaw/workspace
-PICOCLAW_HOME=/opt/picoclaw picoclaw agent
+# Executar limulus com todos os dados armazenados em /opt/limulus
+# A configuração será carregada do padrão ~/.limulus/config.json
+# O workspace será criado em /opt/limulus/workspace
+LIMULUS_HOME=/opt/limulus limulus agent
 
 # Usar ambos para uma configuração totalmente personalizada
-PICOCLAW_HOME=/srv/picoclaw PICOCLAW_CONFIG=/srv/picoclaw/main.json picoclaw gateway
+LIMULUS_HOME=/srv/limulus LIMULUS_CONFIG=/srv/limulus/main.json limulus gateway
 ```
 
 ### Nível de Log do Gateway
@@ -45,14 +45,14 @@ PICOCLAW_HOME=/srv/picoclaw PICOCLAW_CONFIG=/srv/picoclaw/main.json picoclaw gat
 
 O valor padrão é `warn`. Valores suportados: `debug`, `info`, `warn`, `error`, `fatal`.
 
-Também pode ser substituído pela variável de ambiente: `PICOCLAW_LOG_LEVEL=info`
+Também pode ser substituído pela variável de ambiente: `LIMULUS_LOG_LEVEL=info`
 
 ### Layout do Workspace
 
-O PicoClaw armazena dados no seu workspace configurado (padrão: `~/.picoclaw/workspace`):
+O Limulus armazena dados no seu workspace configurado (padrão: `~/.limulus/workspace`):
 
 ```
-~/.picoclaw/workspace/
+~/.limulus/workspace/
 ├── sessions/          # Sessões de conversa e histórico
 ├── memory/           # Memória de longo prazo (MEMORY.md)
 ├── state/            # Estado persistente (último canal, etc.)
@@ -69,13 +69,13 @@ O PicoClaw armazena dados no seu workspace configurado (padrão: `~/.picoclaw/wo
 
 ### Política de contexto da requisição
 
-`turn_profile` é uma política opcional em `agents.defaults.turn_profile` para controlar qual contexto cada novo turno carrega: histórico, prompt de sistema, prompts de skills e ferramentas permitidas. Sem essa configuração, ou com `"enabled": false`, o PicoClaw mantém o comportamento normal. Com `"enabled": true`, a política abaixo se aplica a cada novo turno.
+`turn_profile` é uma política opcional em `agents.defaults.turn_profile` para controlar qual contexto cada novo turno carrega: histórico, prompt de sistema, prompts de skills e ferramentas permitidas. Sem essa configuração, ou com `"enabled": false`, o Limulus mantém o comportamento normal. Com `"enabled": true`, a política abaixo se aplica a cada novo turno.
 
 Todos os blocos usam os mesmos valores de `mode`:
 
 | Mode | Significado |
 | --- | --- |
-| `default` | Mantém o comportamento normal do PicoClaw. Blocos ausentes ou sem `mode` são tratados como `default`. |
+| `default` | Mantém o comportamento normal do Limulus. Blocos ausentes ou sem `mode` são tratados como `default`. |
 | `off` | Desativa esse bloco para o turno. |
 | `custom` | Usa uma lista de permissão. Nesta versão, `custom` só é suportado para `skills` e `tools`; usá-lo em `history` ou `system_prompt` gera erro de validação. |
 
@@ -84,11 +84,11 @@ Blocos disponíveis:
 | Bloco | O que controla |
 | --- | --- |
 | `history` | Leitura de histórico e resumo, gravação de mensagens de usuário/assistente/ferramenta, ingestão de contexto, compactação e resumo. |
-| `system_prompt` | Injeção da identidade padrão do PicoClaw, instruções do workspace, memória, contexto de execução e resumo. Prompts de sistema externos ainda são permitidos quando este bloco está `off`. |
+| `system_prompt` | Injeção da identidade padrão do Limulus, instruções do workspace, memória, contexto de execução e resumo. Prompts de sistema externos ainda são permitidos quando este bloco está `off`. |
 | `skills` | Catálogo de skills e conteúdo de skills ativas no prompt. `custom.allow` mantém apenas os nomes listados. |
 | `tools` | Ferramentas visíveis ao modelo e permitidas na execução. `custom.allow` mantém apenas ferramentas registradas e listadas. |
 
-Quando `system_prompt.mode` é `off`, ferramentas continuam visíveis e nenhum prompt de sistema externo é fornecido, o PicoClaw reutiliza sua regra existente de uso de ferramentas como prompt mínimo de fallback. Se `tools.mode` é `off`, esse fallback não é adicionado.
+Quando `system_prompt.mode` é `off`, ferramentas continuam visíveis e nenhum prompt de sistema externo é fornecido, o Limulus reutiliza sua regra existente de uso de ferramentas como prompt mínimo de fallback. Se `tools.mode` é `off`, esse fallback não é adicionado.
 
 Exemplo de contexto limpo com ferramentas web:
 
@@ -115,14 +115,14 @@ Exemplo de contexto limpo com ferramentas web:
 
 Por padrão, as skills são carregadas de:
 
-1. `~/.picoclaw/workspace/skills` (workspace)
-2. `~/.picoclaw/skills` (global)
+1. `~/.limulus/workspace/skills` (workspace)
+2. `~/.limulus/skills` (global)
 3. `<caminho-embutido-na-compilação>/skills` (embutido)
 
 Para configurações avançadas/de teste, você pode substituir o diretório raiz de skills builtin com:
 
 ```bash
-export PICOCLAW_BUILTIN_SKILLS=/path/to/skills
+export LIMULUS_BUILTIN_SKILLS=/path/to/skills
 ```
 
 ### Usando Skills e Comandos em Canais de Chat
@@ -154,7 +154,7 @@ dammi le ultime news
 
 ### 🔒 Sandbox de Segurança
 
-O PicoClaw é executado em um ambiente sandbox por padrão. O agente só pode acessar arquivos e executar comandos dentro do workspace configurado.
+O Limulus é executado em um ambiente sandbox por padrão. O agente só pode acessar arquivos e executar comandos dentro do workspace configurado.
 
 #### Configuração Padrão
 
@@ -162,7 +162,7 @@ O PicoClaw é executado em um ambiente sandbox por padrão. O agente só pode ac
 {
   "agents": {
     "defaults": {
-      "workspace": "~/.picoclaw/workspace",
+      "workspace": "~/.limulus/workspace",
       "restrict_to_workspace": true
     }
   }
@@ -171,7 +171,7 @@ O PicoClaw é executado em um ambiente sandbox por padrão. O agente só pode ac
 
 | Opção                   | Padrão                  | Descrição                                 |
 | ----------------------- | ----------------------- | ----------------------------------------- |
-| `workspace`             | `~/.picoclaw/workspace` | Diretório de trabalho do agente           |
+| `workspace`             | `~/.limulus/workspace` | Diretório de trabalho do agente           |
 | `restrict_to_workspace` | `true`                  | Restringir acesso a arquivos/comandos ao workspace |
 
 #### Ferramentas Protegidas
@@ -218,7 +218,7 @@ Mesmo com `restrict_to_workspace: false`, a ferramenta `exec` bloqueia estes com
 
 #### Limitação Conhecida: Processos Filhos de Ferramentas de Build
 
-O guard de segurança do exec inspeciona apenas a linha de comando que o PicoClaw executa diretamente. Ele não inspeciona recursivamente processos filhos gerados por ferramentas de desenvolvimento permitidas como `make`, `go run`, `cargo`, `npm run` ou scripts de build personalizados.
+O guard de segurança do exec inspeciona apenas a linha de comando que o Limulus executa diretamente. Ele não inspeciona recursivamente processos filhos gerados por ferramentas de desenvolvimento permitidas como `make`, `go run`, `cargo`, `npm run` ou scripts de build personalizados.
 
 Isso significa que um comando de nível superior ainda pode compilar ou executar outros binários após passar pela verificação inicial do guard. Na prática, trate scripts de build, Makefiles, scripts de pacotes e binários gerados como código executável que precisa do mesmo nível de revisão que um comando shell direto.
 
@@ -226,7 +226,7 @@ Para ambientes de maior risco:
 
 * Revise scripts de build antes da execução.
 * Prefira aprovação/revisão manual para fluxos de trabalho de compilação e execução.
-* Execute o PicoClaw dentro de um contêiner ou VM se precisar de isolamento mais forte do que o guard integrado oferece.
+* Execute o Limulus dentro de um contêiner ou VM se precisar de isolamento mais forte do que o guard integrado oferece.
 
 #### Exemplos de Erro
 
@@ -259,7 +259,7 @@ Se você precisar que o agente acesse caminhos fora do workspace:
 **Método 2: Variável de ambiente**
 
 ```bash
-export PICOCLAW_AGENTS_DEFAULTS_RESTRICT_TO_WORKSPACE=false
+export LIMULUS_AGENTS_DEFAULTS_RESTRICT_TO_WORKSPACE=false
 ```
 
 > ⚠️ **Aviso**: Desabilitar esta restrição permite que o agente acesse qualquer caminho no seu sistema. Use com cautela apenas em ambientes controlados.
@@ -278,7 +278,7 @@ Todos os caminhos compartilham a mesma restrição de workspace — não há com
 
 ### Heartbeat (Tarefas Periódicas)
 
-O PicoClaw pode executar tarefas periódicas automaticamente. Crie um arquivo `HEARTBEAT.md` no seu workspace:
+O Limulus pode executar tarefas periódicas automaticamente. Crie um arquivo `HEARTBEAT.md` no seu workspace:
 
 ```markdown
 # Tarefas Periódicas
@@ -350,8 +350,8 @@ Responde HEARTBEAT_OK      Usuário recebe resultado diretamente
 
 **Variáveis de ambiente:**
 
-* `PICOCLAW_HEARTBEAT_ENABLED=false` para desativar
-* `PICOCLAW_HEARTBEAT_INTERVAL=60` para alterar o intervalo
+* `LIMULUS_HEARTBEAT_ENABLED=false` para desativar
+* `LIMULUS_HEARTBEAT_INTERVAL=60` para alterar o intervalo
 
 ### Providers
 
@@ -362,7 +362,7 @@ Responde HEARTBEAT_OK      Usuário recebe resultado diretamente
 | ------------ | --------------------------------------- | ------------------------------------------------------------ |
 | `gemini`     | LLM (Gemini direto)                     | [aistudio.google.com](https://aistudio.google.com)           |
 | `zhipu`      | LLM (Zhipu direto)                      | [bigmodel.cn](https://bigmodel.cn)                           |
-| `volcengine` | LLM (Volcengine direto)                 | [volcengine.com](https://www.volcengine.com/activity/codingplan?utm_campaign=PicoClaw&utm_content=PicoClaw&utm_medium=devrel&utm_source=OWO&utm_term=PicoClaw) |
+| `volcengine` | LLM (Volcengine direto)                 | [volcengine.com](https://www.volcengine.com/activity/codingplan?utm_campaign=Limulus&utm_content=Limulus&utm_medium=devrel&utm_source=OWO&utm_term=Limulus) |
 | `openrouter` | LLM (recomendado, acesso a todos modelos) | [openrouter.ai](https://openrouter.ai)                     |
 | `anthropic`  | LLM (Claude direto)                     | [console.anthropic.com](https://console.anthropic.com)       |
 | `openai`     | LLM (GPT direto)                        | [platform.openai.com](https://platform.openai.com)           |
@@ -374,7 +374,7 @@ Responde HEARTBEAT_OK      Usuário recebe resultado diretamente
 
 ### Configuração de Modelos (model_list)
 
-> **Novidade:** PicoClaw agora usa uma abordagem **centrada no modelo**. Basta especificar o formato `vendor/model` (ex.: `zhipu/glm-4.7`) para adicionar novos providers — **sem alterações de código!**
+> **Novidade:** Limulus agora usa uma abordagem **centrada no modelo**. Basta especificar o formato `vendor/model` (ex.: `zhipu/glm-4.7`) para adicionar novos providers — **sem alterações de código!**
 
 #### Todos os Vendors Suportados
 
@@ -389,12 +389,12 @@ Responde HEARTBEAT_OK      Usuário recebe resultado diretamente
 | **通义千问 (Qwen)**     | `qwen/`         | `https://dashscope.aliyuncs.com/compatible-mode/v1` | OpenAI    | [Obter](https://dashscope.console.aliyun.com)                    |
 | **Ollama**              | `ollama/`       | `http://localhost:11434/v1`                         | OpenAI    | Local (sem chave)                                                |
 | **OpenRouter**          | `openrouter/`   | `https://openrouter.ai/api/v1`                      | OpenAI    | [Obter](https://openrouter.ai/keys)                              |
-| **VolcEngine (Doubao)** | `volcengine/`   | `https://ark.cn-beijing.volces.com/api/v3`          | OpenAI    | [Obter](https://www.volcengine.com/activity/codingplan?utm_campaign=PicoClaw&utm_content=PicoClaw&utm_medium=devrel&utm_source=OWO&utm_term=PicoClaw) |
+| **VolcEngine (Doubao)** | `volcengine/`   | `https://ark.cn-beijing.volces.com/api/v3`          | OpenAI    | [Obter](https://www.volcengine.com/activity/codingplan?utm_campaign=Limulus&utm_content=Limulus&utm_medium=devrel&utm_source=OWO&utm_term=Limulus) |
 | **Antigravity**         | `antigravity/`  | Google Cloud                                        | Custom    | Somente OAuth                                                    |
 
 #### Balanceamento de Carga
 
-Configure múltiplos endpoints para o mesmo nome de modelo — PicoClaw fará round-robin automaticamente:
+Configure múltiplos endpoints para o mesmo nome de modelo — Limulus fará round-robin automaticamente:
 
 ```json
 {
@@ -411,7 +411,7 @@ A configuração antiga `providers` está **depreciada** e foi removida no V2. C
 
 #### Configuração de Streaming
 
-O streaming do provider usa double opt-in e fica desativado por padrão. O agent só tenta streaming quando o canal atual tem `settings.streaming.enabled: true`, a entrada de modelo ativa tem `streaming.enabled: true`, e tanto o provider quanto o canal suportam streaming. Se qualquer condição estiver ausente, o PicoClaw usa o caminho normal de requisição sem streaming.
+O streaming do provider usa double opt-in e fica desativado por padrão. O agent só tenta streaming quando o canal atual tem `settings.streaming.enabled: true`, a entrada de modelo ativa tem `streaming.enabled: true`, e tanto o provider quanto o canal suportam streaming. Se qualquer condição estiver ausente, o Limulus usa o caminho normal de requisição sem streaming.
 
 O Pico WebUI é o primeiro canal totalmente integrado. O Pico cria a primeira mensagem assistant com o wire message existente `message.create` e depois atualiza a mesma mensagem com `message.update`; nenhum novo tipo de wire message do Pico é introduzido.
 
@@ -454,13 +454,13 @@ Exemplo de ativação:
 | `channel_list.<name>.settings.streaming.min_growth_chars` | int | Padrão do Pico após ativar: `1` | Crescimento mínimo de texto antes de enviar outra atualização intermediária; o conteúdo final sempre é enviado |
 | `model_list[].streaming.enabled` | bool | `false` | Permite que esta entrada de modelo tente requisições de provider streaming |
 
-As variáveis de ambiente legadas do Telegram continuam compatíveis: `PICOCLAW_CHANNELS_TELEGRAM_STREAMING_ENABLED`, `PICOCLAW_CHANNELS_TELEGRAM_STREAMING_THROTTLE_SECONDS` e `PICOCLAW_CHANNELS_TELEGRAM_STREAMING_MIN_GROWTH_CHARS`. Elas se aplicam apenas às settings do Telegram e não ativam nem modificam `settings.streaming` do Pico.
+As variáveis de ambiente legadas do Telegram continuam compatíveis: `LIMULUS_CHANNELS_TELEGRAM_STREAMING_ENABLED`, `LIMULUS_CHANNELS_TELEGRAM_STREAMING_THROTTLE_SECONDS` e `LIMULUS_CHANNELS_TELEGRAM_STREAMING_MIN_GROWTH_CHARS`. Elas se aplicam apenas às settings do Telegram e não ativam nem modificam `settings.streaming` do Pico.
 
-O comportamento de falha é intencionalmente conservador: se o streaming falhar antes de qualquer chunk visível ser enviado, o PicoClaw tenta novamente uma vez pelo caminho normal `Chat()`. Se um chunk já foi mostrado ao usuário, o PicoClaw não envia uma segunda resposta sem streaming, evitando output duplicado.
+O comportamento de falha é intencionalmente conservador: se o streaming falhar antes de qualquer chunk visível ser enviado, o Limulus tenta novamente uma vez pelo caminho normal `Chat()`. Se um chunk já foi mostrado ao usuário, o Limulus não envia uma segunda resposta sem streaming, evitando output duplicado.
 
 ### Arquitetura de Providers
 
-PicoClaw roteia providers por família de protocolo:
+Limulus roteia providers por família de protocolo:
 
 - **Compatível com OpenAI**: OpenRouter, Groq, Zhipu, endpoints vLLM e a maioria dos outros.
 - **Gemini nativo**: Google Gemini via endpoints nativos `models/*:generateContent` e `models/*:streamGenerateContent`.
@@ -471,7 +471,7 @@ Isso mantém o runtime leve enquanto torna novos backends compatíveis com OpenA
 
 ### Tarefas Agendadas / Lembretes
 
-PicoClaw suporta tarefas agendadas via ferramenta `cron`.
+Limulus suporta tarefas agendadas via ferramenta `cron`.
 
 ```json
 {
@@ -484,7 +484,7 @@ PicoClaw suporta tarefas agendadas via ferramenta `cron`.
 }
 ```
 
-As tarefas agendadas persistem após reinicializações em `~/.picoclaw/workspace/cron/`.
+As tarefas agendadas persistem após reinicializações em `~/.limulus/workspace/cron/`.
 
 ### Tópicos Avançados
 

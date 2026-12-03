@@ -2,7 +2,7 @@
 // 组件文件保持 components-only，react-refresh/HMR 才能保留组件状态）。
 import { type ModelInfo } from "@/api/models"
 
-const WIZARD_STORAGE_KEY = "picoclaw-setup-wizard-dismissed"
+const WIZARD_STORAGE_KEY = "limulus-setup-wizard-dismissed"
 
 /** True when the wizard should auto-open: never dismissed AND no usable model. */
 export function shouldAutoOpenWizard(

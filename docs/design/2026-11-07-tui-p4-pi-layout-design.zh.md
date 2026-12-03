@@ -72,7 +72,7 @@ bubbletea v2 主屏模式（`View.AltScreen=false`）+ **`tea.Println`（Cmd）*
 ## 4. 代码落点
 
 ```
-cmd/picoclaw/internal/tui/
+cmd/limulus/internal/tui/
   view.go        新增：主屏渲染编排（活区组装、footer、启动头、提交泵）
   app.go         View/relayout 双模式分支；键位变更（C/D/O/T）；syncViewport 主屏分支
   state.go       + commitIndex 提交边界与可提交行查询；thinking 标签

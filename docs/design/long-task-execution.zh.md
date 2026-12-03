@@ -62,7 +62,7 @@
     `[auto-continue segment k/N] The previous round ended because it hit the tool-step limit mid-task. Continue the original task from where it stopped; do not restart it, do not ask for confirmation, and finish with a final answer when done.`
   - **过渡文案机制**（与原方案的"替换 finalContent"不同）：新增 `processOptions.IterationLimitResponse`——进循环前若 `auto_continue_turns > 0` 预置首段文案（首段触顶即续，不应展示"改配置"的英文默认话术），非末段置为 `"⚙ 本轮工具步数达到上限，自动继续执行（第 k/N 段）"`，turn_coord 在触顶分支用覆盖落盘 assistant 内容；**末段置空**，再触顶时回落 `toolLimitResponse`（含改配置引导，不谎称继续）。
   - `SendResponse` 对外只发**最后一段**的 finalContent；每段 followUps 在段内照常 `PublishInbound`。
-- **配置**：`agents.defaults.auto_continue_turns`（int，默认 2，负值钳 0=关闭；总步数上限 ≈ (1+N)×max_tool_iterations）。env `PICOCLAW_AGENTS_DEFAULTS_AUTO_CONTINUE_TURNS`。getter：`GetAutoContinueTurns`。
+- **配置**：`agents.defaults.auto_continue_turns`（int，默认 2，负值钳 0=关闭；总步数上限 ≈ (1+N)×max_tool_iterations）。env `LIMULUS_AGENTS_DEFAULTS_AUTO_CONTINUE_TURNS`。getter：`GetAutoContinueTurns`。
 - **适用范围**：仅顶层 turn（subturn 不过 runAgentLoop，天然排除）；`NoHistory` 跳过；aborted/error 段不续。
 
 ### 关键交互（含实现决策表态）
@@ -186,7 +186,7 @@ systemd 重启/OOM/断电后，JSONL 历史在磁盘上，但进行中的 turn �
 
 ## 7. 明确不做
 
-- 不给 picoclaw.service 加任何 sandbox 指令（运维禁令）；
+- 不给 limulus.service 加任何 sandbox 指令（运维禁令）；
 - 不引入 LLM 失败计数预算（turn 韧性结构性保证，fork 明令）；
 - 不改 `/new`、`/switch` 的 TryLock busy 语义；
 - ④ 不改 feishu 卡片结构（KindText 复用）；

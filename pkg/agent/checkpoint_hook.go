@@ -18,11 +18,11 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	runtimeevents "github.com/sipeed/picoclaw/pkg/events"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/snapshot"
-	fstools "github.com/sipeed/picoclaw/pkg/tools/fs"
+	"github.com/dddpeter/limulus/pkg/config"
+	runtimeevents "github.com/dddpeter/limulus/pkg/events"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/snapshot"
+	fstools "github.com/dddpeter/limulus/pkg/tools/fs"
 )
 
 // checkpointWriteTools maps the file-writing tools to the argument that

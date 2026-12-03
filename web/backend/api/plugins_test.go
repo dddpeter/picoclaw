@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/agentplugins"
+	"github.com/dddpeter/limulus/pkg/agentplugins"
 )
 
 func newPluginsTestServer(t *testing.T) (*http.ServeMux, string) {

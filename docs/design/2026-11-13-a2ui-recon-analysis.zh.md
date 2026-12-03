@@ -7,16 +7,16 @@
 
 ## 0. 需求溯源（brainstorming 结论）
 
-- 用户画面：picoclaw web 聊天中，agent 回复流里长出可交互表单/图表/卡片，能点、能填、结果回传 agent。
+- 用户画面：limulus web 聊天中，agent 回复流里长出可交互表单/图表/卡片，能点、能填、结果回传 agent。
 - 用户选定 MVP 场景：① 体检报告图表 ② 工具调用结果渲染成结构化卡片。
 - 范围决策：**MVP 只做展示型**（看、hover），表单数据回传闭环放二期（用户确认"按你的建议实施"）。
-- 技术选型：用户明确"直接用官方 `@a2ui/react`"（此前评估过社区 `a2ui-vue`，因 picoclaw web 是 React 19 而否决）。
+- 技术选型：用户明确"直接用官方 `@a2ui/react`"（此前评估过社区 `a2ui-vue`，因 limulus web 是 React 19 而否决）。
 
 ## 1. 为什么不兼容飞书流式卡片（前置结论）
 
 A2UI 渲染器只支持 React/Angular/Lit/Flutter/SwiftUI/Jetpack Compose，飞书客户端是封闭渲染环境，
 只认飞书自家 card JSON schema——A2UI 消息发进飞书就是无人认识的 JSON。
-picoclaw web 是**我们控制渲染端**的自建 SPA（Vite + React 19 + TanStack Router），所以 A2UI 在这里成立。
+limulus web 是**我们控制渲染端**的自建 SPA（Vite + React 19 + TanStack Router），所以 A2UI 在这里成立。
 值得偷师：A2UI 的 catalog 白名单机制（严格 schema 约束模型只能产出白名单组件组合，防幻觉）。
 
 ## 2. 代码库侦察事实（全链路锚点）
@@ -107,7 +107,7 @@ A 体验对、侵入大；B 零侵入、体验缩水。让实现者调研 sessio
 | 路线 | 否决原因 |
 |---|---|
 | 飞书流式卡片直接用 A2UI | 渲染端不受我们控制，协议不兼容（见 §1） |
-| `a2ui-vue`（shawnwang15） | picoclaw web 是 React 19；且社区件单人维护、规范快速迭代期 |
+| `a2ui-vue`（shawnwang15） | limulus web 是 React 19；且社区件单人维护、规范快速迭代期 |
 | MVP 就做交互回传（表单 submit） | 多打通"组件事件→新消息→agent 上下文"全链路，复杂度高一截；用户同意切二期 |
 | MVP 上 VegaChart | 官方包未发 npm（404 实测）；自建 catalog 组件包 Vega-Lite 是独立工作量 |
 | agent 正文裸写 A2UI JSON | 不可控、无校验点（见 D1） |
@@ -116,7 +116,7 @@ A 体验对、侵入大；B 零侵入、体验缩水。让实现者调研 sessio
 
 ## 5. 给实现者的复核清单
 
-1. 动手前 `git log --oneline -5` 确认基线仍在 `bfbee3c0` 之后；若 TUI 大改已合入，`cmd/picoclaw/internal/tui/` 的变更与本工作流无关，别混提交。
+1. 动手前 `git log --oneline -5` 确认基线仍在 `bfbee3c0` 之后；若 TUI 大改已合入，`cmd/limulus/internal/tui/` 的变更与本工作流无关，别混提交。
 2. `@a2ui/react` 的 FC props 是 `surface: SurfaceModel`（本文名 2.5，实测 index.d.ts:67-69）；网上旧示例传 surfaceId 字符串会 TS 报错。
 3. v0.9 envelope schema 是 **strict** 的——给模型的工具参数 description 里要写死封包格式（计划全局约束有完整示例），并强调顶层只能有 `version` + `createSurface`。
 4. basicCatalog 需要注册 universal elements + `injectBasicCatalogStyles()`（入口一次性），漏了会渲染空标签。

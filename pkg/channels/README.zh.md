@@ -1,6 +1,6 @@
-# PicoClaw Channel System：完整开发指南
+# Limulus Channel System：完整开发指南
 
-> **影响范围**: `pkg/channels/`, `pkg/bus/`, `pkg/media/`, `pkg/identity/`, `cmd/picoclaw/internal/gateway/`
+> **影响范围**: `pkg/channels/`, `pkg/bus/`, `pkg/media/`, `pkg/identity/`, `cmd/limulus/internal/gateway/`
 
 ---
 
@@ -162,19 +162,19 @@ pkg/identity/
 package channels
 
 import (
-    "github.com/sipeed/picoclaw/pkg/bus"
-    "github.com/sipeed/picoclaw/pkg/config"
+    "github.com/dddpeter/limulus/pkg/bus"
+    "github.com/dddpeter/limulus/pkg/config"
 )
 
 // 新代码（重构分支）
 package telegram
 
 import (
-    "github.com/sipeed/picoclaw/pkg/bus"
-    "github.com/sipeed/picoclaw/pkg/channels"     // 引用父包
-    "github.com/sipeed/picoclaw/pkg/config"
-    "github.com/sipeed/picoclaw/pkg/identity"      // 新增
-    "github.com/sipeed/picoclaw/pkg/media"          // 新增（如需媒体）
+    "github.com/dddpeter/limulus/pkg/bus"
+    "github.com/dddpeter/limulus/pkg/channels"     // 引用父包
+    "github.com/dddpeter/limulus/pkg/config"
+    "github.com/dddpeter/limulus/pkg/identity"      // 新增
+    "github.com/dddpeter/limulus/pkg/media"          // 新增（如需媒体）
 )
 ```
 
@@ -321,9 +321,9 @@ c.HandleMessage(ctx, peer, messageID, senderID, chatID, content, mediaRefs, meta
 package telegram
 
 import (
-    "github.com/sipeed/picoclaw/pkg/bus"
-    "github.com/sipeed/picoclaw/pkg/channels"
-    "github.com/sipeed/picoclaw/pkg/config"
+    "github.com/dddpeter/limulus/pkg/bus"
+    "github.com/dddpeter/limulus/pkg/channels"
+    "github.com/dddpeter/limulus/pkg/config"
 )
 
 func init() {
@@ -341,11 +341,11 @@ func init() {
 **3h. 在 Gateway 中导入子包**
 
 ```go
-// cmd/picoclaw/internal/gateway/helpers.go
+// cmd/limulus/internal/gateway/helpers.go
 import (
-    _ "github.com/sipeed/picoclaw/pkg/channels/telegram"   // 触发 init() 注册
-    _ "github.com/sipeed/picoclaw/pkg/channels/discord"
-    _ "github.com/sipeed/picoclaw/pkg/channels/your_new_channel"  // 新增
+    _ "github.com/dddpeter/limulus/pkg/channels/telegram"   // 触发 init() 注册
+    _ "github.com/dddpeter/limulus/pkg/channels/discord"
+    _ "github.com/dddpeter/limulus/pkg/channels/your_new_channel"  // 新增
 )
 ```
 
@@ -426,9 +426,9 @@ Agent Loop 的主要变化：
 package matrix
 
 import (
-    "github.com/sipeed/picoclaw/pkg/bus"
-    "github.com/sipeed/picoclaw/pkg/channels"
-    "github.com/sipeed/picoclaw/pkg/config"
+    "github.com/dddpeter/limulus/pkg/bus"
+    "github.com/dddpeter/limulus/pkg/channels"
+    "github.com/dddpeter/limulus/pkg/config"
 )
 
 func init() {
@@ -452,11 +452,11 @@ import (
     "context"
     "fmt"
 
-    "github.com/sipeed/picoclaw/pkg/bus"
-    "github.com/sipeed/picoclaw/pkg/channels"
-    "github.com/sipeed/picoclaw/pkg/config"
-    "github.com/sipeed/picoclaw/pkg/identity"
-    "github.com/sipeed/picoclaw/pkg/logger"
+    "github.com/dddpeter/limulus/pkg/bus"
+    "github.com/dddpeter/limulus/pkg/channels"
+    "github.com/dddpeter/limulus/pkg/config"
+    "github.com/dddpeter/limulus/pkg/identity"
+    "github.com/dddpeter/limulus/pkg/logger"
 )
 
 // MatrixChannel implements channels.Channel for the Matrix protocol.
@@ -839,9 +839,9 @@ Manager 使用 `InitChannelList()` 来验证类型和解码设置，
 #### 在 Gateway 中添加 blank import
 
 ```go
-// cmd/picoclaw/internal/gateway/helpers.go
+// cmd/limulus/internal/gateway/helpers.go
 import (
-    _ "github.com/sipeed/picoclaw/pkg/channels/matrix"
+    _ "github.com/dddpeter/limulus/pkg/channels/matrix"
 )
 ```
 
@@ -1421,7 +1421,7 @@ agentLoop.Stop()               // 停止 Agent
 
 3. **WeCom 现在只有一个 channel**：`"wecom"` 采用 WebSocket AI Bot 实现，带路由持久化；访问控制走统一的 channel 白名单机制，不再保留旧的 webhook/app 双分支。
 
-4. **Pico Protocol**：`pkg/channels/pico/` 实现了一个自定义的 PicoClaw 原生协议 channel，通过 WebSocket webhook (`/pico/ws`) 接收消息。
+4. **Pico Protocol**：`pkg/channels/pico/` 实现了一个自定义的 Limulus 原生协议 channel，通过 WebSocket webhook (`/pico/ws`) 接收消息。
 
 5. **WhatsApp 有两种模式**：`"whatsapp"`（Bridge 模式，通过外部 bridge URL 通信）和 `"whatsapp_native"`（原生 whatsmeow 模式，直接连接 WhatsApp）。Manager 根据 `WhatsAppConfig.UseNative` 决定初始化哪个。
 

@@ -11,8 +11,8 @@ import (
 
 	larkcardkit "github.com/larksuite/oapi-sdk-go/v3/service/cardkit/v1"
 
-	"github.com/sipeed/picoclaw/pkg/channels"
-	"github.com/sipeed/picoclaw/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/channels"
+	"github.com/dddpeter/limulus/pkg/logger"
 )
 
 // 飞书原生审批卡（fork，agentscope-go borrowing §一 的交互升级）：审批

@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- 仓库：`D:\code\picoclaw`；module `github.com/sipeed/picoclaw`
+- 仓库：`D:\code\limulus`；module `github.com/dddpeter/limulus`
 - **硬约束：`pkg/agentplugins` 只 import 标准库**——本计划的增量 API 不得引入 `pkg/config`/`pkg/skills` 依赖；DTO 映射放 `web/backend/api/plugins.go`
 - backend 测试：`cd web/backend && go test ./api/ -run <Test>`（httptest + 既有 `doJSON` 助手，照 `mcp_test.go` 模式）；全量 `cd web/backend && go test ./...`
 - backend 门禁：`cd web/backend && go vet ./...`；构建验证 `cd web && make build`（CGO_ENABLED=0 + goolm,stdjson tags）
@@ -43,7 +43,7 @@
 
 - [ ] **Step 2: 跑测试确认失败**
 
-Run: `cd D:\code\picoclaw && go test ./pkg/agentplugins/ -run TestScanPlugins -v`
+Run: `cd D:\code\limulus && go test ./pkg/agentplugins/ -run TestScanPlugins -v`
 Expected: FAIL（未定义）
 
 - [ ] **Step 3: 实现 + LoadPluginsDir 重构**
@@ -163,7 +163,7 @@ git commit -m "feat(web): plugin enable/disable and remove endpoints with name g
 **Interfaces:**
 - Consumes: `agentplugins.InstallFromLocal/InstallFromGit/RegisterIn/LoadPlugin`、`DefaultDataRoot`
 - Produces:
-  - `POST /api/plugins/validate`，body `{"path":"..."}` → `{ok, name?, skills, mcpServers, warnings[], error?}`（不落盘；复用 CLI validate 的 dataDir 约定：`os.TempDir()/picoclaw-plugin-validate/data`）
+  - `POST /api/plugins/validate`，body `{"path":"..."}` → `{ok, name?, skills, mcpServers, warnings[], error?}`（不落盘；复用 CLI validate 的 dataDir 约定：`os.TempDir()/limulus-plugin-validate/data`）
   - `POST /api/plugins/install`，body `{"source":"...", "ref":""}` → 源形态判定同 CLI（目录存在→Local；`https://`/`git@`→Git；否则 400）→ 安装 + `RegisterIn` + 装后 `LoadPlugin` 出报告 → `{ok, name, version, target, skills, mcpServers, warnings[], error?}`；安装成功但加载失败 → 200 + `ok:true` + `error` 字段（提示可 remove）——与 CLI 行为一致
   - 与 Task 3 共用 `pluginsMu`
 

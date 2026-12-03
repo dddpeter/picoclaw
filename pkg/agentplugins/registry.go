@@ -72,7 +72,7 @@ func (r *Registry) SetEnabled(name string, enabled bool) error {
 }
 
 // DefaultInstallRoot returns ~/.agents/plugins — the spec's example install
-// root the user pinned for PicoClaw.
+// root the user pinned for Limulus.
 func DefaultInstallRoot() (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {

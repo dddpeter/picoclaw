@@ -34,7 +34,7 @@ var (
 )
 
 // apiKeyPatterns recognize credential FORMATS (octop borrowing §十一,
-// octop-harness pii.py): config-value filtering only catches picoclaw's own
+// octop-harness pii.py): config-value filtering only catches limulus's own
 // secrets; keys pasted from elsewhere (cat .env, error logs) slip through
 // unless the shape itself is recognized. Length floors are set high enough
 // that ordinary prose lookalikes never match — real sk- bodies are ≥43

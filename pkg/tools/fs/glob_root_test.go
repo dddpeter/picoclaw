@@ -17,9 +17,9 @@ func TestNormalizeSearchRoot(t *testing.T) {
 		{"./pkg/sub/", "pkg/sub"},
 		{"/tmp", "/tmp"},
 		{"/etc/nginx/", "/etc/nginx"},
-		{"D:/code/picoclaw", "D:/code/picoclaw"},
-		{"D:/code/picoclaw/", "D:/code/picoclaw"},
-		{`D:\code\picoclaw\pkg`, "D:/code/picoclaw/pkg"},
+		{"D:/code/limulus", "D:/code/limulus"},
+		{"D:/code/limulus/", "D:/code/limulus"},
+		{`D:\code\limulus\pkg`, "D:/code/limulus/pkg"},
 	}
 	for _, tc := range cases {
 		if got := normalizeSearchRoot(tc.in); got != tc.want {

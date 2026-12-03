@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/lsp"
-	"github.com/sipeed/picoclaw/pkg/lsp/fakeserver"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/lsp"
+	"github.com/dddpeter/limulus/pkg/lsp/fakeserver"
 )
 
 // TestFakeServerHelper is the fake LSP server process entry point.
@@ -182,7 +182,7 @@ func TestLspFixToolPreviewAndWrite(t *testing.T) {
 		uri,
 	)
 	env := fakeserver.Env(nil, true, false)
-	env["PICOCLAW_FAKESERVER_ACTIONS"] = actions
+	env["LIMULUS_FAKESERVER_ACTIONS"] = actions
 	serverCfg := config.LspServerConfig{
 		Command:    []string{os.Args[0], "-test.run=^TestFakeServerHelper$", "--"},
 		Env:        env,

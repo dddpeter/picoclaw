@@ -16,8 +16,8 @@ import (
 
 	"github.com/creack/pty"
 
-	"github.com/sipeed/picoclaw/pkg/isolation"
-	"github.com/sipeed/picoclaw/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/isolation"
+	"github.com/dddpeter/limulus/pkg/logger"
 )
 
 // syncOutputRetainLimit caps how much output runSync retains in memory per

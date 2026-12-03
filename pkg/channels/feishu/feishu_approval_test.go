@@ -9,7 +9,7 @@ import (
 
 	"github.com/larksuite/oapi-sdk-go/v3/event/dispatcher/callback"
 
-	"github.com/sipeed/picoclaw/pkg/channels"
+	"github.com/dddpeter/limulus/pkg/channels"
 )
 
 // This file pins the native approval card (agentscope-go borrowing §一

@@ -7,14 +7,14 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/providers"
 )
 
 func newSessionModelTestLoop(t *testing.T) *AgentLoop {
 	t.Helper()
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	cfg := &config.Config{
 		Agents: config.AgentsConfig{
 			Defaults: config.AgentDefaults{
@@ -531,7 +531,7 @@ func TestSessionModelRegistry_UpdateWindowsModelGuard(t *testing.T) {
 // SetupTurn-level wiring: the turn runs on the session's provider, window
 // and candidates while the agent's globals stay untouched.
 func TestSetupTurn_AppliesSessionModel(t *testing.T) {
-	t.Setenv("PICOCLAW_BUILTIN_SKILLS", t.TempDir())
+	t.Setenv("LIMULUS_BUILTIN_SKILLS", t.TempDir())
 	cfg := &config.Config{
 		Agents: config.AgentsConfig{
 			Defaults: config.AgentDefaults{

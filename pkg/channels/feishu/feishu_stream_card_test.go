@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 func TestBuildFeishuStreamingCardStructure(t *testing.T) {
@@ -66,7 +66,7 @@ func TestBuildFeishuFinalCardPanelAndFooter(t *testing.T) {
 			{Text: "round two thinking", Duration: 3 * time.Second},
 		},
 		Tools: []bus.ToolStep{
-			{Tool: "web_search", Args: `{"q":"picoclaw"}`, Result: "found 3 results", Duration: time.Second},
+			{Tool: "web_search", Args: `{"q":"limulus"}`, Result: "found 3 results", Duration: time.Second},
 			{Tool: "shell", Args: `{"cmd":"ls"}`, Result: "boom", IsError: true, Duration: 2 * time.Second},
 		},
 		ModelName:    "glm-4.7",

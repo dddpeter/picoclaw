@@ -101,7 +101,7 @@ func (s *Server) serveJSONRPC(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !s.authorized(r) {
-		w.Header().Set("WWW-Authenticate", `Bearer realm="picoclaw-a2a"`)
+		w.Header().Set("WWW-Authenticate", `Bearer realm="limulus-a2a"`)
 		writeJSONRPC(w, http.StatusUnauthorized, nil, nil, &JSONRPCError{
 			Code: http.StatusUnauthorized, Message: "missing or invalid bearer token",
 		})

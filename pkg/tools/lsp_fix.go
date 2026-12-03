@@ -7,9 +7,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/lsp"
-	fstools "github.com/sipeed/picoclaw/pkg/tools/fs"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/lsp"
+	fstools "github.com/dddpeter/limulus/pkg/tools/fs"
 )
 
 // LspFixTool applies server-supported source actions (source.fixAll,

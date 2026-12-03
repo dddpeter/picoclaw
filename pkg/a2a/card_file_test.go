@@ -28,14 +28,14 @@ func writeWorkspacePersona(t *testing.T, agentMD, soulMD string) string {
 
 func TestDeriveDefaultCardSpecFromFrontmatter(t *testing.T) {
 	ws := writeWorkspacePersona(t,
-		"---\nname: 虾酱\ndescription: 部署增强版鲎，专注 picoclaw 开发\n---\n\n正文不影响 card。\n",
+		"---\nname: 虾酱\ndescription: 部署增强版鲎，专注 limulus 开发\n---\n\n正文不影响 card。\n",
 		"# Soul\n正文兜底用，不应被读到。\n")
 
 	spec := DeriveDefaultCardSpec(ws)
 	if spec.Name != "虾酱" {
 		t.Errorf("name = %q, want 虾酱", spec.Name)
 	}
-	if spec.Description != "部署增强版鲎，专注 picoclaw 开发" {
+	if spec.Description != "部署增强版鲎，专注 limulus 开发" {
 		t.Errorf("description = %q", spec.Description)
 	}
 }
@@ -60,7 +60,7 @@ func TestDeriveDefaultCardSpecGenericFallback(t *testing.T) {
 	// No workspace / no persona files at all → generic identity.
 	for _, ws := range []string{"", t.TempDir()} {
 		spec := DeriveDefaultCardSpec(ws)
-		if spec.Name != "PicoClaw" || spec.Description != "PicoClaw personal AI agent" {
+		if spec.Name != "Limulus" || spec.Description != "Limulus personal AI agent" {
 			t.Errorf("ws=%q → %+v, want generic identity", ws, spec)
 		}
 	}

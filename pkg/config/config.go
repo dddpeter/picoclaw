@@ -50,7 +50,7 @@ type WebConfig struct {
 	// FileAccessRoots lists extra host directories the web preview may
 	// read. Entries may start with ~ (home-relative) or be relative to the
 	// workspace root. Empty = workspace only.
-	FileAccessRoots []string `json:"file_access_roots,omitempty" env:"PICOCLAW_WEB_FILE_ACCESS_ROOTS"`
+	FileAccessRoots []string `json:"file_access_roots,omitempty" env:"LIMULUS_WEB_FILE_ACCESS_ROOTS"`
 }
 
 // GetFileAccessRoots returns the configured web file-access roots.
@@ -242,7 +242,7 @@ func (c EvolutionConfig) AutoAppliesDrafts() bool {
 	return c.EffectiveMode() == "apply"
 }
 
-// IsolationConfig controls subprocess isolation for commands started by PicoClaw.
+// IsolationConfig controls subprocess isolation for commands started by Limulus.
 // It is applied by the isolation package rather than by sandboxing the main process.
 type IsolationConfig struct {
 	Enabled     bool         `json:"enabled,omitempty"`

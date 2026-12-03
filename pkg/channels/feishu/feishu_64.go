@@ -24,13 +24,13 @@ import (
 	larkim "github.com/larksuite/oapi-sdk-go/v3/service/im/v1"
 	larkws "github.com/larksuite/oapi-sdk-go/v3/ws"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/channels"
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/identity"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/media"
-	"github.com/sipeed/picoclaw/pkg/utils"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/channels"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/identity"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/media"
+	"github.com/dddpeter/limulus/pkg/utils"
 )
 
 // errCodeTenantTokenInvalid is the Feishu API error code for an expired/revoked
@@ -116,10 +116,10 @@ func (c *FeishuChannel) Start(ctx context.Context) error {
 	// The reaction ACK handlers swallow the echo of the bot's own emoji
 	// reactions (inbound ack via RandomReactionEmoji, undone at preSend):
 	// without a handler the SDK logs "not found handler" and leaves the
-	// event unacked, which makes Feishu redeliver it ~20s later. picoclaw
+	// event unacked, which makes Feishu redeliver it ~20s later. limulus
 	// consumes no reaction state, so the payloads are ignored. The read
 	// receipt (message_read_v1) is the same class: fired whenever any chat
-	// member reads a message, and picoclaw consumes no read state.
+	// member reads a message, and limulus consumes no read state.
 	dispatcher := larkdispatcher.NewEventDispatcher(c.config.VerificationToken.String(), c.config.EncryptKey.String()).
 		OnP2MessageReceiveV1(c.handleMessageReceive).
 		OnP2CardActionTrigger(c.handleCardAction).
@@ -614,7 +614,7 @@ func mediaCaptions(parts []bus.MediaPart) string {
 // --- Inbound message handling ---
 
 // handleReactionEcho ACKs im.message.reaction.created_v1 (see the dispatcher
-// comment in Start); the payload carries no state picoclaw needs.
+// comment in Start); the payload carries no state limulus needs.
 func (c *FeishuChannel) handleReactionEcho(ctx context.Context, event *larkim.P2MessageReactionCreatedV1) error {
 	return nil
 }
@@ -626,7 +626,7 @@ func (c *FeishuChannel) handleReactionEchoDelete(ctx context.Context, event *lar
 
 // handleMessageReadAck ACKs im.message.message_read_v1 (已读回执，会内成员读消息
 // 即触发); see the dispatcher comment in Start. The payload carries no state
-// picoclaw needs.
+// limulus needs.
 func (c *FeishuChannel) handleMessageReadAck(ctx context.Context, event *larkim.P2MessageReadV1) error {
 	return nil
 }

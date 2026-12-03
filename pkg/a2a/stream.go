@@ -13,8 +13,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/logger"
 )
 
 // Task states per A2A v1.0.
@@ -295,7 +295,9 @@ func (rs *registryStreamer) Cancel(_ context.Context) {
 // Display-only defense in depth — the bridge renders this text in a group
 // chat.
 var redactPatterns = []*regexp.Regexp{
-	regexp.MustCompile(`(?i)(api[_-]?key|token|secret|password|passwd|authorization|bearer)\s*[=:：]\s*("[^"]{4,}"|'[^']{4,}'|[^\s;&]{8,})`),
+	regexp.MustCompile(
+		`(?i)(api[_-]?key|token|secret|password|passwd|authorization|bearer)\s*[=:：]\s*("[^"]{4,}"|'[^']{4,}'|[^\s;&]{8,})`,
+	),
 	regexp.MustCompile(`\bsk-[A-Za-z0-9_-]{8,}\b`),
 	regexp.MustCompile(`\b(?:ghp|gho|github_pat)_[A-Za-z0-9_]{20,}\b`),
 	regexp.MustCompile(`(?i)(\s--[a-z-]*(?:key|token|secret|password)[a-z-]*\s+)[^\s;&"]{8,}`),
@@ -417,7 +419,7 @@ func (s *Server) HandleMessageStream(reg *StreamRegistry) http.HandlerFunc {
 // runCancels entry; the SSE loop below only forwards frames.
 func (s *Server) serveMessageStream(w http.ResponseWriter, r *http.Request, req JSONRPCRequest, reg *StreamRegistry) {
 	if !s.authorized(r) {
-		w.Header().Set("WWW-Authenticate", `Bearer realm="picoclaw-a2a"`)
+		w.Header().Set("WWW-Authenticate", `Bearer realm="limulus-a2a"`)
 		writeJSONRPC(w, http.StatusUnauthorized, nil, nil, &JSONRPCError{
 			Code: http.StatusUnauthorized, Message: "missing or invalid bearer token",
 		})
@@ -550,12 +552,15 @@ func (s *Server) serveMessageStream(w http.ResponseWriter, r *http.Request, req 
 		// Non-streaming provider: no Finalize arrived — close with the
 		// outcome. Skip when the stream already reached a terminal state
 		// (canceled via tasks/cancel, completed via pipeline Finalize).
-		if state := stream.snapshot(); state != TaskStateCompleted && state != TaskStateCanceled && state != TaskStateFailed {
+		if state := stream.snapshot(); state != TaskStateCompleted && state != TaskStateCanceled &&
+			state != TaskStateFailed {
 			if err != nil {
 				_ = stream.push(Task{
 					ID: taskID, ContextID: contextID, Kind: "task",
-					Status: TaskStatus{State: TaskStateFailed,
-						Message: &A2AMessage{Role: "agent", Parts: []A2APart{{Kind: "text", Text: err.Error()}}}},
+					Status: TaskStatus{
+						State:   TaskStateFailed,
+						Message: &A2AMessage{Role: "agent", Parts: []A2APart{{Kind: "text", Text: err.Error()}}},
+					},
 				})
 			} else {
 				_ = stream.push(Task{
@@ -582,7 +587,8 @@ func (s *Server) serveMessageStream(w http.ResponseWriter, r *http.Request, req 
 			if canFlush {
 				flusher.Flush()
 			}
-			if strings.Contains(frame, `"state":"completed"`) || strings.Contains(frame, `"state":"canceled"`) || strings.Contains(frame, `"state":"failed"`) {
+			if strings.Contains(frame, `"state":"completed"`) || strings.Contains(frame, `"state":"canceled"`) ||
+				strings.Contains(frame, `"state":"failed"`) {
 				// Terminal frame written; the harvester owns the rest
 				// (tracker settle, gate release). No further draining
 				// needed — the terminal frame is the last one.
@@ -642,8 +648,10 @@ func (s *Server) serveStreamReplay(w http.ResponseWriter, contextID, taskID stri
 	}
 	task := Task{ID: taskID, ContextID: contextID, Kind: "task"}
 	if askErr != nil {
-		task.Status = TaskStatus{State: TaskStateFailed,
-			Message: &A2AMessage{Role: "agent", Parts: []A2APart{{Kind: "text", Text: askErr.Error()}}}}
+		task.Status = TaskStatus{
+			State:   TaskStateFailed,
+			Message: &A2AMessage{Role: "agent", Parts: []A2APart{{Kind: "text", Text: askErr.Error()}}},
+		}
 	} else {
 		task.Status = TaskStatus{State: TaskStateCompleted}
 		if ans := replayAnswer(result); ans != "" {
@@ -712,7 +720,10 @@ type ChainedStreamDelegate struct {
 }
 
 // GetStreamer implements bus.StreamDelegate.
-func (c *ChainedStreamDelegate) GetStreamer(ctx context.Context, channel, chatID, sessionKey string) (bus.Streamer, bool) {
+func (c *ChainedStreamDelegate) GetStreamer(
+	ctx context.Context,
+	channel, chatID, sessionKey string,
+) (bus.Streamer, bool) {
 	if c.Primary != nil {
 		if s, ok := c.Primary.GetStreamer(ctx, channel, chatID, sessionKey); ok {
 			return s, true

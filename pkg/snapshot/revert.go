@@ -163,7 +163,7 @@ func (s *Store) restoreEntry(sessionKey string, entry FileEntry) error {
 			perm = info.Mode().Perm()
 		}
 		// Atomic replace keeps a crashed restore from truncating the target.
-		tmp := entry.Path + ".picoclaw-revert.tmp"
+		tmp := entry.Path + ".limulus-revert.tmp"
 		if err := os.WriteFile(tmp, data, perm); err != nil {
 			return err
 		}

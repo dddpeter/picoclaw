@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/providers"
 )
 
 // TestFinalize_SealsStreamingCardWhenToolHandledDelivery covers the

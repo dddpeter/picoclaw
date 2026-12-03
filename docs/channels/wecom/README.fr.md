@@ -2,10 +2,10 @@
 
 # WeCom
 
-PicoClaw expose WeCom en tant que canal unique `channels.wecom`, basé sur l'API WebSocket officielle WeCom AI Bot.
+Limulus expose WeCom en tant que canal unique `channels.wecom`, basé sur l'API WebSocket officielle WeCom AI Bot.
 Ce canal remplace l'ancienne séparation `wecom`, `wecom_app` et `wecom_aibot` par un modèle de configuration unifié.
 
-> Aucune URL de callback webhook publique n'est requise. PicoClaw établit une connexion WebSocket sortante vers WeCom.
+> Aucune URL de callback webhook publique n'est requise. Limulus établit une connexion WebSocket sortante vers WeCom.
 
 ## Fonctionnalités prises en charge
 
@@ -33,7 +33,7 @@ Ouvrez l'interface Web, accédez à **Channels → WeCom** et cliquez sur le bou
 Exécutez :
 
 ```bash
-picoclaw auth wecom
+limulus auth wecom
 ```
 
 La commande :
@@ -45,7 +45,7 @@ La commande :
 Le délai d'expiration par défaut est de **5 minutes**. Utilisez `--timeout` pour l'étendre :
 
 ```bash
-picoclaw auth wecom --timeout 10m
+limulus auth wecom --timeout 10m
 ```
 
 > ⚠️ Scanner le QR code ne suffit pas — vous devez également appuyer sur **Confirmer** dans l'application WeCom, sinon la commande expirera.
@@ -87,23 +87,23 @@ Si vous disposez déjà d'un `bot_id` et d'un `secret` depuis la plateforme WeCo
 
 ### Variables d'environnement
 
-Tous les champs peuvent être remplacés par des variables d'environnement avec le préfixe `PICOCLAW_CHANNELS_WECOM_` :
+Tous les champs peuvent être remplacés par des variables d'environnement avec le préfixe `LIMULUS_CHANNELS_WECOM_` :
 
 | Variable d'environnement | Champ correspondant |
 | ------------------------ | ------------------- |
-| `PICOCLAW_CHANNELS_WECOM_ENABLED` | `enabled` |
-| `PICOCLAW_CHANNELS_WECOM_BOT_ID` | `bot_id` |
-| `PICOCLAW_CHANNELS_WECOM_SECRET` | `secret` |
-| `PICOCLAW_CHANNELS_WECOM_WEBSOCKET_URL` | `websocket_url` |
-| `PICOCLAW_CHANNELS_WECOM_SEND_THINKING_MESSAGE` | `send_thinking_message` |
-| `PICOCLAW_CHANNELS_WECOM_ALLOW_FROM` | `allow_from` |
-| `PICOCLAW_CHANNELS_WECOM_REASONING_CHANNEL_ID` | `reasoning_channel_id` |
+| `LIMULUS_CHANNELS_WECOM_ENABLED` | `enabled` |
+| `LIMULUS_CHANNELS_WECOM_BOT_ID` | `bot_id` |
+| `LIMULUS_CHANNELS_WECOM_SECRET` | `secret` |
+| `LIMULUS_CHANNELS_WECOM_WEBSOCKET_URL` | `websocket_url` |
+| `LIMULUS_CHANNELS_WECOM_SEND_THINKING_MESSAGE` | `send_thinking_message` |
+| `LIMULUS_CHANNELS_WECOM_ALLOW_FROM` | `allow_from` |
+| `LIMULUS_CHANNELS_WECOM_REASONING_CHANNEL_ID` | `reasoning_channel_id` |
 
 ---
 
 ## Comportement à l'exécution
 
-- PicoClaw maintient un tour WeCom actif pour que les réponses en streaming puissent continuer sur le même flux lorsque c'est possible.
+- Limulus maintient un tour WeCom actif pour que les réponses en streaming puissent continuer sur le même flux lorsque c'est possible.
 - Les réponses en streaming ont une durée maximale de **5,5 minutes** et un intervalle d'envoi minimum de **500 ms**.
 - Si le streaming n'est plus disponible, les réponses basculent vers la livraison par push actif.
 - Les associations de routes de chat expirent après **30 minutes** d'inactivité.
@@ -131,12 +131,12 @@ Tous les champs peuvent être remplacés par des variables d'environnement avec 
 ### La liaison QR expire
 
 - Après avoir scanné le QR code, vous devez également **confirmer la connexion dans l'application WeCom**. Le scan seul ne suffit pas.
-- Relancez avec un `--timeout` plus long : `picoclaw auth wecom --timeout 10m`
+- Relancez avec un `--timeout` plus long : `limulus auth wecom --timeout 10m`
 - Si le QR code dans le terminal est difficile à scanner, utilisez le **lien QR code** affiché en dessous pour l'ouvrir dans un navigateur.
 
 ### QR code expiré
 
-- Le QR code a une durée de validité limitée. Relancez `picoclaw auth wecom` pour en obtenir un nouveau.
+- Le QR code a une durée de validité limitée. Relancez `limulus auth wecom` pour en obtenir un nouveau.
 
 ### Échec de la connexion WebSocket
 

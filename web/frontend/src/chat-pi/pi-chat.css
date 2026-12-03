@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: MIT
  *
  * 规则与 pi-web-ui 保持一致（类名不加前缀）；仅在 .pi-chat 作用域内把
- * pi-web-ui 的主题变量桥接到 picoclaw 现有的 shadcn 设计令牌上，
- * 明暗主题沿用 picoclaw 的 .dark 切换。
+ * pi-web-ui 的主题变量桥接到 limulus 现有的 shadcn 设计令牌上，
+ * 明暗主题沿用 limulus 的 .dark 切换。
  */
 
 .pi-chat {
@@ -1469,7 +1469,7 @@ div.chead[role="button"]:focus-visible,
   background: rgba(248, 113, 113, 0.14);
 }
 
-/* ==== picoclaw 适配补充（pi-web-ui 附件只有图片；非图片附件给链接 chip） ==== */
+/* ==== limulus 适配补充（pi-web-ui 附件只有图片；非图片附件给链接 chip） ==== */
 .msg-attach-chip {
   display: inline-flex;
   align-items: center;

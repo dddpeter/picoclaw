@@ -1,8 +1,8 @@
 package channels
 
 import (
-	"github.com/sipeed/picoclaw/pkg/bus"
-	runtimeevents "github.com/sipeed/picoclaw/pkg/events"
+	"github.com/dddpeter/limulus/pkg/bus"
+	runtimeevents "github.com/dddpeter/limulus/pkg/events"
 )
 
 func channelTypeForEvent(m *Manager, channelName string) string {

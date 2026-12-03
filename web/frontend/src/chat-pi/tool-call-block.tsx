@@ -1,6 +1,6 @@
 // 移植自 pi-web-ui（MIT License）web/src/components/ToolCallBlock.tsx。
 // SPDX-License-Identifier: MIT
-// 适配点（picoclaw 协议无服务端工具状态事件）：
+// 适配点（limulus 协议无服务端工具状态事件）：
 //  - 状态机由 turn 聚合层（turns.ts）从消息时序推导：
 //      running  = 无反馈且 turn 仍在流式；
 //      waitingModel = 反馈已到（工具已结束）且 turn 仍在流式 —— 对应 pi-web-ui

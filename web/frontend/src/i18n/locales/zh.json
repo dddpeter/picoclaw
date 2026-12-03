@@ -625,7 +625,7 @@
         "genericField": "用于配置{{field}}",
         "broker": "MQTT Broker 地址。",
         "mqttAgentId": "本实例的唯一标识，用于构造 topic 路径。",
-        "topicPrefix": "Topic 前缀，默认为 /picoclaw。",
+        "topicPrefix": "Topic 前缀，默认为 /limulus。",
         "mqttUsername": "Broker 认证用户名（可选）。",
         "mqttPassword": "Broker 认证密码（可选）。",
         "mqttClientId": "MQTT 客户端 ID，留空自动生成。",
@@ -1215,7 +1215,7 @@
       "project": {
         "title": "项目上下文",
         "desc": "把某个项目目录设为本次工作目标",
-        "prompt": "接下来请以这个项目目录为本次会话的工作目标：\n\n<在这里替换为项目绝对路径，例如 d:/code/picoclaw>\n\n要求：\n1. 先读取该目录下的 AGENTS.md / README.md / CLAUDE.md，摘要其中的构建、测试、协作约定\n2. 之后所有命令（exec 的 cwd）与文件读写都以该目录为基准，不要写到 ~/.picoclaw/workspace\n3. 报告：项目类型、构建 / 测试 / 运行命令、当前 git 分支与工作区状态\n\n先只报告，不要修改任何文件。"
+        "prompt": "接下来请以这个项目目录为本次会话的工作目标：\n\n<在这里替换为项目绝对路径，例如 d:/code/limulus>\n\n要求：\n1. 先读取该目录下的 AGENTS.md / README.md / CLAUDE.md，摘要其中的构建、测试、协作约定\n2. 之后所有命令（exec 的 cwd）与文件读写都以该目录为基准，不要写到 ~/.limulus/workspace\n3. 报告：项目类型、构建 / 测试 / 运行命令、当前 git 分支与工作区状态\n\n先只报告，不要修改任何文件。"
       },
       "setup": {
         "title": "仓库初始化",

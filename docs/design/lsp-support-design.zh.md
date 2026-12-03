@@ -1,7 +1,7 @@
 # LSP 支持：目标化诊断与源码修复（设计文档）
 
 > 状态：设计稿，待评审后实施。
-> 调研基线：`@narumitw/pi-lsp` v0.49.7（pi 编码代理的 LSP 扩展，源码逐文件分析）+ opencode `packages/opencode/src/lsp/`（3311 行，编辑器级实现）+ picoclaw 现有架构（2026-09-19 工作树）。
+> 调研基线：`@narumitw/pi-lsp` v0.49.7（pi 编码代理的 LSP 扩展，源码逐文件分析）+ opencode `packages/opencode/src/lsp/`（3311 行，编辑器级实现）+ limulus 现有架构（2026-09-19 工作树）。
 > 修订：v2——吸收 opencode 的持久会话/配置合并/诊断注入三项设计。
 > 维护日期：2026-09-19
 
@@ -9,7 +9,7 @@
 
 ### 1.1 问题
 
-picoclaw 目前的代码反馈回路只有 `exec`（跑 lint/typecheck/build）。对"编辑后快速验证几个文件"的场景：
+limulus 目前的代码反馈回路只有 `exec`（跑 lint/typecheck/build）。对"编辑后快速验证几个文件"的场景：
 
 - 全项目检查慢（Go 项目 `go vet ./...` 尚可，TS/Python 全量 tsc/pyright 常以十秒计）；
 - CLI 输出没有精确 range/severity，模型解析靠文本猜；
@@ -17,7 +17,7 @@ picoclaw 目前的代码反馈回路只有 `exec`（跑 lint/typecheck/build）�
 
 ### 1.2 目标
 
-为 picoclaw 增加两个模型可用工具，走 LSP（stdio 传输）：
+为 limulus 增加两个模型可用工具，走 LSP（stdio 传输）：
 
 1. **`lsp_diagnostics`**：按扩展名路由到配置的语言服务器，对指定文件/目录取精确诊断（`path:line:col: severity source code: message`）；
 2. **`lsp_fix`**：请求服务器支持的 source action（默认 `source.fixAll`，可选 `source.organizeImports` 等），预览或写回修复后的文本。
@@ -86,7 +86,7 @@ opencode（SST）的 LSP 子系统（`packages/opencode/src/lsp/`，6 文件 331
 
 **不采纳**：导航工具面（IDE 场景，模型用 grep/知识图谱替代即可，工具面通胀）；动态注册/identifier 拉取（编辑器级复杂度，gopls/tsserver 静态声明够用）；38 项目录（个人部署）；auto-install 列 P2 且默认关。
 
-## 三、picoclaw 设计
+## 三、limulus 设计
 
 ### 3.1 总体结构
 
@@ -111,7 +111,7 @@ pkg/tools/lsp_test.go        # 工具级测试（fake server + 临时文件）
 |---|---|---|
 | 服务器生命周期 | **idle-TTL 持久会话**（v2 修订：spawn-per-call → 池化 + 空闲回收） | 诊断注入 edit 后每次编辑都要诊断反馈，spawn-per-call 会让连续编辑每次付 1-3s 冷启动；opencode 验证了池化模型。TTL 空闲回收（默认 5 分钟）+ broken 熔断 + 并发 spawn 去重，比 opencode 的实例级常驻温和（网关常驻多 agent，不能只增不减） |
 | 协议库 | **手写最小集**（~300 行） | fork 惯例少依赖（x/text 之外零新外部依赖）；只用 initialize/didOpen/didClose/diagnostic/codeAction/resolve/shutdown/exit 八个方法 |
-| 配置载体 | **config.json `tools.lsp` 内嵌，merge 语义**（v2 修订：整体替换 → 合并） | picoclaw 单文件配置是既有习惯；opencode 的 merge + `disabled` 模式比 pi-lsp 的"自定义=整体替换"友好——为关一个服务器不必抄全目录 |
+| 配置载体 | **config.json `tools.lsp` 内嵌，merge 语义**（v2 修订：整体替换 → 合并） | limulus 单文件配置是既有习惯；opencode 的 merge + `disabled` 模式比 pi-lsp 的"自定义=整体替换"友好——为关一个服务器不必抄全目录 |
 | 目录规模 | **内置精简 6 项** | gopls、typescript-language-server、pyright、ruff、rust-analyzer、clangd。fork 是个人部署，全量 28 项目录徒增误配面；自定义=整体替换（沿用 pi-lsp 语义） |
 | 位置编码 | **显式 UTF-16↔UTF-8 换算** | LSP 规范位置是 UTF-16 code unit；Go string 是 UTF-8 byte。JS 天然对齐、Go 必须换算（中文 BMP 1:3、emoji 代理对 2:4）。这是与 pi-lsp 实现差异最大的正确性点 |
 | 文件内容 | **原样字节进出，不走过 text_compat** | 服务器按 didOpen 发送的原文计算位置；任何解码/换行归一化都会让 range 错位。读写都用原始字节（含 CRLF/BOM 原样） |

@@ -1,21 +1,21 @@
 # TUI 终端客户端设计（A 路径：网关客户端型）
 
-> 状态：**P1 已实现**（2026-10-04）：`pkg/picoclient`（WS 客户端 + 事件解码 + 重连）、`cmd/picoclaw/internal/tui`（聊天视图/状态机/快捷键/`:q :stop :new :clear :help` 本地命令）、main.go 注册 `picoclaw tui`。**P2 已按 `docs/design/2026-11-07-tui-p2-design.zh.md` 另行设计并实现**（会话侧栏改为浮层选择器，键位/命令集/协议补全以该文档为准；本文 §4.2/§4.3 的侧栏与命令分期描述已被其取代）。P3 未实现。日期：2026-10-04（P2 修订 2026-11-07）。
-> 结论先行：新增 `picoclaw tui` 子命令，用 bubbletea 连接**运行中的网关** `/pico/ws`，做"终端版 web 前端"。聊天主链路 100% 复用 pico 协议与既有服务端能力；仅会话列表需要补一条本地读取路径（或 Phase 2 的网关只读 API）。
+> 状态：**P1 已实现**（2026-10-04）：`pkg/picoclient`（WS 客户端 + 事件解码 + 重连）、`cmd/limulus/internal/tui`（聊天视图/状态机/快捷键/`:q :stop :new :clear :help` 本地命令）、main.go 注册 `limulus tui`。**P2 已按 `docs/design/2026-11-07-tui-p2-design.zh.md` 另行设计并实现**（会话侧栏改为浮层选择器，键位/命令集/协议补全以该文档为准；本文 §4.2/§4.3 的侧栏与命令分期描述已被其取代）。P3 未实现。日期：2026-10-04（P2 修订 2026-11-07）。
+> 结论先行：新增 `limulus tui` 子命令，用 bubbletea 连接**运行中的网关** `/pico/ws`，做"终端版 web 前端"。聊天主链路 100% 复用 pico 协议与既有服务端能力；仅会话列表需要补一条本地读取路径（或 Phase 2 的网关只读 API）。
 
 ## 1. 背景与目标
 
-picoclaw 当前有三种人机交互面：飞书 IM、web 前端（launcher 代理 `/pico/ws`）、`picoclaw agent` 的 readline REPL（进程内独立 agent）。缺一个**连接网关的终端界面**——服务器上 ssh 直连、或桌面下不想开浏览器时的轻量入口。
+limulus 当前有三种人机交互面：飞书 IM、web 前端（launcher 代理 `/pico/ws`）、`limulus agent` 的 readline REPL（进程内独立 agent）。缺一个**连接网关的终端界面**——服务器上 ssh 直连、或桌面下不想开浏览器时的轻量入口。
 
 ### 目标
 
-- `picoclaw tui` 直连网关：流式聊天（答案打字机 + 推理 + 工具步骤时间线）、斜杠命令直通、会话切换、`/stop` 停止键、steering 提示、context 用量展示。
+- `limulus tui` 直连网关：流式聊天（答案打字机 + 推理 + 工具步骤时间线）、斜杠命令直通、会话切换、`/stop` 停止键、steering 提示、context 用量展示。
 - 零服务端改动即可跑通 MVP（聊天部分）；会话列表 MVP 允许同机直读磁盘，跨机是 Phase 2 的事。
 - 与 web 前端**同时在线**不冲突（pico 渠道 `sessionConnections` 天然支持同 session 多连接广播）。
 
 ### 非目标
 
-- 不做进程内 agent runtime（那是 B 路径：升级现有 `picoclaw agent` REPL，独立产品线，本文不覆盖）。
+- 不做进程内 agent runtime（那是 B 路径：升级现有 `limulus agent` REPL，独立产品线，本文不覆盖）。
 - 不做飞书卡片那种富面板（终端里以行式时间线呈现，信息对齐、形态从简）。
 - 音视频媒体发送不做（图片粘贴发送放 Phase 3）。
 - 不改 `pkg/commands` 语义、不新增聊天命令。
@@ -23,8 +23,8 @@ picoclaw 当前有三种人机交互面：飞书 IM、web 前端（launcher 代�
 ## 2. 架构总览
 
 ```
-┌────────────────────── picoclaw tui（终端进程）──────────────────────┐
-│  cmd/picoclaw/internal/tui     ← cobra 子命令 + bubbletea Model      │
+┌────────────────────── limulus tui（终端进程）──────────────────────┐
+│  cmd/limulus/internal/tui     ← cobra 子命令 + bubbletea Model      │
 │      │   视图层：chat / composer / sidebar / statusbar / render      │
 │      ↓ 事件流（Go channel）                                          │
 │  pkg/picoclient                ← pico 协议 WS 客户端（新包）          │
@@ -33,7 +33,7 @@ picoclaw 当前有三种人机交互面：飞书 IM、web 前端（launcher 代�
        │ ws(s)://<host>:<port>/pico/ws?session_id=<uuid>
        │ Authorization: Bearer <pico token>
        ↓
-┌────── 网关（picoclaw gateway，常驻）──────────────────────────────┐
+┌────── 网关（limulus gateway，常驻）──────────────────────────────┐
 │  pkg/channels/pico（服务端渠道，零改动）                              │
 │  pkg/bus → pkg/agent（turn/命令/流式/心跳/续段/看门狗，全部既有）      │
 └──────────────────────────────────────────────────────────────────┘
@@ -42,7 +42,7 @@ picoclaw 当前有三种人机交互面：飞书 IM、web 前端（launcher 代�
 选型依据（为何不内嵌 agent）：
 
 - **fork 关键行为全部免费继承**：turn 全程持模型读锁、`/switch` `/new` 的 TryLock busy 语义、429 韧性、续段、心跳、stall watchdog、封口语义——这些都在网关进程的 agent 运行时里，TUI 作为客户端天然对齐；内嵌 runtime 则要重新对齐一整遍，且与常驻网关并存时会话状态两个世界。
-- **上游同步风险最小**：新代码全部落在新包（`pkg/picoclient`、`cmd/picoclaw/internal/tui`），不动 `pkg/channels/pico` 服务端、不动 agent——冲突面接近零。
+- **上游同步风险最小**：新代码全部落在新包（`pkg/picoclient`、`cmd/limulus/internal/tui`），不动 `pkg/channels/pico` 服务端、不动 agent——冲突面接近零。
 - **与 launcher 解耦**：`/pico/ws` 挂在网关自己的 mux 上（`pkg/channels/pico/pico.go:293` ServeHTTP，经 `pkg/channels/manager.go:1246` 挂载），**不经过 launcher 后端**，Linux systemd 无头部署（无 launcher）可用。
 
 ### 依赖变更
@@ -130,12 +130,12 @@ host 解析：config 的 `gateway.host` 若为 `0.0.0.0` / 空则 TUI 默认连 
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│ picoclaw tui · ● connected · pico · glm-4.7 · ctx 34% (87k/256k)      │  ← statusbar（1 行）
+│ limulus tui · ● connected · pico · glm-4.7 · ctx 34% (87k/256k)      │  ← statusbar（1 行）
 ├──────────────────────────────────────────────────────────────────────┤
 │ ▊ 你: 帮我看下 gateway 的日志为什么报 429                              │
 │                                                                        │
 │ 💭 思考 · 已折叠 312 字                                       [Ctrl+O] │  ← thought 折叠块（灰）
-│ ⚙ exec  journalctl --user -u picoclaw -n 50                     ✓     │  ← tool_calls 行（绿 ✓）
+│ ⚙ exec  journalctl --user -u limulus -n 50                     ✓     │  ← tool_calls 行（绿 ✓）
 │ 🔧 exec 运行中…                                                        │  ← 工具反馈行（动画）
 │                                                                        │
 │ 模型回复──────────────────────────────────────────────                 │
@@ -230,7 +230,7 @@ pico 协议没有历史拉取消息；web 前端靠 launcher 的 `/api/sessions`
 分两期：
 
 - **MVP（同机直读）**：TUI 进程与网关同机（本 fork 的实际部署形态），直接读 `agents.defaults.workspace` 下的 `sessions/`：
-  - 定位目录：`config.LoadConfig` → `agents.defaults.workspace`（空则 `~/.picoclaw/workspace`）+ `/sessions`（与 `resolveSessionsDir` 同规则，`web/backend/api/session.go:855`）。
+  - 定位目录：`config.LoadConfig` → `agents.defaults.workspace`（空则 `~/.limulus/workspace`）+ `/sessions`（与 `resolveSessionsDir` 同规则，`web/backend/api/session.go:855`）。
   - 列表与去重：参照 `findJSONLSessions` + `(channel, id)` 去重语义（fork 修过「幽灵 pico 会话遮蔽」bug，照抄最新实现，勿自行发明）。
   - 历史读取：`readSessionMessages` 同语义（providers.Message → 时间线消息，thought/kind 还原同 §3.3 映射）。
   - 跨机降级：读不到 sessions 目录时侧栏只显示当前会话，聊天功能不受影响。
@@ -245,7 +245,7 @@ pkg/picoclient/                    ← 新包：pico 协议 WS 客户端（可�
   events.go                          PicoMessage → typed 事件（Event{Kind, ...}），状态无关纯解码
   client_test.go                     对 httptest 假服务端 + 组合真实 PicoChannel 的事件序列断言
 
-cmd/picoclaw/internal/tui/         ← 新包：cobra 子命令 + bubbletea
+cmd/limulus/internal/tui/         ← 新包：cobra 子命令 + bubbletea
   command.go                         NewTUICommand()：flags（--gateway-url/--token/--session/--no-color 透传）
   app.go                             根 Model：Update 循环、消息路由到各视图
   state.go                           turn 状态机（generating/steering/事件归并），终端无关，可单测
@@ -255,16 +255,16 @@ cmd/picoclaw/internal/tui/         ← 新包：cobra 子命令 + bubbletea
   render.go                          markdown（glamour）/工具行/thought 折块的样式与渲染
   sidebar.go                         （Phase 2）
 
-cmd/picoclaw/main.go               ← 注册 tui 子命令（1 行）
+cmd/limulus/main.go               ← 注册 tui 子命令（1 行）
 ```
 
-import 方向：`internal/tui → pkg/picoclient → pkg/channels/pico`（仅取 `protocol.go` 导出常量/类型；cmd/picoclaw 本就 blank-import 全部渠道，无体积与环问题）→ `pkg/config`。
+import 方向：`internal/tui → pkg/picoclient → pkg/channels/pico`（仅取 `protocol.go` 导出常量/类型；cmd/limulus 本就 blank-import 全部渠道，无体积与环问题）→ `pkg/config`。
 
 不改动：`pkg/channels/pico` 服务端、`pkg/agent`、`pkg/commands`、web 前后端。
 
 ## 7. 配置与安全
 
-- 零新配置项：token / host / port / workspace 全部来自既有 `~/.picoclaw/config.json`（version 3）。
+- 零新配置项：token / host / port / workspace 全部来自既有 `~/.limulus/config.json`（version 3）。
 - token 等价网关完全权限（可代理命令执行）。设计约束：
   - TUI 不写 token 到任何新文件；`--token` flag 会进 shell history，文档标注仅调试用。
   - 远程网关场景强制 wss 提示（`--gateway-url` 为 ws:// 且非 localhost 时打印警告）。

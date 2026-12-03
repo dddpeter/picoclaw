@@ -1,8 +1,8 @@
-// PicoClaw - Ultra-lightweight personal AI agent
+// Limulus - Ultra-lightweight personal AI agent
 // Inspired by and based on nanobot: https://github.com/HKUDS/nanobot
 // License: MIT
 //
-// Copyright (c) 2026 PicoClaw contributors
+// Copyright (c) 2026 Limulus contributors
 
 package agent
 
@@ -12,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/mcp"
-	agenttools "github.com/sipeed/picoclaw/pkg/tools"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/mcp"
+	agenttools "github.com/dddpeter/limulus/pkg/tools"
 )
 
 func boolPtr(b bool) *bool { return &b }
@@ -325,7 +325,7 @@ func TestEnsureMCPInitialized_LoadFailureSetsInitErr(t *testing.T) {
 			Servers: map[string]config.MCPServerConfig{
 				"broken": {
 					Enabled: true,
-					Command: "picoclaw-command-that-does-not-exist-for-mcp-tests",
+					Command: "limulus-command-that-does-not-exist-for-mcp-tests",
 				},
 			},
 		},

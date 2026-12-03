@@ -20,7 +20,7 @@
 
 ## 一、每一处的 diff + 上下文 + 风险论证
 
-### 1️⃣ `cmd/picoclaw/internal/cliui/help_cmd.go:281`
+### 1️⃣ `cmd/limulus/internal/cliui/help_cmd.go:281`
 
 **函数**：`renderTwoColPairs(rows [][2]string, contentW int) string`
 **用途**：渲染两列对齐的帮助文本，把每行左列宽度 clamp 到 `[16, 34]`。
@@ -193,7 +193,7 @@ if backoff < reconnectMax {
 
 | 包 | 结果 | 时间 |
 |---|---|---|
-| `cmd/picoclaw/internal/cliui` | ✅ ok | 0.004s |
+| `cmd/limulus/internal/cliui` | ✅ ok | 0.004s |
 | `pkg/channels/weixin` | ✅ ok | 0.306s |
 | `pkg/channels/whatsapp_native` | ⬜ no test files | — |
 | `web/backend/api`（log/skills 路径）| ✅ ok | 4.438s |
@@ -231,8 +231,8 @@ if backoff < reconnectMax {
 
 **回滚方式**：5 个 `.bak` 文件已留在 `/tmp/gomod-batch1/`（带 `20260907-234423` 时间戳后缀），如需回滚：
 ```bash
-cd /works/workspace/ai/picoclaw
-for f in cmd/picoclaw/internal/cliui/help_cmd.go \
+cd /works/workspace/ai/limulus
+for f in cmd/limulus/internal/cliui/help_cmd.go \
          web/backend/api/log.go \
          web/backend/api/skills.go \
          pkg/channels/weixin/state.go \

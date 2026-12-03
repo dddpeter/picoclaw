@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 // newDispatchTestManager builds a bare manager + a worker whose queue is

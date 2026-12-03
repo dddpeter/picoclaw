@@ -22,7 +22,7 @@ const learnPromptBudget = 24000
 // BuildLearnPrompt assembles the one prompt that turns whatever the user
 // described (a task we just did, a document, pasted notes) into a reusable
 // skill. Adapted from hermes-agent's /learn prompt (docs/design/
-// hermes-borrowing-analysis.zh.md §三) to picoclaw's tool and skill layout.
+// hermes-borrowing-analysis.zh.md §三) to limulus's tool and skill layout.
 func BuildLearnPrompt(source string) string {
 	source = strings.TrimSpace(source)
 	if len(source) > learnPromptBudget {

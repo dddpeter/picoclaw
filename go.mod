@@ -1,4 +1,4 @@
-module github.com/sipeed/picoclaw
+module github.com/dddpeter/limulus
 
 go 1.26.0
 

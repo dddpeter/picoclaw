@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	mcp "github.com/sipeed/picoclaw/pkg/mcp"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/logger"
+	mcp "github.com/dddpeter/limulus/pkg/mcp"
 )
 
 // ---- MCP DTOs（camelCase，与 web 前端共享形状；见 docs/design/web-mcp-page-design.zh.md §4）----

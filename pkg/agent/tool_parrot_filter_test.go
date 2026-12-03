@@ -1,7 +1,7 @@
-// PicoClaw - Ultra-lightweight personal AI agent
+// Limulus - Ultra-lightweight personal AI agent
 // License: MIT
 //
-// Copyright (c) 2026 PicoClaw contributors
+// Copyright (c) 2026 Limulus contributors
 
 package agent
 
@@ -26,9 +26,9 @@ func TestStripToolCallParrot(t *testing.T) {
 			// Mirrors the observed parrot shape: args carry literal \n
 			// sequences (JSON-escaped on the wire), so each block is one line.
 			name: "pure parrot blocks vanish",
-			in: "[tool_use: exec, args: {\"action\":\"run\",\"command\":\"echo \\\"=== 1. ===\\\"\\nstat -c '%n mtime=%y size=%s' /usr/bin/picoclaw 2\\u003e/dev/null\"}]\n" +
+			in: "[tool_use: exec, args: {\"action\":\"run\",\"command\":\"echo \\\"=== 1. ===\\\"\\nstat -c '%n mtime=%y size=%s' /usr/bin/limulus 2\\u003e/dev/null\"}]\n" +
 				"\n" +
-				"[tool_use: exec, args: {\"action\":\"run\",\"command\":\"strings /usr/bin/picoclaw | head -10\"}]",
+				"[tool_use: exec, args: {\"action\":\"run\",\"command\":\"strings /usr/bin/limulus | head -10\"}]",
 			want: "",
 		},
 		{

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>picoclaw 架构体检报告 · 2026-09-20</title>
+<title>limulus 架构体检报告 · 2026-09-20</title>
 <style>
   :root {
     --p0: #dc2626; --p1: #ea580c; --p2: #d97706; --p3: #6b7280;
@@ -53,7 +53,7 @@
 <div class="wrap">
 
 <header>
-  <h1>🏗️ picoclaw 架构体检报告</h1>
+  <h1>🏗️ limulus 架构体检报告</h1>
   <div class="meta">2026-09-20 · 基于代码知识图谱（full 模式，generation 2026-09-18，与 main 零漂移）+ 源码交叉验证 · 证据层级：Auditor（16 个关键文件覆盖校验通过）· 本报告只诊断不动手，重构范围待确认</div>
 </header>
 
@@ -208,7 +208,7 @@
   <div class="head"><span class="badge b2">P2</span><span class="id">#8 双工厂并存：CreateProvider vs CreateProviderFromConfig</span></div>
   <dl class="kv">
     <dt>位置</dt><dd><code>providers/legacy_provider.go:26</code>（旧）与 <code>providers/factory_provider.go:91</code>（新，279 行、13 个 case）</dd>
-    <dt>证据</dt><dd>旧工厂仅 2 个生产调用点：<code>pkg/gateway/gateway.go:402</code>、<code>cmd/picoclaw/internal/agent/helpers.go:42</code>；新工厂被 agent 侧使用</dd>
+    <dt>证据</dt><dd>旧工厂仅 2 个生产调用点：<code>pkg/gateway/gateway.go:402</code>、<code>cmd/limulus/internal/agent/helpers.go:42</code>；新工厂被 agent 侧使用</dd>
     <dt>症状</dt><dd>同名域两个入口，新人不知道该调哪个；协议解析逻辑存在两份漂移风险。</dd>
     <dt>最小重构</dt><dd>迁移 2 个调用点到新工厂后删除旧工厂（或让旧函数变为一行委托）。同步给 <code>factory.go</code> 与 <code>factory_provider.go</code> 的分工加包注释。</dd>
     <dt>理由</dt><dd>调用点仅 2 处，是全部发现里"删除收益/成本比"最高的一项。</dd>
@@ -266,12 +266,12 @@
 <h2>六、方法论与局限</h2>
 <ul>
   <li>数据来源：codebase-memory 知识图谱（full 模式，23,581 节点 / 144,482 边，generation 2026-09-18，<code>detect_changes</code> 与 main 零漂移）；复杂度/循环深度/线性扫描等指标来自图谱静态分析；全部 P0/P1 结论均经源码 grep/read 交叉验证。</li>
-  <li>覆盖校验：16 个证据文件 <code>check_index_coverage</code> 无记录缺口；设计性排除目录（<code>pkg/agent/sessions</code> 运行时数据、<code>cmd/picoclaw/internal/onboard</code>）已用文件系统补查。</li>
+  <li>覆盖校验：16 个证据文件 <code>check_index_coverage</code> 无记录缺口；设计性排除目录（<code>pkg/agent/sessions</code> 运行时数据、<code>cmd/limulus/internal/onboard</code>）已用文件系统补查。</li>
   <li>局限：SIMILAR_TO 边无权重属性，重复判定改用文本交集法（排序后交集，行序不计）——647 行交集是<b>去重后的下界</b>，实际重复率只高不低；认知复杂度按函数计，不含测试代码；<code>linear_scan_in_loop</code> 提示的 O(n²) 需 benchmark 证实后优化。</li>
   <li>所有方案均遵循本 fork 的行为红线（AGENTS.md）：不修掉开放默认三件套、不动 streamRoundTripper 语义、不改 *bool 配置指针类型、命令路径不拿无超时写锁。</li>
 </ul>
 
-<footer>picoclaw fork · 架构体检 v1 · 生成于 2026-09-20 · 仅诊断，未改动任何代码 · 重构范围待用户确认</footer>
+<footer>limulus fork · 架构体检 v1 · 生成于 2026-09-20 · 仅诊断，未改动任何代码 · 重构范围待用户确认</footer>
 </div>
 </body>
 </html>

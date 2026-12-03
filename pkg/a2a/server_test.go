@@ -102,7 +102,11 @@ func TestMessageSend(t *testing.T) {
 	srv := NewServer(stub.ask, Options{}) // no token: loopback open
 	h := srv.Handler()
 
-	rec := postSend(t, h, `{"jsonrpc":"2.0","id":7,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"你好"}],"messageId":"m1"}}}`)
+	rec := postSend(
+		t,
+		h,
+		`{"jsonrpc":"2.0","id":7,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"你好"}],"messageId":"m1"}}}`,
+	)
 	if rec.Code != 200 {
 		t.Fatalf("status = %d, body: %s", rec.Code, rec.Body.String())
 	}
@@ -145,7 +149,15 @@ func TestMessageSendContextReuse(t *testing.T) {
 	h := srv.Handler()
 
 	for i := 0; i < 2; i++ {
-		rec := postSend(t, h, `{"jsonrpc":"2.0","id":`+fmt.Sprint(10+i)+`,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"问"}],"messageId":"m`+fmt.Sprint(i)+`","contextId":"ctx-1"}}}`)
+		rec := postSend(
+			t,
+			h,
+			`{"jsonrpc":"2.0","id":`+fmt.Sprint(
+				10+i,
+			)+`,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"问"}],"messageId":"m`+fmt.Sprint(
+				i,
+			)+`","contextId":"ctx-1"}}}`,
+		)
 		if rec.Code != 200 {
 			t.Fatalf("call %d status = %d, body: %s", i, rec.Code, rec.Body.String())
 		}
@@ -204,7 +216,11 @@ func TestMessageSendSerialization(t *testing.T) {
 func TestMessageSendError(t *testing.T) {
 	stub := &recordingAsk{err: errors.New("provider 503: upstream down")}
 	srv := NewServer(stub.ask, Options{})
-	rec := postSend(t, srv.Handler(), `{"jsonrpc":"2.0","id":9,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"会失败"}],"messageId":"m1"}}}`)
+	rec := postSend(
+		t,
+		srv.Handler(),
+		`{"jsonrpc":"2.0","id":9,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"会失败"}],"messageId":"m1"}}}`,
+	)
 
 	var resp JSONRPCResponse
 	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
@@ -287,9 +303,13 @@ func TestNoWriteTimeout(t *testing.T) {
 	go func() { _ = s.Serve(ln) }()
 	defer func() { _ = s.Close() }()
 
-	resp, err := http.Post("http://"+ln.Addr().String()+"/",
+	resp, err := http.Post(
+		"http://"+ln.Addr().String()+"/",
 		"application/json",
-		strings.NewReader(`{"jsonrpc":"2.0","id":1,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"慢"}],"messageId":"m1"}}}`))
+		strings.NewReader(
+			`{"jsonrpc":"2.0","id":1,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"慢"}],"messageId":"m1"}}}`,
+		),
+	)
 	if err != nil {
 		t.Fatalf("request died (write timeout cut it off?): %v", err)
 	}

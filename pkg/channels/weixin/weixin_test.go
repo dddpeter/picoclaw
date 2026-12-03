@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	basechannels "github.com/sipeed/picoclaw/pkg/channels"
-	"github.com/sipeed/picoclaw/pkg/config"
+	basechannels "github.com/dddpeter/limulus/pkg/channels"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 type roundTripFunc func(*http.Request) (*http.Response, error)
@@ -256,7 +256,7 @@ func TestLoadSaveGetUpdatesBuf(t *testing.T) {
 	}
 }
 
-func TestBuildWeixinSyncBufPathUsesPicoclawHome(t *testing.T) {
+func TestBuildWeixinSyncBufPathUsesLimulusHome(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv(config.EnvHome, home)
 

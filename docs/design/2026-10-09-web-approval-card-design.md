@@ -29,7 +29,7 @@
 
 排查路径：`gateway.log` 全量搜索 `Approval prompt card sent` / `needs your approval` / `审批` → **零命中**（自 10 月初起从未触发过 `publishAsk`）。
 
-根因在 `~/.picoclaw/config.json`：
+根因在 `~/.limulus/config.json`：
 
 ```jsonc
 "hooks": {

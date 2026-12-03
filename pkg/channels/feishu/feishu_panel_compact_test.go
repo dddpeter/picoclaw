@@ -8,7 +8,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 // TestFeishuReasoningRoundsRenderFlat locks in the hermes-aligned flat
@@ -60,7 +60,7 @@ func TestFeishuReasoningRoundEmptyTextTitleOnly(t *testing.T) {
 }
 
 func TestFeishuToolStepCompactShortResult(t *testing.T) {
-	step := bus.ToolStep{Tool: "web_search", Args: `{"q":"picoclaw"}`, Result: "3 results", Duration: time.Second}
+	step := bus.ToolStep{Tool: "web_search", Args: `{"q":"limulus"}`, Result: "3 results", Duration: time.Second}
 	elements := feishuToolStepElements(step)
 	if len(elements) != 2 {
 		t.Fatalf("expected title + one compact line (2 elements), got %d", len(elements))
@@ -69,7 +69,7 @@ func TestFeishuToolStepCompactShortResult(t *testing.T) {
 	rendered := string(data)
 	// Args contain double quotes, which json.Marshal escapes; assert the
 	// pieces and the join arrow instead of the exact literal.
-	if !strings.Contains(rendered, "picoclaw") || !strings.Contains(rendered, "3 results") ||
+	if !strings.Contains(rendered, "limulus") || !strings.Contains(rendered, "3 results") ||
 		!strings.Contains(rendered, "→") {
 		t.Errorf("compact line should join args and result, got:\n%s", rendered)
 	}

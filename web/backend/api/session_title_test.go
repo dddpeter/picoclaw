@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/providers"
 )
 
 func TestBuildSessionListItemPrefersStoredTitle(t *testing.T) {

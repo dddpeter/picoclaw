@@ -12,7 +12,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 // TestShellTool_Success verifies successful command execution
@@ -719,7 +719,7 @@ func TestShellTool_URLsNotBlocked(t *testing.T) {
 		"wget http://example.com/file",
 		"browser open https://github.com/user/repo",
 		"fetch ftp://ftp.example.com/file.txt",
-		"git clone https://github.com/sipeed/picoclaw.git",
+		"git clone https://github.com/dddpeter/limulus.git",
 	}
 
 	for _, cmd := range commands {
@@ -1954,7 +1954,7 @@ func TestShellTool_CustomAllowDoesNotBypassDenyPatterns(t *testing.T) {
 		t.Fatalf("NewExecToolWithConfig() error: %v", err)
 	}
 
-	got := tool.guardCommand(`jq -n '$ENV.PICOCLAW_VARIANT_CANARY'`, t.TempDir())
+	got := tool.guardCommand(`jq -n '$ENV.LIMULUS_VARIANT_CANARY'`, t.TempDir())
 	if !strings.Contains(got, "dangerous pattern detected") {
 		t.Fatalf("custom allow should not bypass deny patterns, got: %q", got)
 	}
@@ -2081,7 +2081,7 @@ func TestForkDenyDefaults(t *testing.T) {
 		// System-dir writes (Unix).
 		"echo x > /etc/passwd",
 		"cp payload /etc/cron.d/evil",
-		"mv evil /usr/bin/picoclaw",
+		"mv evil /usr/bin/limulus",
 		"tee /etc/ld.so.preload",
 		"install -m 755 bin /usr/bin/tool",
 		// Pipe-to-shell through sudo.
@@ -2308,7 +2308,7 @@ func TestShellTool_DenyProfileOpenKeepsForkDefaults(t *testing.T) {
 	// Destructive commands stay blocked even under open.
 	result := tool.Execute(
 		ctx,
-		map[string]any{"action": "run", "command": "rm -rf /tmp/definitely-nonexistent-picoclaw-test"},
+		map[string]any{"action": "run", "command": "rm -rf /tmp/definitely-nonexistent-limulus-test"},
 	)
 	if !result.IsError {
 		t.Error("open profile: expected rm -rf to be blocked")
@@ -2332,7 +2332,7 @@ func TestShellTool_DenyProfileStrictAppliesUpstreamSet(t *testing.T) {
 	for _, cmd := range []string{
 		"sudo systemctl status nginx",
 		"git push origin main",
-		"chmod 755 /tmp/picoclaw-test.sh",
+		"chmod 755 /tmp/limulus-test.sh",
 		"kill 12345678",
 		"docker run -it ubuntu bash",
 		"eval echo hi",
@@ -2344,7 +2344,7 @@ func TestShellTool_DenyProfileStrictAppliesUpstreamSet(t *testing.T) {
 	}
 	result := tool.Execute(
 		ctx,
-		map[string]any{"action": "run", "command": "rm -rf /tmp/definitely-nonexistent-picoclaw-test"},
+		map[string]any{"action": "run", "command": "rm -rf /tmp/definitely-nonexistent-limulus-test"},
 	)
 	if !result.IsError {
 		t.Error("strict profile: expected rm -rf to be blocked")

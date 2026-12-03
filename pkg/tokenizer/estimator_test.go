@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/providers"
 )
 
 // CJK runes must cost visibly more tokens than latin runes of the same count
@@ -37,7 +37,7 @@ func TestEstimator_MixedContentWeighted(t *testing.T) {
 // JSON (tool-call arguments, tool schemas) tokenizes denser than prose:
 // ~3 chars/token against ~4 for plain latin.
 func TestEstimator_JSONDenser(t *testing.T) {
-	args := `{"path":"/works/workspace/ai/picoclaw/pkg/agent/context.go","offset":120,"limit":40,"expand":true}`
+	args := `{"path":"/works/workspace/ai/limulus/pkg/agent/context.go","offset":120,"limit":40,"expand":true}`
 	jsonMsg := providers.Message{
 		ToolCalls: []providers.ToolCall{{
 			ID:   "call_1",

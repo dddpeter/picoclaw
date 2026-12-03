@@ -57,7 +57,7 @@ turn（一次回复）
 
 hermes 的核心原则：**卡片是答案的第一载体，纯文本只是最后兜底**
 （`controller/core.py` `_do_linear_complete_with_fallback` → `_send_text_fallback`）。
-picoclaw 原行为与之相反：出字前流式失败 → 封卡/降级 → fallback 答案降级为普通飞书消息。
+limulus 原行为与之相反：出字前流式失败 → 封卡/降级 → fallback 答案降级为普通飞书消息。
 
 改造后（`pkg/agent/pipeline_streaming.go`）：
 
@@ -145,14 +145,14 @@ F3（冷却指数增长压制重复失败）共同保证，并在 `CallLLM` 文�
 `packages/ai/src/utils/retry.ts` / `provider-retry.ts`、
 `packages/coding-agent/src/core/agent-session.ts`）。
 
-| 机制 | pi | picoclaw 现状 | 结论 |
+| 机制 | pi | limulus 现状 | 结论 |
 |------|----|--------------|------|
 | 循环结构 | 双层：外层 follow-up 队列、内层 tool-calls+steering；`stopReason==="error"` 即终止整个 loop | 单层 coordinator，CallLLM 错误即终止 turn，语义等价 | 已对齐，不动 |
 | 重试分层 | transport（SDK 级，尊重 Retry-After）→ ai 调用（默认 3 次指数退避）→ session 整体重试 | 重试层 × fallback 链 + 冷却 | 粒度不同但覆盖等价，不动 |
 | 错误分类 | 瞬态可重试 / **配额账单耗尽不可重试**（立即 failover）两张模式表 | ~40 模式表，除 Format/ContextOverflow 外全部可重试 | 见 §6-①，值得借鉴 |
 | Retry-After | 读 `Retry-After`/`retry-after-ms`，60s 上限 | 有完整解析代码（`pkg/utils/http_retry.go`）但 **LLM 链未接入**（死代码） | 见 §6-① |
 | steering | 双队列，默认 one-at-a-time | 单队列全量注入 | 见 §6-②，可选 |
-| 迭代上限 | 无内置（`shouldStopAfterTurn` 钩子） | `MaxToolIterations` + 低收益循环检测 | **picoclaw 更优**（无人值守渠道需要硬上限），不搬 |
+| 迭代上限 | 无内置（`shouldStopAfterTurn` 钩子） | `MaxToolIterations` + 低收益循环检测 | **limulus 更优**（无人值守渠道需要硬上限），不搬 |
 | session 层整体重试 | `_prepareRetry` 指数退避续跑 | 无（链+预算粒度更细） | 不搬；与 fork 的 /new、/switch 非阻塞语义测试耦合小但收益低 |
 
 ## 6. 后续工作

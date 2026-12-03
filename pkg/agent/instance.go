@@ -10,17 +10,17 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/isolation"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/media"
-	"github.com/sipeed/picoclaw/pkg/memory"
-	"github.com/sipeed/picoclaw/pkg/providers"
-	"github.com/sipeed/picoclaw/pkg/routing"
-	"github.com/sipeed/picoclaw/pkg/session"
-	"github.com/sipeed/picoclaw/pkg/tools"
-	fstools "github.com/sipeed/picoclaw/pkg/tools/fs"
-	toolshared "github.com/sipeed/picoclaw/pkg/tools/shared"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/isolation"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/media"
+	"github.com/dddpeter/limulus/pkg/memory"
+	"github.com/dddpeter/limulus/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/routing"
+	"github.com/dddpeter/limulus/pkg/session"
+	"github.com/dddpeter/limulus/pkg/tools"
+	fstools "github.com/dddpeter/limulus/pkg/tools/fs"
+	toolshared "github.com/dddpeter/limulus/pkg/tools/shared"
 )
 
 // AgentInstance represents a fully configured agent with its own workspace,
@@ -823,7 +823,7 @@ func resolveAgentWorkspace(agentCfg *config.AgentConfig, defaults *config.AgentD
 	if agentCfg != nil && strings.TrimSpace(agentCfg.Workspace) != "" {
 		return expandHome(strings.TrimSpace(agentCfg.Workspace))
 	}
-	// Use the configured default workspace (respects PICOCLAW_HOME)
+	// Use the configured default workspace (respects LIMULUS_HOME)
 	if agentCfg == nil || agentCfg.Default || agentCfg.ID == "" ||
 		routing.NormalizeAgentID(agentCfg.ID) == "main" {
 		return expandHome(defaults.Workspace)
@@ -923,7 +923,7 @@ func buildAllowReadPatterns(cfg *config.Config) []*regexp.Regexp {
 }
 
 // appendSkillRootReadPatterns allows read access to skill roots outside the
-// workspace (~/.picoclaw/skills, ~/.agents/skills, the builtin dir). The
+// workspace (~/.limulus/skills, ~/.agents/skills, the builtin dir). The
 // skill catalog hands the model those SKILL.md paths and tells it to
 // read_file them; under restrict_to_workspace they would otherwise be
 // refused. Roots inside the workspace need no entry.

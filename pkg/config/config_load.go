@@ -12,9 +12,9 @@ import (
 
 	"github.com/caarlos0/env/v11"
 
-	"github.com/sipeed/picoclaw/pkg"
-	"github.com/sipeed/picoclaw/pkg/fileutil"
-	"github.com/sipeed/picoclaw/pkg/logger"
+	"github.com/dddpeter/limulus/pkg"
+	"github.com/dddpeter/limulus/pkg/fileutil"
+	"github.com/dddpeter/limulus/pkg/logger"
 )
 
 // LoadConfig is the default load path for gateway startup and CLI commands.

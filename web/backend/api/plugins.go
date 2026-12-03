@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/agentplugins"
+	"github.com/dddpeter/limulus/pkg/agentplugins"
 )
 
 // pluginDTO is one plugin row for the /plugins dashboard page: a merge of
@@ -341,7 +341,7 @@ func (h *Handler) handleValidatePlugin(w http.ResponseWriter, r *http.Request) {
 		writeErrorf(w, "Path %q is not an accessible directory", req.Path)
 		return
 	}
-	dataDir := filepath.Join(os.TempDir(), "picoclaw-plugin-validate", "data")
+	dataDir := filepath.Join(os.TempDir(), "limulus-plugin-validate", "data")
 	p, err := agentplugins.LoadPlugin(req.Path, dataDir, true)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")

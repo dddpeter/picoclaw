@@ -29,7 +29,8 @@ func TestMessageStreamE2E(t *testing.T) {
 	}
 
 	req := httptest.NewRequest("POST", "/", strings.NewReader(
-		`{"jsonrpc":"2.0","id":11,"method":"message/stream","params":{"message":{"role":"user","parts":[{"kind":"text","text":"流式问题"}],"messageId":"m-s"}}}`))
+		`{"jsonrpc":"2.0","id":11,"method":"message/stream","params":{"message":{"role":"user","parts":[{"kind":"text","text":"流式问题"}],"messageId":"m-s"}}}`,
+	))
 	req.RemoteAddr = "127.0.0.1:54321"
 	rec := httptest.NewRecorder()
 

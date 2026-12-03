@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 // TestGetStreamer_EmptyFinalizeStillArmsSuppressionMarker pins the 2026-10-05

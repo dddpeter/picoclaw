@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/evolution"
+	"github.com/dddpeter/limulus/pkg/evolution"
 )
 
 func TestStore_AppendLearningRecordsPersistsCaseAndRule(t *testing.T) {

@@ -1,7 +1,7 @@
-; Inno Setup script for the Limulus (PicoClaw fork) Windows installer.
+; Inno Setup script for the Limulus (Limulus fork) Windows installer.
 ;
-; Build (from repo root, after building build\picoclaw.exe and
-; build\picoclaw-launcher.exe):
+; Build (from repo root, after building build\limulus.exe and
+; build\limulus-launcher.exe):
 ;   iscc /DMyAppVersion=<git describe> scripts\setup.iss
 ;
 ; Output: build\LimulusSetup-<version>.exe
@@ -13,8 +13,8 @@
 
 #define MyAppName "Limulus Launcher"
 #define MyAppPublisher "Limulus"
-#define MyAppURL "https://github.com/sipeed/picoclaw"
-#define MyAppExeName "picoclaw-launcher.exe"
+#define MyAppURL "https://github.com/dddpeter/limulus"
+#define MyAppExeName "limulus-launcher.exe"
 
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
@@ -70,27 +70,27 @@ Name: "zhcn"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
 ; Strings referenced from [Code] via CustomMessage(); en.* doubles as the
 ; fallback wording, zhcn.* is the Simplified Chinese override. %n = newline,
 ; %1/%2 are FmtMessage() substitution slots.
-en.RunningProcessesPrompt=Limulus is currently running (picoclaw.exe / picoclaw-launcher.exe).%nThese processes must be stopped to complete the upgrade.%n%nStop them now?
+en.RunningProcessesPrompt=Limulus is currently running (limulus.exe / limulus-launcher.exe).%nThese processes must be stopped to complete the upgrade.%n%nStop them now?
 en.RunningProcessesStopFailed=Could not fully stop the Limulus processes. Please close them manually, then click "Retry".
-en.RunningProcessesAborted=Limulus processes are still running, so Setup cannot continue. Please stop picoclaw.exe and picoclaw-launcher.exe manually and run Setup again.
+en.RunningProcessesAborted=Limulus processes are still running, so Setup cannot continue. Please stop limulus.exe and limulus-launcher.exe manually and run Setup again.
 en.UpgradeDetected=Detected installed version %1. This will upgrade to %2.
-zhcn.RunningProcessesPrompt=检测到 Limulus 正在运行（picoclaw.exe / picoclaw-launcher.exe），%n需要停止它们才能完成升级安装。%n%n是否现在停止这些进程？
+zhcn.RunningProcessesPrompt=检测到 Limulus 正在运行（limulus.exe / limulus-launcher.exe），%n需要停止它们才能完成升级安装。%n%n是否现在停止这些进程？
 zhcn.RunningProcessesStopFailed=未能完全停止 Limulus 进程，请手动关闭后点击"重试"。
-zhcn.RunningProcessesAborted=Limulus 进程仍在运行，无法继续安装。请手动停止 picoclaw.exe 和 picoclaw-launcher.exe 后重新运行安装程序。
+zhcn.RunningProcessesAborted=Limulus 进程仍在运行，无法继续安装。请手动停止 limulus.exe 和 limulus-launcher.exe 后重新运行安装程序。
 zhcn.UpgradeDetected=检测到已安装版本 %1，本次将升级到 %2。
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "..\build\picoclaw-launcher.exe"; DestDir: "{app}"; DestName: "{#MyAppExeName}"; Flags: ignoreversion
-Source: "..\build\picoclaw.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\build\limulus-launcher.exe"; DestDir: "{app}"; DestName: "{#MyAppExeName}"; Flags: ignoreversion
+Source: "..\build\limulus.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\web\backend\icon.ico"; DestDir: "{app}"; Flags: ignoreversion
 ; Reference copy of the default config, kept next to the binaries.
 Source: "..\config\config.example.json"; DestDir: "{app}"; DestName: "config.example.json"; Flags: ignoreversion
 ; Seed the user config on first install only: never overwrite an existing
 ; config (it may already hold real API keys) and never delete it on uninstall.
-Source: "..\config\config.example.json"; DestDir: "{%USERPROFILE}\.picoclaw"; DestName: "config.json"; Flags: onlyifdoesntexist uninsneveruninstall skipifsourcedoesntexist
+Source: "..\config\config.example.json"; DestDir: "{%USERPROFILE}\.limulus"; DestName: "config.json"; Flags: onlyifdoesntexist uninsneveruninstall skipifsourcedoesntexist
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
 [UninstallDelete]
@@ -110,7 +110,7 @@ const
   // Keep in sync with AppId in [Setup].
   PrevUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{C8A1B4E7-D5F9-4C2A-8A6E-5F4D3C2A1B0E}_is1';
 
-function PicoclawProcessRunning(const ExeName: string): Boolean;
+function LimulusProcessRunning(const ExeName: string): Boolean;
 var
   ResultCode: Integer;
 begin
@@ -120,17 +120,17 @@ begin
     '', SW_HIDE, ewWaitUntilTerminated, ResultCode) and (ResultCode = 0);
 end;
 
-function StopPicoclawProcesses(): Boolean;
+function StopLimulusProcesses(): Boolean;
 var
   ResultCode: Integer;
 begin
-  Exec(ExpandConstant('{cmd}'), '/C taskkill /IM picoclaw.exe /F > nul 2>&1',
+  Exec(ExpandConstant('{cmd}'), '/C taskkill /IM limulus.exe /F > nul 2>&1',
     '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  Exec(ExpandConstant('{cmd}'), '/C taskkill /IM picoclaw-launcher.exe /F > nul 2>&1',
+  Exec(ExpandConstant('{cmd}'), '/C taskkill /IM limulus-launcher.exe /F > nul 2>&1',
     '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Sleep(1500);
-  Result := (not PicoclawProcessRunning('picoclaw.exe')) and
-    (not PicoclawProcessRunning('picoclaw-launcher.exe'));
+  Result := (not LimulusProcessRunning('limulus.exe')) and
+    (not LimulusProcessRunning('limulus-launcher.exe'));
 end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
@@ -138,8 +138,8 @@ var
   Attempts: Integer;
 begin
   Result := '';
-  if (not PicoclawProcessRunning('picoclaw.exe')) and
-     (not PicoclawProcessRunning('picoclaw-launcher.exe')) then
+  if (not LimulusProcessRunning('limulus.exe')) and
+     (not LimulusProcessRunning('limulus-launcher.exe')) then
     exit;
 
   for Attempts := 1 to 3 do
@@ -147,7 +147,7 @@ begin
     if MsgBox(CustomMessage('RunningProcessesPrompt'),
         mbConfirmation, MB_YESNO) = IDYES then
     begin
-      if StopPicoclawProcesses() then
+      if StopLimulusProcesses() then
         exit;
       MsgBox(CustomMessage('RunningProcessesStopFailed'), mbError, MB_OK);
     end

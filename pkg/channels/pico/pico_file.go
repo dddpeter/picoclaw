@@ -11,12 +11,12 @@ import (
 	"sort"
 	"strings"
 
-	fstools "github.com/sipeed/picoclaw/pkg/tools/fs"
+	fstools "github.com/dddpeter/limulus/pkg/tools/fs"
 )
 
 // webFileKind buckets a file for frontend renderer dispatch (design §5.6).
 // The server is authoritative: the frontend pre-judges by extension but the
-// X-Picoclaw-File-Kind header decides.
+// X-Limulus-File-Kind header decides.
 type webFileKind string
 
 const (
@@ -161,8 +161,8 @@ func (c *PicoChannel) handleFileRead(w http.ResponseWriter, r *http.Request) {
 	}
 
 	name := filepath.Base(abs)
-	w.Header().Set("X-Picoclaw-File-Kind", string(kind))
-	w.Header().Set("X-Picoclaw-File-Name", url.PathEscape(name))
+	w.Header().Set("X-Limulus-File-Kind", string(kind))
+	w.Header().Set("X-Limulus-File-Name", url.PathEscape(name))
 	if kind == kindText && strings.HasPrefix(strings.ToLower(contentType), "text/") &&
 		!strings.Contains(strings.ToLower(contentType), "charset=") {
 		contentType = contentType + "; charset=utf-8"

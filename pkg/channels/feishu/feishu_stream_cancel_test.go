@@ -7,7 +7,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 // cancelAPIFake extends the degrade fake with a scriptable deleteMessage.

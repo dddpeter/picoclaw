@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	ppid "github.com/sipeed/picoclaw/pkg/pid"
+	"github.com/dddpeter/limulus/pkg/config"
+	ppid "github.com/dddpeter/limulus/pkg/pid"
 )
 
 // TestBindingSleeperHelperProcess blocks until killed. It gives tests a live

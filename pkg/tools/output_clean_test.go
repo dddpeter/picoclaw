@@ -101,7 +101,7 @@ func TestCleanCommandOutput_PreservesCRLFLineContent(t *testing.T) {
 
 // TestMaskAPIKeys pins the format-based credential mask (octop borrowing
 // §十一, pii.py formats): configured-secret filtering only knows values from
-// picoclaw's own config; keys pasted from elsewhere (cat .env, error logs)
+// limulus's own config; keys pasted from elsewhere (cat .env, error logs)
 // slip through unless the FORMAT itself is recognized.
 func TestMaskAPIKeys(t *testing.T) {
 	openai := "sk-4b829b7ba0aa40648d5318b0025f2abcdeadbeef"

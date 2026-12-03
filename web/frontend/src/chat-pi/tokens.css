@@ -1,7 +1,7 @@
 /*
  * tokens.css — LobeHub 对齐 token 层（REQ-012）。
- * 映射 @lobehub/ui 1.149.2 的语义 token 到 picoclaw 现有 shadcn 设计令牌，
- * 全部为静态 CSS 变量 + rgba(text, α) 推导，明暗切换复用 picoclaw 的
+ * 映射 @lobehub/ui 1.149.2 的语义 token 到 limulus 现有 shadcn 设计令牌，
+ * 全部为静态 CSS 变量 + rgba(text, α) 推导，明暗切换复用 limulus 的
  * .dark class（index.css @custom-variant dark），后端协议零改动。
  *
  * 作用域：.pi-chat（与 pi-chat.css 桥接区一致，不污染全局）。

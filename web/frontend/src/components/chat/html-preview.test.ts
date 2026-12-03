@@ -6,7 +6,7 @@ describe("isolateHtmlPreview", () => {
   it("injects the guard into an existing head", () => {
     const html = "<html><head><title>x</title></head><body>hi</body></html>"
     const out = isolateHtmlPreview(html)
-    expect(out).toContain("data-picoclaw-preview-guard")
+    expect(out).toContain("data-limulus-preview-guard")
     expect(out).toContain('<base href="about:srcdoc">')
     // The original markup is preserved.
     expect(out).toContain("<title>x</title>")
@@ -15,7 +15,7 @@ describe("isolateHtmlPreview", () => {
 
   it("creates a head when the document has none", () => {
     const out = isolateHtmlPreview("<html><body>hi</body></html>")
-    expect(out).toContain("data-picoclaw-preview-guard")
+    expect(out).toContain("data-limulus-preview-guard")
     expect(out).toContain("hi")
   })
 
@@ -30,7 +30,7 @@ describe("isolateHtmlPreview", () => {
     const twice = isolateHtmlPreview(once)
     expect(twice).toBe(once)
     // Only one guard marker.
-    expect(twice.split("data-picoclaw-preview-guard").length - 1).toBe(1)
+    expect(twice.split("data-limulus-preview-guard").length - 1).toBe(1)
   })
 
   it("neutralizes external relative URLs via the base tag", () => {

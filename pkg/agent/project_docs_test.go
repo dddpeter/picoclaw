@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 func newProjectDocsBuilder(t *testing.T, files map[string]string) (*ContextBuilder, string) {

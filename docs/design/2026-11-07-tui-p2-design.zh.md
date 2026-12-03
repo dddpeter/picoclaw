@@ -17,14 +17,14 @@ P1（2026-10-04）交付了可用的网关客户端聊天界面。本轮 P2 参�
 
 明确不做（及理由）见 §9。
 
-## 1. pi → picoclaw 特性映射与取舍
+## 1. pi → limulus 特性映射与取舍
 
 | pi 特性（代码锚点） | 取舍 | 说明 |
 |---|---|---|
-| slash 命令补全下拉 + fuzzy（`autocomplete.ts`、`fuzzy.ts`、editor SelectList） | **采纳** | picoclaw 有两层命令（`/` 服务端、`:` 本地），分别补全 |
+| slash 命令补全下拉 + fuzzy（`autocomplete.ts`、`fuzzy.ts`、editor SelectList） | **采纳** | limulus 有两层命令（`/` 服务端、`:` 本地），分别补全 |
 | session selector 浮层（`session-selector.ts`） | **采纳，替代侧栏** | 聊天主区在窄终端很宝贵；浮层 + fuzzy 搜索信息密度更高，pi 同款交互。原设计 §4.2 的常驻侧栏作废 |
 | model selector 浮层（`model-selector.ts`） | **简化采纳** | 客户端无模型目录 API；浮层只列 config 中 default agent 的 primary+fallbacks，选中合成 `/switch model to <id>` |
-| Ctrl+O 展开/折叠工具输出（`app.tools.expand`） | **采纳，换键位** | picoclaw 的 Ctrl+O 已是"思考折叠"（P1 文档化的键位，不回改）；工具输出展开用 **Ctrl+T**（pi 的 Ctrl+T 是 thinking 切换，语义族一致：T=Tool/Thinking 详展） |
+| Ctrl+O 展开/折叠工具输出（`app.tools.expand`） | **采纳，换键位** | limulus 的 Ctrl+O 已是"思考折叠"（P1 文档化的键位，不回改）；工具输出展开用 **Ctrl+T**（pi 的 Ctrl+T 是 thinking 切换，语义族一致：T=Tool/Thinking 详展） |
 | 复制最近回复 Ctrl+X（`app.message.copy`） | **采纳** | bubbletea v2 原生 `tea.SetClipboard`（OSC52），ssh/tmux 可用；另有 `:copy [n]` |
 | 输入历史 ↑/↓ 回溯（editor history） | **采纳（简化）** | 仅单行 composer 时劫持 ↑/↓；进程内存 ring，不落盘 |
 | 鼠标滚轮（TuiAltScreen + wheel-scroll.ts） | **采纳** | `View.MouseMode = MouseModeCellMotion`，bubbles viewport 已支持 wheel；帮助里注明 Shift+拖动选文本 |
@@ -186,7 +186,7 @@ pkg/picoclient/
   events.go        + Seq/TurnActive/Approval/Ask/Catchup 解码
   client.go        + lastSeq 游标与 ?last_seq=N dial、幂等丢弃
 
-cmd/picoclaw/internal/tui/
+cmd/limulus/internal/tui/
   fuzzy.go         新增：pi fuzzy.ts 移植（纯函数）
   complete.go      新增：/ 与 : 补全数据源、建议状态机（终端无关，可单测）
   overlay.go       新增：浮层通用件（边框盒、列表行渲染、滚动、在 View 上的叠绘）
@@ -217,7 +217,7 @@ go.mod             + charm.land/glamour/v2
 - **pkg/picoclient**：Decode 新字段（approval/ask/seq/turn.status/catchup/坏 payload 不 panic）；last_seq dial 参数断言（假服务端握手 URL）；幂等丢弃（旧 seq 帧不产生事件）。
 - **internal/tui 单测**（终端无关层）：fuzzy 权重语义（对齐 pi fuzzy 测试用例精神：连续>跳跃、词边界>中间）；补全状态机（触发/过滤/Tab/Enter/Esc/行首限制/子命令两级）；会话扫描（临时目录造 meta：渠道解析、picoID、排序、当前标记）；state 新行为（审批卡 v0/v1、回执封存与孤儿回执、turn.status 恢复/清除、catchup complete=false 提示 + 空闲重建、输入历史边界、:raw 缓存失效）；渲染缓存签名命中/失效。
 - **手测**：Windows Terminal / conhost / ssh+tmux；OSC52（WT/tmux 需 set-clipboard on）；鼠标滚轮 + Shift 选择；窄终端（60 列）浮层不溢出；长会话（500+ 条目）滚动流畅度；断线补发（杀网关进程重启，TUI 自动补帧或提示）。
-- 回归：`go build ./...`、`go test ./pkg/picoclient/... ./cmd/picoclaw/internal/tui/... ./pkg/channels/pico/...`（Windows 本机构建带 `-tags goolm`）。
+- 回归：`go build ./...`、`go test ./pkg/picoclient/... ./cmd/limulus/internal/tui/... ./pkg/channels/pico/...`（Windows 本机构建带 `-tags goolm`）。
 
 ## 11. 风险
 

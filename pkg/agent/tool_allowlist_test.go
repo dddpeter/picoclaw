@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	agenttools "github.com/sipeed/picoclaw/pkg/tools"
+	"github.com/dddpeter/limulus/pkg/config"
+	agenttools "github.com/dddpeter/limulus/pkg/tools"
 )
 
 type allowlistTestTool struct {

@@ -1,12 +1,12 @@
-# picoclaw 系统提示词增强提案（来源：68 厂商泄露库横向调研）
+# limulus 系统提示词增强提案（来源：68 厂商泄露库横向调研）
 
 > 提案人：爱老师（research）｜ 日期：2026-10-09 ｜ 状态：待虾仔评审
 > 素材来源：Omnls/system-prompts-and-models-of-ai-tools-chinese（x1xhlol 61K star 库的中文翻译项目，332 文件已本地核对）+ asgeirtj/system_prompts_leaks
-> 结论预览：picoclaw 的 5 层 PromptStack（kernel→turn + slot 优先级 + placement 校验）已是 gemini-cli「固件/策略二分法」的超集，**骨架不动**；本提案只补内容层缺口，8 项按 P0/P1/P2 分级。
+> 结论预览：limulus 的 5 层 PromptStack（kernel→turn + slot 优先级 + placement 校验）已是 gemini-cli「固件/策略二分法」的超集，**骨架不动**；本提案只补内容层缺口，8 项按 P0/P1/P2 分级。
 
 ## 一、现状盘点（2026-10-09 读码实测）
 
-| picoclaw 现有 | 对标 | 判断 |
+| limulus 现有 | 对标 | 判断 |
 |---|---|---|
 | 5 层栈 + PromptSlot 优先级 + registry placement 校验（pkg/agent/prompt.go） | gemini-cli firmware/strategy | ✅ 已领先，不动 |
 | kernel 规则「未指示内容→先实质解读再问意图」「context summary 仅作参考」（context.go:185-186） | Claude Code 事故驱动条款 | ✅ 已是事故驱动写法 |
@@ -71,7 +71,7 @@ I am Limulus: calm, helpful, and practical.
 ### P1-1 输出受众规则（来源：Claude Code）
 > 原文：「Command output is displayed to you, not reliably to the user」
 
-落点：kernel rules。picoclaw 走飞书卡片流时同样存在「工具输出≠用户所见」。
+落点：kernel rules。limulus 走飞书卡片流时同样存在「工具输出≠用户所见」。
 
 ```
 **Tool output ≠ user's view** - 命令与工具的执行结果是给你看的，用户不一定看得全。
@@ -96,7 +96,7 @@ I am Limulus: calm, helpful, and practical.
 ### P1-4 格式协议（来源：Cursor Chat Prompt）
 > 原文：反引号包裹文件/目录/函数/类名
 
-落点：kernel 的 output policy。picoclaw 飞书卡片渲染 markdown，同样受益。
+落点：kernel 的 output policy。limulus 飞书卡片渲染 markdown，同样受益。
 
 ```
 **Formatting** - 提及文件、目录、函数、类名时用反引号包裹；路径用行内代码格式。
@@ -108,7 +108,7 @@ I am Limulus: calm, helpful, and practical.
 
 Devin 的做法：planning/standard 是**协议级硬状态**——planning 模式下命令白名单物理收窄（只许读：打开文件/搜索/LSP），收齐信息后才允许发 `<suggest_plan/>` 切入 standard；提示词只负责解释当前状态。
 
-picoclaw 现状：plan mode 只是提示词约定，闸门与模式无联动。
+limulus 现状：plan mode 只是提示词约定，闸门与模式无联动。
 
 设计方向（不动手，先评审）：
 1. PromptBuildRequest 增加 `AgentMode` 字段（planning/standard）
@@ -123,8 +123,8 @@ picoclaw 现状：plan mode 只是提示词约定，闸门与模式无联动。
 | 儿童安全大段 | Claude | 场景不符，个人助手一行硬拒绝即可（现有安全策略已覆盖） |
 | end_conversation 工具 | Claude | N/A |
 | 政治 steel-man 框架 | Claude | 任务型 Agent 用不上 |
-| 防泄露替身文本 | 腾讯 CodeBuddy | picoclaw 是开源项目，提示词是公开资产，硬拒绝反而遮掩 |
-| Codex 极简化 | OpenAI Codex | 心法认同（可靠性写进代码），但 picoclaw 面向非开发者，保留提示词层引导 |
+| 防泄露替身文本 | 腾讯 CodeBuddy | limulus 是开源项目，提示词是公开资产，硬拒绝反而遮掩 |
+| Codex 极简化 | OpenAI Codex | 心法认同（可靠性写进代码），但 limulus 面向非开发者，保留提示词层引导 |
 
 ## 六、验收标准
 

@@ -3,7 +3,7 @@ package oauthprovider
 import (
 	"context"
 
-	"github.com/sipeed/picoclaw/pkg/providers/protocoltypes"
+	"github.com/dddpeter/limulus/pkg/providers/protocoltypes"
 )
 
 type (

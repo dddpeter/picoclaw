@@ -1,5 +1,5 @@
 // Package picoclient implements a Go client for the Pico Protocol WebSocket
-// surface served by the picoclaw gateway at /pico/ws. It is transport-only:
+// surface served by the limulus gateway at /pico/ws. It is transport-only:
 // Decode is stateless, Client handles dial/auth/reconnect, and turn/session
 // semantics stay with the caller (see docs/design/tui-client-design.zh.md).
 package picoclient
@@ -8,7 +8,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	pico "github.com/sipeed/picoclaw/pkg/channels/pico"
+	pico "github.com/dddpeter/limulus/pkg/channels/pico"
 )
 
 // Answer message kinds carried in payload["kind"]; empty means a plain answer

@@ -2,10 +2,10 @@
 
 # WeCom
 
-PicoClaw cung cấp WeCom dưới dạng một kênh duy nhất `channels.wecom`, được xây dựng trên API WebSocket chính thức của WeCom AI Bot.
+Limulus cung cấp WeCom dưới dạng một kênh duy nhất `channels.wecom`, được xây dựng trên API WebSocket chính thức của WeCom AI Bot.
 Điều này thay thế việc phân tách cũ `wecom`, `wecom_app` và `wecom_aibot` bằng một mô hình cấu hình thống nhất.
 
-> Không cần URL callback webhook công khai. PicoClaw thiết lập kết nối WebSocket đi ra tới WeCom.
+> Không cần URL callback webhook công khai. Limulus thiết lập kết nối WebSocket đi ra tới WeCom.
 
 ## Tính năng được hỗ trợ
 
@@ -33,7 +33,7 @@ Mở Web UI, điều hướng đến **Channels → WeCom** và nhấp vào nút
 Chạy:
 
 ```bash
-picoclaw auth wecom
+limulus auth wecom
 ```
 
 Lệnh thực hiện:
@@ -45,7 +45,7 @@ Lệnh thực hiện:
 Thời gian chờ mặc định là **5 phút**. Sử dụng `--timeout` để kéo dài:
 
 ```bash
-picoclaw auth wecom --timeout 10m
+limulus auth wecom --timeout 10m
 ```
 
 > ⚠️ Quét mã QR là chưa đủ — bạn cũng phải nhấn **Xác nhận** trong ứng dụng WeCom, nếu không lệnh sẽ hết thời gian chờ.
@@ -87,23 +87,23 @@ Nếu bạn đã có `bot_id` và `secret` từ nền tảng WeCom AI Bot, hãy 
 
 ### Biến môi trường
 
-Tất cả các trường có thể được ghi đè bằng biến môi trường với tiền tố `PICOCLAW_CHANNELS_WECOM_`:
+Tất cả các trường có thể được ghi đè bằng biến môi trường với tiền tố `LIMULUS_CHANNELS_WECOM_`:
 
 | Biến môi trường | Trường tương ứng |
 | ---------------- | ---------------- |
-| `PICOCLAW_CHANNELS_WECOM_ENABLED` | `enabled` |
-| `PICOCLAW_CHANNELS_WECOM_BOT_ID` | `bot_id` |
-| `PICOCLAW_CHANNELS_WECOM_SECRET` | `secret` |
-| `PICOCLAW_CHANNELS_WECOM_WEBSOCKET_URL` | `websocket_url` |
-| `PICOCLAW_CHANNELS_WECOM_SEND_THINKING_MESSAGE` | `send_thinking_message` |
-| `PICOCLAW_CHANNELS_WECOM_ALLOW_FROM` | `allow_from` |
-| `PICOCLAW_CHANNELS_WECOM_REASONING_CHANNEL_ID` | `reasoning_channel_id` |
+| `LIMULUS_CHANNELS_WECOM_ENABLED` | `enabled` |
+| `LIMULUS_CHANNELS_WECOM_BOT_ID` | `bot_id` |
+| `LIMULUS_CHANNELS_WECOM_SECRET` | `secret` |
+| `LIMULUS_CHANNELS_WECOM_WEBSOCKET_URL` | `websocket_url` |
+| `LIMULUS_CHANNELS_WECOM_SEND_THINKING_MESSAGE` | `send_thinking_message` |
+| `LIMULUS_CHANNELS_WECOM_ALLOW_FROM` | `allow_from` |
+| `LIMULUS_CHANNELS_WECOM_REASONING_CHANNEL_ID` | `reasoning_channel_id` |
 
 ---
 
 ## Hành vi khi chạy
 
-- PicoClaw duy trì một lượt WeCom đang hoạt động để phản hồi streaming có thể tiếp tục trên cùng một luồng khi có thể.
+- Limulus duy trì một lượt WeCom đang hoạt động để phản hồi streaming có thể tiếp tục trên cùng một luồng khi có thể.
 - Phản hồi streaming có thời lượng tối đa **5,5 phút** và khoảng cách gửi tối thiểu **500ms**.
 - Nếu streaming không còn khả dụng, phản hồi sẽ chuyển sang gửi push chủ động.
 - Các liên kết tuyến chat hết hạn sau **30 phút** không hoạt động.
@@ -131,12 +131,12 @@ Tất cả các trường có thể được ghi đè bằng biến môi trườ
 ### Liên kết QR hết thời gian chờ
 
 - Sau khi quét mã QR, bạn cũng phải **xác nhận đăng nhập trong ứng dụng WeCom**. Chỉ quét là chưa đủ.
-- Chạy lại với `--timeout` lớn hơn: `picoclaw auth wecom --timeout 10m`
+- Chạy lại với `--timeout` lớn hơn: `limulus auth wecom --timeout 10m`
 - Nếu mã QR trên terminal khó quét, hãy sử dụng **Liên kết mã QR** được in bên dưới để mở trong trình duyệt.
 
 ### Mã QR đã hết hạn
 
-- Mã QR có thời hạn hiệu lực giới hạn. Chạy lại `picoclaw auth wecom` để lấy mã mới.
+- Mã QR có thời hạn hiệu lực giới hạn. Chạy lại `limulus auth wecom` để lấy mã mới.
 
 ### Kết nối WebSocket thất bại
 

@@ -52,7 +52,10 @@ func (cs *cancelServer) post(t *testing.T, body string) *httptest.ResponseRecord
 func TestTasksCancelLifecycle(t *testing.T) {
 	cs := newCancelServer(t)
 	cancel := func(id string) string {
-		return cs.post(t, fmt.Sprintf(`{"jsonrpc":"2.0","id":1,"method":"tasks/cancel","params":{"id":%q}}`, id)).Body.String()
+		return cs.post(
+			t,
+			fmt.Sprintf(`{"jsonrpc":"2.0","id":1,"method":"tasks/cancel","params":{"id":%q}}`, id),
+		).Body.String()
 	}
 
 	if body := cancel("task-unknown"); !strings.Contains(body, "-32001") {

@@ -1,9 +1,9 @@
-# picoclaw 开箱即用改进 — 需求与可行性评估
+# limulus 开箱即用改进 — 需求与可行性评估
 
 - 日期：2026-09-09
 - 状态：**P0 已实施（09-09）：P0-4 并发默认 3 ✅ / P0-3 deny_profile 档位 ✅ / P0-2 doctor 命令 ✅ / P0-1 首启向导 ✅**
-- 项目：dddpeter/picoclaw fork（main @ 60e7a307，upstream bbf6893c）
-- 总纲：让 picoclaw 开箱即用，减少用户使用成本
+- 项目：dddpeter/limulus fork（main @ 60e7a307，upstream bbf6893c）
+- 总纲：让 limulus 开箱即用，减少用户使用成本
 - 文档位置：本项目 `docs/design/out-of-box-improvements.zh.md`（2026-09-09
   经 Peter 决定从 vault 迁入，需求文档随项目走）
 
@@ -11,9 +11,9 @@
 
 ## 1. 背景与问题
 
-新用户从「下载 picoclaw-launcher」到「第一次聊上天」之间存在体验断点：
+新用户从「下载 limulus-launcher」到「第一次聊上天」之间存在体验断点：
 
-1. **onboard 只生成骨架**：`picoclaw onboard` 生成 config.json 后，提示语是
+1. **onboard 只生成骨架**：`limulus onboard` 生成 config.json 后，提示语是
    「Add your API key to <config-path>」——要求用户手改 JSON。对非开发者
    用户这是最大流失点。
 2. **WebUI 有引导无代办**：tour（welcome→models→gateway→docs）只是指路
@@ -36,7 +36,7 @@
 | 首启检测 | launcher `EnsureOnboarded`（无 config 时自动跑 onboard） | ✅ 现成 |
 | Tour 引导 | `web/frontend/src/components/tour/`（4 步指路气泡） | ✅ 现成（仅指路） |
 | Fallback 链 | upstream `bbf6893c`「configurable default fallback chain」已合入 fork | ✅ 已可用 |
-| 更新器 | `picoclaw update` 命令（updater） | ✅ 现成 |
+| 更新器 | `limulus update` 命令（updater） | ✅ 现成 |
 | JSON 诊断 | `pkg/config/diagnostics.go`（解码错误行号/列号定位） | ✅ 现成（仅 config 解析层） |
 
 **缺的**：把上述能力串成「一条流水线」的 UI/CLI 编排层，以及跨子系统
@@ -59,7 +59,7 @@
 **风险**：key 输入安全（仅内存传递、不落日志）；已配置用户不应被骚扰
 （检测条件要精确：`所有模型 unconfigured` 才弹，可关闭）。
 
-### P0-2 `picoclaw doctor` 一键体检
+### P0-2 `limulus doctor` 一键体检
 
 **内容**：新 CLI 子命令，聚合输出：
 config.json 合法性（复用 diagnostics）→ 默认模型可达性（probe）→

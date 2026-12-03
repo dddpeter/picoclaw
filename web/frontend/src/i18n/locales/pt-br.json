@@ -622,7 +622,7 @@
         "genericField": "Usado para configurar {{field}}.",
         "broker": "Endereço do broker MQTT.",
         "mqttAgentId": "Identificador único desta instância, usado para montar o caminho do topic.",
-        "topicPrefix": "Prefixo do topic. O padrão é /picoclaw.",
+        "topicPrefix": "Prefixo do topic. O padrão é /limulus.",
         "mqttUsername": "Nome de usuário de autenticação do broker (opcional).",
         "mqttPassword": "Senha de autenticação do broker (opcional).",
         "mqttClientId": "ID do cliente MQTT. Deixe em branco para gerar automaticamente.",

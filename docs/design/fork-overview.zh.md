@@ -1,8 +1,10 @@
-# Fork 功能地图（dddpeter/picoclaw）
+# Fork 功能地图（dddpeter/limulus）
 
 > 本仓库 fork 自 [sipeed/picoclaw](https://github.com/sipeed/picoclaw)，在保留上游全部能力的基础上做了面向个人部署（飞书 IM + 中台网关模型 + systemd 用户服务）的定向增强。上游通过 `upstream` remote 跟踪，合并上游时本文档列出的文件是主要冲突面。
 >
 > 维护日期：2026-09-07（对应提交 `539c046f` 的 fork 状态；fork 领先上游 53 个自有提交、落后 0，上游 main 已停滞——合并方向为单往上 fork 里 merge 上游）
+>
+> **2026-12-03 项目更名**：仓库/模块/二进制/配置目录全面更名为 limulus（§31）。上游 sipeed/picoclaw 已完全停止维护，本仓库（dddpeter/limulus）为唯一开发主线，「同步上游注意事项」降级为历史参考。
 
 ## 功能块总览
 
@@ -31,7 +33,7 @@
 | 回合尾压缩异步化（A+C） | `<2026-09-19>` | `pkg/agent/compact_schedule.go`、`pkg/agent/pipeline_finalize.go`、`pkg/agent/pipeline_execute.go`、`pkg/seahorse/short_constants.go` | 本文 §14 |
 | LSP 诊断与源码修复 | `<2026-09-19>` | `pkg/lsp/`（client/pool/position/edits/fakeserver）、`pkg/tools/lsp*.go`、`pkg/config/lsp.go` | 本文 §15、`docs/design/lsp-support-design.zh.md` |
 | 飞书流式卡片 bug 修复五件套 | `<2026-10-04>` | `pkg/channels/feishu/`、`pkg/channels/interfaces.go`、`pkg/channels/manager.go`、`pkg/agent/progress_heartbeat.go`、`pkg/bus` | 本文 §18、`docs/design/2026-10-04-feishu-streaming-card-bug-review.zh.md` |
-| TUI 终端客户端（网关客户端型） | `<2026-10-04>` | `pkg/picoclient/`、`cmd/picoclaw/internal/tui/`、`cmd/picoclaw/main.go` | 本文 §19、`docs/design/tui-client-design.zh.md` |
+| TUI 终端客户端（网关客户端型） | `<2026-10-04>` | `pkg/picoclient/`、`cmd/limulus/internal/tui/`、`cmd/limulus/main.go` | 本文 §19、`docs/design/tui-client-design.zh.md` |
 | 工具调用学舌根治链 | `<2026-10-05>` | `pkg/agent/context_seahorse.go`、`pkg/agent/tool_parrot_filter.go`、`pkg/agent/pipeline_llm.go`、`pkg/seahorse/marker_sanitize.go` | 本文 §21 |
 | 品牌层重设计（Limulus · 鲎） | `<2026-10-05>` | `pkg/env.go`、`web/frontend/public/`、`web/backend/icon.*`、`scripts/gen_brand_icons.ps1`、`assets/brand/` | 本文 §22 |
 | agentscope-go 借鉴四件套 | `<2026-10-05>` | `pkg/agent/approval_hook.go`、`pkg/agent/compact_context_tool.go`、`pkg/tools/output_budget.go`、`pkg/agent/agent_media.go`、`pkg/config/config.go` | 本文 §23、`docs/design/agentscope-go-borrowing-analysis.zh.md` |
@@ -134,14 +136,14 @@
 
 `23b1275d` 增补两条 2026-09-07 实测得出的禁令，agent 与维护者都需遵守：
 
-- **禁止给 `picoclaw.service` 加任何 sandbox 指令**（RestrictAddressFamilies / ReadWritePaths / ProtectSystem 等）——user 服务里 systemd 会以受限上下文应用它们，setuid 提权被永久禁用，agent 的所有 `sudo` 会报 `sudo must be owned by uid 0 and have the setuid bit set`。unit 的 sandbox 段已全部移除，不要「加固」回去。
-- **`picoclaw cron add/remove`（CLI）只写 jobs.json，运行中的网关不感知**（启动时才读）——改完必须重启服务；另外 cron 表达式必须 5 字段，残缺表达式（如 `45 16`）会被静默接受但永不匹配。
+- **禁止给 `limulus.service` 加任何 sandbox 指令**（RestrictAddressFamilies / ReadWritePaths / ProtectSystem 等）——user 服务里 systemd 会以受限上下文应用它们，setuid 提权被永久禁用，agent 的所有 `sudo` 会报 `sudo must be owned by uid 0 and have the setuid bit set`。unit 的 sandbox 段已全部移除，不要「加固」回去。
+- **`limulus cron add/remove`（CLI）只写 jobs.json，运行中的网关不感知**（启动时才读）——改完必须重启服务；另外 cron 表达式必须 5 字段，残缺表达式（如 `45 16`）会被静默接受但永不匹配。
 
 ## 10. 技能目录扩展与项目文档注入
 
 面向"把 workspace 当项目根"的个人部署形态，三项自动上下文增强（2026-09-07）：
 
-- **技能根目录扩到五级**（`pkg/skills/loader.go`）：`<ws>/skills`（source=workspace）> `<ws>/.skills`（source=project，手工维护）> `~/.picoclaw/skills`（global）> `~/.agents/skills`（global，**跨工具约定目录**，跟随 `os.UserHomeDir` 而非 `PICOCLAW_HOME`）> 内置。`NewSkillsLoader` 签名不变（6 处调用方零改动），根目录派生收敛到 `skills.ResolveSkillRoots`；同名首见者胜。description 超 1024 字节截断而非丢弃技能（跨工具技能描述普遍很长）。identity 提示与提示缓存失效（`SkillRoots`）自动跟随。
+- **技能根目录扩到五级**（`pkg/skills/loader.go`）：`<ws>/skills`（source=workspace）> `<ws>/.skills`（source=project，手工维护）> `~/.limulus/skills`（global）> `~/.agents/skills`（global，**跨工具约定目录**，跟随 `os.UserHomeDir` 而非 `LIMULUS_HOME`）> 内置。`NewSkillsLoader` 签名不变（6 处调用方零改动），根目录派生收敛到 `skills.ResolveSkillRoots`；同名首见者胜。description 超 1024 字节截断而非丢弃技能（跨工具技能描述普遍很长）。identity 提示与提示缓存失效（`SkillRoots`）自动跟随。
 - **技能根目录只读放行**（`pkg/agent/instance.go` `appendSkillRootReadPatterns`）：restrict 模式下工作区外的技能根自动加入 allow-read 前缀模式（复用 media 临时目录的写法），模型能 `read_file` 目录给出的 `SKILL.md` 路径；只放开读。
 - **对齐 Agent Skills 规范/pi 的两点**（参考 earendil-works/pi `packages/coding-agent/src/core/skills.ts`）：① frontmatter `disable-model-invocation: true` 的技能照常加载（`/use` 显式调用可用）但不进模型可见目录（`BuildSkillsSummary` 与 allow-list 两条路径都过滤）；② 技能提示加一句"技能内相对路径按技能目录（SKILL.md 的父目录）解析为绝对路径"，解决 `references/` 子文件读不到的问题。
 - **项目文档注入**（`pkg/agent/project_docs.go`）：`agents.defaults.project_docs`（默认 `AGENTS.md/README.md/CLAUDE.md`，空数组关闭）列出的工作区根目录文档注入系统提示词——新槽位 `project_docs`（优先级 890，紧跟 workspace 900）、来源 `workspace.project_docs`。单文件 6000B / 整段 12000B 截断；只认裸文件名，bootstrap 文件（AGENT/SOUL/USER/IDENTITY.md）排除；**AGENT.md 缺失时 AGENTS.md 已是旧版 agent 定义，跳过防重复注入**；路径进 `sourcePaths()` 走 mtime 热失效。经 `NewContextBuilder(...).WithProjectDocs(...)` 接线。
@@ -253,10 +255,12 @@
 - **工具面**：`lsp_diagnostics`（扩展名路由、命令缺失静默跳过/显式指定报错、≤50 文件/调用、输出限 200 行）+ `lsp_fix`（codeAction→resolve→edits→预览/标准原子写回，多服务器匹配需显式指定）+ **编辑诊断注入**（edit_file/write_file/append_file 成功后追加 error 级 `<diagnostics>` 块，≤20 条、2s 上限、无 error 零追加——opencode 模式的编辑→诊断→修复闭环）。
 - **默认全开**（评审决策）：`tools.lsp.enabled`/`inject_on_edit` 均 nil=开；空环境退化为 no-op 工具。内置目录 8 项（gopls/ts-ls/pyright/ruff/rust-analyzer/clangd/jdtls/vue-ls），自定义按名 merge + disabled 关单项。
 - 文件内容**原样字节进出**（不走过 text_compat 解码/换行归一——服务器按原文计算位置，任何转换都会让 range 错位）；读路径复用 `ValidatePathWithAllowPaths`，写路径复用 `WriteFileTool`（校验+原子写+Windows 名规则）。
-- 测试锚点：`pkg/lsp` 的 `TestClientPull/PushDiagnostics`、`TestClientPushCleanFileWithGrace`、`TestPool*`（复用/并发去重/熔断/TTL）、`TestPositionToOffset*`（UTF-16 中文/代理对）、`TestApplyEdits*`（重叠/纯插入）；`pkg/tools` 的 `TestResolveLspServersMergeSemantics`、`TestSelectLspRoutesSkipsMissingCommands`、`TestLspDiagnosticsTool*`、`TestLspFixTool*`、`TestEditDiagnosticsInjection*`；fake server 在 `pkg/lsp/fakeserver`（可编程 helper 进程，PICOCLAW_FAKESERVER_* 环境变量契约）。
+- 测试锚点：`pkg/lsp` 的 `TestClientPull/PushDiagnostics`、`TestClientPushCleanFileWithGrace`、`TestPool*`（复用/并发去重/熔断/TTL）、`TestPositionToOffset*`（UTF-16 中文/代理对）、`TestApplyEdits*`（重叠/纯插入）；`pkg/tools` 的 `TestResolveLspServersMergeSemantics`、`TestSelectLspRoutesSkipsMissingCommands`、`TestLspDiagnosticsTool*`、`TestLspFixTool*`、`TestEditDiagnosticsInjection*`；fake server 在 `pkg/lsp/fakeserver`（可编程 helper 进程，LIMULUS_FAKESERVER_* 环境变量契约）。
 - P1 遗留：`/lsp` 命令（列配置服务器与 PATH 可用性）、per-server root 解析（NearestRoot，monorepo 场景）、P2 的 auto_install（仅 gopls go install，默认关）。
 
 ## 同步上游注意事项
+
+> **2026-12-03**：上游 sipeed/picoclaw 已完全停止维护，本仓库为唯一开发主线，本节降级为历史参考。若将来确需合并上游残留提交，合并后需将新进代码的 `sipeed/picoclaw` import 与 `PICOCLAW_*`/`picoclaw`/`.picoclaw` 标识按 §31 的映射规则重写（§22「仅品牌层」的范围约束同样已被 §31 取代）。
 
 > **大文件拆分（2026-11-25，§29）**：`pkg/config/config.go`、`pkg/tools/shell.go`、`pkg/channels/manager.go`、`pkg/tools/integration/web.go`、`pkg/channels/pico/pico.go` 已做同包纯移动拆分（零行为变化）。冲突定位时先查 §29 路径映射表——本文下方按旧文件名描述的 fork 特性，实际代码可能已在新文件中。
 
@@ -282,7 +286,7 @@
 - 配置模板兼容（2026-09-14）是 fork 对上游缺陷的修复：上游结构与模板均未改。同步上游时若 `config.example.json` 被上游改动，同步后必须保证 `TestExampleTemplateLoadsStrict` 仍过（模板不得引入结构体不认识的字段，`_comment` 除外）；`pkg/config/diagnostics.go` 的 `_comment` 白名单与四 provider 的 `LegacyAPIKey` 折叠保留 fork 语义，不要按上游"修"掉。
 - MiniMax 工具调用泄漏清洗（2026-09-24，§5）：`pkg/providers/openai_compat/minimax_clean.go` 全文件 + `provider.go` 的四处挂载（流式 onChunk 两处、流式最终 Content、非流式 Chat 出口）——上游若重构 `parseStreamResponse`/`Chat` 出口，同步时保留清洗语义；`TestSanitizeMinimaxToolLeak*`/`TestProviderChat*StripsMinimaxToolLeak` 钉住行为，不要按上游裸透传"修"掉。
 - 工具调用学舌根治链（2026-10-05，§21）：`pkg/agent/context_seahorse.go` 的 text part 存储与回放 Content 重建（存量会话首次 bootstrap 会触发一次 delta 重建，属预期自愈）、`pkg/seahorse/marker_sanitize.go` 三处挂载 + 摘要 prompt 禁令、`pkg/agent/turn_profile_policy.go` 工具规则追加句、`pkg/agent/pipeline_llm.go` 的 parrot 自动重试块、`pkg/agent/tool_parrot_filter.go` 显示过滤——均为 fork 行为，同步时保留；§21 测试锚点必须全过。
-- TUI 终端客户端（2026-10-04，§19）：`pkg/picoclient/` 全包、`cmd/picoclaw/internal/tui/` 全包、`cmd/picoclaw/main.go` 的 tui 子命令注册、go.mod 的 charm v2 依赖与 go 1.26.0 指令、`x/cellbuf` v0.0.15 升级——均为 fork 新增（上游无此功能，同步时整块保留）；`pkg/channels/pico` 服务端未动，上游若改其协议常量，`pkg/picoclient` 引用的导出常量随之更新即可。
+- TUI 终端客户端（2026-10-04，§19）：`pkg/picoclient/` 全包、`cmd/limulus/internal/tui/` 全包、`cmd/limulus/main.go` 的 tui 子命令注册、go.mod 的 charm v2 依赖与 go 1.26.0 指令、`x/cellbuf` v0.0.15 升级——均为 fork 新增（上游无此功能，同步时整块保留）；`pkg/channels/pico` 服务端未动，上游若改其协议常量，`pkg/picoclient` 引用的导出常量随之更新即可。
 - 全仓 bug 修复同步登记（2026-10-04，评审文档 `docs/design/2026-10-04-full-bug-review.zh.md`，提交 58a2244e），以下语义上游没有、同步时会被"修"掉，一律保留 fork 行为：
   - **T2 系统目录保护的路径别名规范化**：`pkg/tools/fs/system_paths.go` 的 `stripExtendedPathPrefix`（`\\?\`/`\\?\UNC\`/`\\.\UNC\` 大小写不敏感剥离）与 `normalizeLocalUNC`（指向本机的 UNC 管理共享 `\\localhost\C$\…`/`ADMIN$` 折回本地盘路径再比对，`isLocalServerName` 接受 localhost/127.0.0.1/::1/本机名及 FQDN 变体）。测试锚点：`TestSystemPathProtectionLocalUNCAliases`、`TestSystemPathPrefixCaseFolding`。
   - **T3 runSync 有界输出缓冲**：`pkg/tools/shell.go` 的 `cappedOutputBuffer`（head `limit/2` + tail 环 `limit/2` + 截断标记，`syncOutputRetainLimit=4MB`；标记报告真实丢失字节 = dropped − 环内驻留）。测试锚点：`TestCappedOutputBuffer_*`、`TestFormatBytes`。
@@ -303,7 +307,7 @@
 
 ## 16. Agent Plugins Spec 1.0 兼容客户端 + launcher 管理（2026-09-19）
 
-- 规范客户端核心（`pkg/agentplugins`，**只 import 标准库**——import 环硬约束）：manifest/mcp.json 封闭校验、§4.1 路径遏制（EvalSymlinks 最近存在祖先）、§7.1 平铺技能发现、§9.2 单遍占位符展开、三处 §7.2.1 MUST（`./` command 绝对解析、缺省 cwd=插件根、PLUGIN_DATA 启动前创建）、保留名守卫（插件名 `data`/`registry.json` 拒绝）。CLI：`picoclaw plugin install/remove/list/enable/disable/validate`。
+- 规范客户端核心（`pkg/agentplugins`，**只 import 标准库**——import 环硬约束）：manifest/mcp.json 封闭校验、§4.1 路径遏制（EvalSymlinks 最近存在祖先）、§7.1 平铺技能发现、§9.2 单遍占位符展开、三处 §7.2.1 MUST（`./` command 绝对解析、缺省 cwd=插件根、PLUGIN_DATA 启动前创建）、保留名守卫（插件名 `data`/`registry.json` 拒绝）。CLI：`limulus plugin install/remove/list/enable/disable/validate`。
 - gateway 桥接：`pkg/agent/agent_mcp.go` 的 `mergePluginServers`（**合并必须先于空判**，用户零 MCP 配置时插件 server 仍生效；用户同名键赢）、`pkg/mcp/manager.go` 的 `injectPluginEnv`（PLUGIN_ROOT/DATA 最后写并删大小写变体）+ `cmd.Dir`；技能侧 `pkg/skills.AppendPluginRoots`（gateway `context.go` 与 launcher `api/skills.go` 共用，plugin root 平铺发现委托 `agentplugins.DiscoverSkills` 单一实现）。
 - launcher 管理（`web/`）：`/api/plugins` 五端点（GET 列表=ScanPlugins+registry 合并视图 / install / validate / PUT enabled / DELETE，`{name}` 过 `ValidatePluginName`+保留名双守卫）、`/plugins` 页面（zh/en）、MCP 页只读 pluginServers 段、skills 页插件 badge（删除按钮 workspace-only 是既有语义，天然禁删）。
 - 同步上游注意：`ensureMCPInitialized` 空判用合并后配置（不要按上游"空配置即早退"修回去）；`MCPServerConfig.Dir/PluginRoot/PluginData` 为 fork 增量字段；`ScanPlugins`/`AppendPluginRootsFrom` 为 fork API。测试锚点：`TestPluginMCP_*`、`TestPluginEndToEnd*`、`TestScanPlugins`、`TestAppendPluginRoots`、`api/plugins_test.go` 全套。
@@ -355,10 +359,10 @@
 
 ## 19. TUI 终端客户端（网关客户端型，2026-10-04；P2 完善 2026-11-07）
 
-`picoclaw tui` 子命令：连接**运行中网关**的 `/pico/ws`（Pico Protocol），终端里的聊天界面。设计与实现对照：`docs/design/tui-client-design.zh.md`（协议映射/布局/指令集/分期）、P2 修订与新增能力见 `docs/design/2026-11-07-tui-p2-design.zh.md`（参考 pi 交互模式）。
+`limulus tui` 子命令：连接**运行中网关**的 `/pico/ws`（Pico Protocol），终端里的聊天界面。设计与实现对照：`docs/design/tui-client-design.zh.md`（协议映射/布局/指令集/分期）、P2 修订与新增能力见 `docs/design/2026-11-07-tui-p2-design.zh.md`（参考 pi 交互模式）。
 
 - **`pkg/picoclient`**（新包，可独立复用）：Pico Protocol WS 客户端——Bearer 鉴权、指数退避重连（1s→5s 封顶）、`SetSessionID` 换会话重拨、`Events()` 输出无状态解码事件（`Decode`：kind/tool_calls/attachments/context_usage/usage/error/approval/ask/turn.status/catchup/seq，坏 payload 永不 panic）。纯传输层，turn 语义全部留在网关。**断线补发（P2）**：per-session `lastSeq` 游标随重连握手 `?last_seq=N` 呈现，服务端重放缺口；旧 seq 帧幂等丢弃（双保险）。
-- **`cmd/picoclaw/internal/tui`**：bubbletea v2 应用。timeline（用户/thought 折叠块/工具行/工具反馈/答案打字机 dim 流式 + **终帧 glamour markdown**）、statusbar（连接态/session/模型/ctx 用量/生成中 spinner/只读态）、composer、progress_note 覆盖式状态行（不入时间线，防"假完成"）；快捷键 Enter/Esc(停止)/Ctrl+C(生成中先停回合，双击退出)/Ctrl+N(新会话)/Ctrl+O(思考折叠)/PgUp/PgDn/Ctrl/L；本地命令 `:help :q :stop :new :clear`，`/` 前缀直通服务端命令。会话 ID 持久化在 `~/.picoclaw/tui_session`（0600，只存 ID 不存 token），`--new`/`--session`/`--gateway-url`/`--token` 可覆盖。
+- **`cmd/limulus/internal/tui`**：bubbletea v2 应用。timeline（用户/thought 折叠块/工具行/工具反馈/答案打字机 dim 流式 + **终帧 glamour markdown**）、statusbar（连接态/session/模型/ctx 用量/生成中 spinner/只读态）、composer、progress_note 覆盖式状态行（不入时间线，防"假完成"）；快捷键 Enter/Esc(停止)/Ctrl+C(生成中先停回合，双击退出)/Ctrl+N(新会话)/Ctrl+O(思考折叠)/PgUp/PgDn/Ctrl/L；本地命令 `:help :q :stop :new :clear`，`/` 前缀直通服务端命令。会话 ID 持久化在 `~/.limulus/tui_session`（0600，只存 ID 不存 token），`--new`/`--session`/`--gateway-url`/`--token` 可覆盖。
 - **P2 新增（2026-11-07，参考 pi 交互）**：① `/` 与 `:` 命令 fuzzy 补全浮层（fuzzy.ts 移植 + `commands.BuiltinDefinitions` 数据源，含子命令两级）；② 会话选择浮层（Ctrl+S，sessions 目录全量扫描 + 渠道徽标 + 只读非 pico 会话；同 id 重拨靠 last_seq 重建漏帧）；③ 帮助浮层（?/:help：快捷键 + `:` 命令 + `/` 服务端命令总表）与用量浮层（:usage）；④ 模型浮层（:model 无参，清单取 config agents 模型并集，选中合成 `/switch model to`）；⑤ 复制（Ctrl+X/:copy [n]，`tea.SetClipboard` OSC52）；⑥ 工具输出展开（Ctrl+T，diff 行着色）；⑦ ↑/↓ 输入回溯（单行时）；⑧ 鼠标滚轮（MouseModeCellMotion，Shift+拖选文本）；⑨ 审批卡/问询卡渲染（v1 payload + v0 文本兜底 + 回执封存，文案对齐 approval_hook/ask_user 锁定契约）；⑩ Item 级渲染缓存（长会话不再每帧全量重渲）。`:` 命令集终版：help/quit/stop/new/clear/ls/model/status/context/title/reload/usage/copy/raw。
 - **P3 新增（2026-11-07 晚，docs/design/2026-11-07-tui-p3-design.zh.md）**：①问询答题浮层——ask 卡到达自动弹出（无其他浮层时），步进式状态机移植 web ask-flow.ts（单选即选即进/多选 toggle+确认行/其他…自由文本/无选项题直接输入/回顾回改/未答禁提交），字母 A–F 快选，「你决定」发与 web zh.json 锁定一致的委托文案；Esc 最小化、`:ask` 重开；回答按协议拼装（多题每题一行、内嵌换行压平、单题原文）。②外部编辑器 `Ctrl+G`：$EDITOR→$VISUAL→notepad|vi，Windows 经 cmd /c（.cmd shim），存盘退出回填 composer（去 BOM/尾换行，不自动发送）。③bell：typing.stop 且终端失焦（tea.Blur/FocusMsg 跟踪，未知=响）或审批/问询卡到达时写 `\a`。④图片粘贴 `Ctrl+V`：Windows PowerShell GetImage→临时 PNG；macOS osascript «class PNGf» hex；Linux wl-paste/xclip 按型探测；>20MB 客户端拦（服务端 DefaultMaxMediaSize）；dataURL 走 message.send media；本地回显用户块 📎。
 - **P4 布局一致性（2026-11-07 深夜，docs/design/2026-11-07-tui-p4-pi-layout-design.zh.md）**：**默认主屏滚动模式**（pi TuiMainScreen 同款）——View 只含活区（未提交尾部 + editor + pi 式两行 footer），终态 item 经 `tea.Println` 提交泵沉淀进终端 scrollback（`State.CommitIndex` 边界；流式项不提交不阻挡；turn 结束/活区溢出触发），切会话/:clear/历史重建走 `tea.Sequence(ClearScreen, 头部, commitAll)`；`--fullscreen` 保留 P1–P3 的 alt-screen 路径（viewport 滚动/鼠标）。布局对齐 pi：顶部 statusbar 删除（信息并入 footer L1=网关·标题·连接态 dim、L2=↑↓·ctx%+右对齐 model/spinner）、启动头一次性打印（brand+版本+一行提示）、thinking 折叠标签改「Thinking…」。键位对齐 pi：**Ctrl+O↔Ctrl+T 对调**（O=工具输出、T=thinking）；**Ctrl+C 改为清空输入框/双击退出**（不再停止回合——停止只走 Esc）；新增 Ctrl+D 空输入退出；主屏下 PgUp/PgDn/滚轮归终端原生。已提交行不可变（pi 同款约束，帮助注明）。
@@ -390,16 +394,16 @@
 - **显示防线（前批，96d97a3e + 1aae0f92）**：`stripToolCallParrot` 剥离显示文本中的标记行（围栏豁免、会话历史存原文）；纯学舌响应整条不外发，seal 显示 `parrotOnlyAnswerNote` 拦截说明；截断答案自动续写（`answer_continuation_limit`，nil=3）。
 - 测试锚点：`TestProviderToSeahorseMessage_TextPart`、`TestSeahorseToProviderMessages_ReplayContentClean`（六子用例含存量行/新建行/user 引用/tool 输出）、`TestParrotOnlyAnswerAutoRetry`、seahorse 侧 `TestSanitizeToolMarkers*`、`TestFormatMessagesForSummary_SanitizesMarkers`、`TestTruncateSummary_SanitizesMarkers`、`TestFormatSummaryXML_SanitizesMarkers`、`TestSummaryPromptsForbidMarkers`；显示层锚点在 `parrot_outbound_test.go`。
 - 上游同步注意：回放 Content 从 text part 重建是 fork 语义（上游/旧行为是 content 列原样透传），同步 seahorse 存取改动时保留；`sanitizeToolMarkers` 的三处挂载与 prompt 禁令同理；`toolUseSystemPromptRule` 的追加句与 parrot 重试块（`pipeline_llm.go` 直答路径、在截断续写判定之前）不要按上游"修"掉。
-- 品牌层重设计（2026-10-05，§22）：产品显示名与图标改为 Limulus/鲎，但 binary 名 `picoclaw`、go module、`~/.picoclaw`、systemd 链路**全部不变**；上游同步时品牌字符串分散在 `pkg/env.go`、`cmd/picoclaw/`（main/cliui/version/tui）、`web/backend/`（main/i18n/winres）、`web/frontend/`（index.html/public 资产/locale）——冲突时以 fork 品牌为准重放；图标二进制资产冲突直接跑 `scripts/gen_brand_icons.ps1` 重生成（勿手改二进制）。
+- 品牌层重设计（2026-10-05，§22）：产品显示名与图标改为 Limulus/鲎，但 binary 名 `limulus`、go module、`~/.limulus`、systemd 链路**全部不变**；上游同步时品牌字符串分散在 `pkg/env.go`、`cmd/limulus/`（main/cliui/version/tui）、`web/backend/`（main/i18n/winres）、`web/frontend/`（index.html/public 资产/locale）——冲突时以 fork 品牌为准重放；图标二进制资产冲突直接跑 `scripts/gen_brand_icons.ps1` 重生成（勿手改二进制）。
 
 ## 22. 品牌层重设计：Limulus · 鲎（2026-10-05）
 
-产品显示名从 PicoClaw 改为 **Limulus**（鲎，4.5 亿年活化石、蓝血、扛过五次大灭绝——7×24 daemon 的图腾；「鲎 hòu」谐音「后」），CLI Logo 从 🦞 改为「鲎」。**仅品牌层**：binary 名 `picoclaw`、go module 路径、`~/.picoclaw` 配置目录、systemd 链路全部不变（改名越深 upstream merge 冲突越大，用户确认此范围）。
+产品显示名从 PicoClaw 改为 **Limulus**（鲎，4.5 亿年活化石、蓝血、扛过五次大灭绝——7×24 daemon 的图腾；「鲎 hòu」谐音「后」），CLI Logo 从 🦞 改为「鲎」。**仅品牌层**（历史决策；2026-12-03 起该范围已被 §31 全面更名取代）：binary 名 `picoclaw`、go module 路径、`~/.picoclaw` 配置目录、systemd 链路当时保持不变（改名越深 upstream merge 冲突越大，当时用户确认此范围）。
 
 - **视觉**：俯视鲎形几何剪影（穹顶头胸甲 + 铜橙复眼 + 负空间心区脊 + 腹甲侧刺 + 尾剑），鲎蓝渐变 `#38BDF8→#0C4A6E` 方圆底；≤20px 切简化版（穹顶+粗尾剑）。复眼用铜橙 #FB923C 是叙事彩蛋（鲎蓝血来自含铜血蓝蛋白）。
 - **资产生成**：`scripts/gen_brand_icons.ps1` 单一真源——几何定义在脚本顶部，同源写出 SVG 母版（`assets/brand/limulus.svg`/`limulus-mini.svg`）并 WPF 光栅化全部 PNG/ICO（含 favicon 全套、launcher 托盘/EXE 图标、`logo_with_text.png` 横版标），零外部依赖。改几何只需改脚本重跑。`favicon.svg` 由 90KB base64 位图包装换成 ~1KB 真矢量。
 - **触点清单**：`pkg/env.go`（Logo/AppName）；CLI banner（`main.go`/`cliui` status/onboard/version、`version/command.go`）；TUI 品牌（`tui/render.go`/`app.go`）；agent 身份（`context.go` 系统提示词头、`prompt.go` kernel 描述、`cmd_start.go` 问候、`workspace/` 的 AGENT/SOUL/SKILL 模板）；web 前端（`index.html` title、favicon 六件套、`site.webmanifest`、i18n locale、setup-wizard、roleAssistant）；launcher（`web/backend/main.go` appName、`i18n.go` 中英文案、`winres.json`、`setup.iss`、desktop 文件）。
-- **刻意保留**：命令名语义（`picoclaw doctor`/`picoclaw agent -m` 示例、topicPrefix 默认 `/picoclaw`、`~/.picoclaw/workspace` 路径）、`docs.picoclaw.io` 链接、web/README（上游文档）。
+- **刻意保留**：命令名语义（`limulus doctor`/`limulus agent -m` 示例、topicPrefix 默认 `/limulus`、`~/.limulus/workspace` 路径）、`docs.limulus.io` 链接、web/README（上游文档）。
 - **踩坑记录**：Windows PowerShell 5.1 跑 WPF 脚本三坑——①无 BOM 的 UTF-8 脚本被当 GBK 解析（中文注释炸解析器），必须 UTF-8 BOM；②函数 `return $byte[]` 会被管道枚举，调用方拿到逐元素 Object[]（须 `return , $arr` 包裹）；③`RenderTargetBitmap(px,px,96,96)` 对 512 单位画布是**裁剪**不是缩放——正确做法 dpi=96×px/512。ICO 验证读目录项时 dwBytesInRes 在 +8、dwImageOffset 在 +12，别读反。
 
 ## 23. agentscope-go 借鉴四件套（2026-10-05）
@@ -440,7 +444,7 @@
 
 附带小件：deny 集补 `dd of=<块设备>`（无 if= 前缀漏网；**设备清单与 `>` 重定向规则对齐**——`/dev/null`、`/dev/zero`、`/dev/random`、`/dev/stdout` 等良性字符设备放行，issue #964 同口径，引号变体拦、`of=$VAR` 变量间接不可挡已注记）与 `kill -9/-KILL/-s KILL ... -1|1|0`（含 `--` 与杀自身进程组 0；2026-10-17 评审收口升级为**目标侧**：枚举信号拼写下任意 `kill <flags> -1|-0|1|0` 首目标必拦，`kill -l`/`kill -0` 探测放行；另加**目标兜底**第三规则——参数枚举为“除 `-l`/`-0` 外任意 token”，危险目标作为独立 token 即拦（2026-10-23 三轮评审：收尾锚定改为任意位置，终结符类扩为空白/引号/括号/逗号/反引号，闭合 kill 5 -1 123（PID 1/进程组作后续操作数）、kill -s segv -1 789、bash -c 'kill 123 -1'、( kill 123 -1 )、kill 5 -1 # c、目标后换行等旁路；残余缺口：首操作数裸 PID（kill 1 123 与良性 kill -1 123 不可静态区分）、变量间接）；output_clean.go` 增 API key 格式掩码（sk-/AKIA/AIza/hf_，`cat .env` 场景的第三方 key 不再进模型上下文，never-worse 守门保持；**截断落盘的全文文件同样先掩码**——否则"Full output: <path>"指回明文；超时 partial output 走同一清理管线；`--json`/`tee` bypass 维持有意——但 2026-10-23 评审后掩码无条件执行：bypass 只豁免“整形”清洗（ANSI/进度行/长行压缩），cat .env # nofilter 类命令不再能把明文 key 送进上下文；sk- 模式补 \b 前置边界（--task-…/desk-… 误掩消除），格式库新增 ghp_/xoxb-；后台会话 read 出口（executeRead）纳入同一管线）。。
 
-审计结论（§八/§九，只读）：终结 assistant 消息已是先落盘后投递（Save 失败取消投递）；工具结果/流式增量为转发在前集中落盘——流式延迟换来的合理取舍，restart recovery 兜底可见性，不照搬 Octop 逐条提交。picoclaw 无 Overwrite 型重放源，consume-once 守卫（takeToolFeedbackMessage 族）已覆盖等价风险，无需 saw_tool_call 对。
+审计结论（§八/§九，只读）：终结 assistant 消息已是先落盘后投递（Save 失败取消投递）；工具结果/流式增量为转发在前集中落盘——流式延迟换来的合理取舍，restart recovery 兜底可见性，不照搬 Octop 逐条提交。limulus 无 Overwrite 型重放源，consume-once 守卫（takeToolFeedbackMessage 族）已覆盖等价风险，无需 saw_tool_call 对。
 
 上游同步注意：`estimator.go` 全文件、`approval_hook.go` 的 parseApprovalReply 结构体签名与 allow_all 层、`shell_guard.go`（原 shell.go，§29 拆分）defaultDenyPatterns 尾部新增规则、`output_clean.go` 的 MaskAPIKeys、`agent.go` busy 分支的 compact/ask 拦截顺序（审批 > stop > compact > ask > steering）、`tool_defer.go` 的 appendMetaToolDefs 幂等注入（BeforeLLM echo 路径两处调用）、`manual_compact.go` 的 worker/pump 双模式空闲判定与回合尾等待、`seahorse` CompactInput.KeepTail 与 compactLeaf 签名——均为 fork 行为，同步时保留。
 
@@ -462,7 +466,7 @@
 
 ## 27. Trae 借鉴：seq 补发 + 入站幂等 + 工作区快照（2026-11-07/08）
 
-来源：trae borrowing 增量清单（PICOCLAW_MORE.md，第二轮目录级证据）。三项互相独立：
+来源：trae borrowing 增量清单（LIMULUS_MORE.md，第二轮目录级证据）。三项互相独立：
 
 - **§一 出站 seq + 断线补发**（`89e563aa`）：`pkg/channels/pico/seq.go`——session 广播帧单调 seq + 512 环缓冲，重连 `?last_seq=N` 精确重放，缺口如实报 `stream.catchup{complete:false}`；连续同 message_id 的 update 合并入环。
 - **§2.2 入站幂等**（`164ce3f7`）：`idempotency.go`——复用帧 ID 作幂等键（客户端本就逐发 UUID，零 wire 变更）；重复 `(sessionID, ID)` 回 `message.ack`（seq-less）不再起第二个 turn；投递失败回滚窗口记录；窗口 512/会话、LRU 256 会话，重启清空为文档化降级。
@@ -524,3 +528,14 @@ gateway 可选暴露标准 A2A v1.0 JSON-RPC 端点（agent card 发现 + messag
 上游同步注意：`pkg/a2a/` 全包（card_file.go 为 fork 增量）、`pkg/gateway/gateway.go` 的 A2A 注册块 + `setupAndStartServices` 的 configPath 参数、`pkg/bus/bus.go` 的 streamMu（atomic.Value → RWMutex，因 delegate 可运行期替换类型，atomic.Value 换具体类型会 panic）、`pkg/channels/manager_http.go` 的 `RegisterHandler`、`pkg/channels/interfaces.go` 的 `TurnEndCapable`、`pkg/agent/agent.go` 的 `InvokeTurnEnd` defer、`pkg/agent/pipeline_streaming.go` 的 a2a 渠道流式硬编码（enabled/Throttle 1s/MinGrowth 1）、`pkg/config/gateway.go` 的 `GatewayA2AConfig`——均为 fork 行为，同步时保留。**不要修**：tasks/get 对未知 id 回 `-32002`（=TaskNotCancelable 码复用，bridge watcher 按文本匹配 -32002，"修正"为规范的 -32001 会掐断桥）；终态帧的 `"state":"completed"` 字符串匹配（JSON 转义保证答案文本不可能伪造该序列）。锚点测试：`TestGatewayA2ADefaultsOff`/`TestAuthRequired`/`TestMessageStreamE2E`/`TestTasksCancelLifecycle`/`TestEnsureCardFileGeneratesOnce`/`TestReloadableCardHotReload`。
 
 **message/stream 生命周期（2026-11-28 评审修复批，与 card 文件化同批）**：harvester goroutine 是 ask 结果的**唯一**收割者（tracker Complete/Fail、幂等 settle、gate 释放、runCancels 回收）——SSE handler 断连/写失败早退不影响分离投递（客户端走掉后 tasks/get 仍拿到答案）。同批：①gate 持有期从 handler 改为 **turn 生命周期**（断连后分离 turn 未完时，同 context 新流排队而非并发第二 turn）；②`message/stream` 接入 messageId 幂等（`beginSingleFlightCtx` ctx 有界等待；leader 跑 turn、follower 等待后回放终态；成功答案入缓存 24h，失败不缓存重试重跑——与 message/send 同契约）；③`UnregisterIf`（晚返回的 handler 只删自己的注册，防误删后继 stream）；④`ChainedStreamDelegate` 补 `NotifySteering` 转发（bus 对顶层 delegate 断言，链不转发 = A2A 启用时全渠道 steering 确认静默失效）；⑤终态帧匹配补 `"state":"failed"`（harvester 现在也可能在 handler 存活时推 failed 帧）。锚点：`TestMessageStreamDetachedDelivery`/`TestMessageStreamIdempotentRetry`/`TestMessageStreamGateHeldUntilTurnEnd`/`TestChainedStreamDelegateNotifySteering`。**不要**把收割逻辑挪回 handler select 循环（那就是 P1 复发），**不要**把 gate 释放改回 handler return（并发第二 turn 复发），同 messageId 的双流测试期望是"第二条回放"而非"两条都跑"。
+
+## 31. 项目全面更名 picoclaw → limulus（2026-12-03）
+
+上游 sipeed/picoclaw 完全停止维护，fork 转正为唯一开发主线，用户决定做**彻底更名**（取代 §22 当年「仅品牌层」的范围决策）。改名原则：项目自称一律 limulus；指向上游仓库的事实性引用（fork 声明、上游 issue 链接、LICENSE 版权行）保留 `sipeed/picoclaw` 原名。
+
+- **代码身份**：go module `github.com/sipeed/picoclaw` → `github.com/dddpeter/limulus`（import 1649 处）；`cmd/picoclaw` → `cmd/limulus`；CLI banner 重绘为 ANSI Shadow "LIMULUS"（LIMU 蓝 + LUS 红，同原 PICO/CLAW 双色结构）；`pkg/env.go` 的 `DefaultPicoClawHome`→`DefaultLimulusHome`（值 `.limulus`）；自动更新器生产 owner `sipeed`→`dddpeter`（updater.go）。
+- **env 键**：`PICOCLAW_HOME/CONFIG/BUILTIN_SKILLS/BINARY/GATEWAY_HOST/KEY_PASSPHRASE/SSH_KEY_PATH/CHANNELS_*` 全部换 `LIMULUS_` 前缀（envkeys.go + credential.go + struct tag env:"…"）。**硬切**：unit/crontab/脚本里的旧键名不会兜底，漏改即静默回退默认值。
+- **配置目录**：`~/.picoclaw` → `~/.limulus`（部署机一次性 `mv`，launcher-auth.db/launcher-config.json/config.json/workspace 随目录整体迁移；config.json 内的绝对路径同步改写）。
+- **刻意不改**：① 渠道类型键 `"pico"` 与 web↔gateway 的 Pico Protocol、`pkg/channels/pico` 包名（存量配置在用、wire 协议名，go 内 1000+ 处，改了收益为零）；② LICENSE 上游版权行 "PicoClaw contributors"；③ fork-overview/CHANGELOG 中指向上游的历史叙述。
+- **部署链路**：二进制 `/usr/bin/limulus` + `/usr/bin/limulus-launcher`，unit `limulus-launcher.service`，crontab 日志轮转路径同步。旧 `~/.local/bin/picoclaw-nr-gateway` 已是死链路，直接移除。
+- 文档层：README/CHANGELOG/ROADMAP/CONTRIBUTING 及 219 个文档文件的本项目自称全部改名；上游事实引用（ROADMAP 的 `sipeed/picoclaw/issues/*` 链接、README fork 声明）保留原名。

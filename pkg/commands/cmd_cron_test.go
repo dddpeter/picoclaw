@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/cron"
+	"github.com/dddpeter/limulus/pkg/cron"
 )
 
 // --- /learn prompt builder ---

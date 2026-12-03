@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	anthropicprovider "github.com/sipeed/picoclaw/pkg/providers/anthropic"
+	anthropicprovider "github.com/dddpeter/limulus/pkg/providers/anthropic"
 )
 
 func TestClaudeProvider_ChatRoundTrip(t *testing.T) {

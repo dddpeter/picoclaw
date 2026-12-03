@@ -620,7 +620,7 @@
         "genericField": "Slouží ke konfiguraci {{field}}.",
         "broker": "Adresa MQTT brokeru.",
         "mqttAgentId": "Jedinečný identifikátor této instance, používá se k sestavení cesty tématu.",
-        "topicPrefix": "Prefix tématu. Výchozí hodnota je /picoclaw.",
+        "topicPrefix": "Prefix tématu. Výchozí hodnota je /limulus.",
         "mqttUsername": "Uživatelské jméno pro ověření u brokeru (volitelné).",
         "mqttPassword": "Heslo pro ověření u brokeru (volitelné).",
         "mqttClientId": "ID MQTT klienta. Ponechte prázdné pro automatické generování.",

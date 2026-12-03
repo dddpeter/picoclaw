@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/providers"
 )
 
 // 迭代边界压缩（fork, 2026-10-05，借鉴 pi 的 prepareNextTurn 阈值压缩）。
@@ -172,7 +172,7 @@ func compactReasonFor(forced bool) ContextCompressReason {
 // 上下文快满时自动压缩输出空间，避免「塞满窗口 → 无空间生成 → 网关
 // 静默返回空响应/length 截断」。钳制只影响本次请求的 max_tokens 选项，
 // 不改动 ts.agent.MaxTokens（门控与其他消费方语义不变）。
-// 注意：钳制只能管住 picoclaw 自己请求的预算；服务端自设输出上限的聚合
+// 注意：钳制只能管住 limulus 自己请求的预算；服务端自设输出上限的聚合
 // 渠道（如 token-plan 套餐，实测无视 max_tokens=32768 在 ~512 处掐断）不
 // 受此影响——那种截断由直答自动续写机制兜底。
 func clampMaxTokensToContext(maxTokens, contextWindow, contextTokens int) int {

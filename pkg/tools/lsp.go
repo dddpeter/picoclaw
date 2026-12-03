@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/lsp"
-	fstools "github.com/sipeed/picoclaw/pkg/tools/fs"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/lsp"
+	fstools "github.com/dddpeter/limulus/pkg/tools/fs"
 )
 
 // LspServerError marks user-actionable LSP tool failures (bad server name,

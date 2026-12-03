@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/sipeed/picoclaw/pkg/fileutil"
+	"github.com/dddpeter/limulus/pkg/fileutil"
 )
 
 // Prompt templates are user-defined reusable prompts shown as suggestion cards

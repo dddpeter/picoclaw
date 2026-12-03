@@ -20,7 +20,7 @@ import { FileManagerPanel } from "./file-manager-panel"
 import { FilePreviewContent } from "./file-preview-content"
 import { filePreviewUrl } from "./file-preview-shared"
 
-const WIDTH_STORAGE_KEY = "picoclaw:file-preview:width"
+const WIDTH_STORAGE_KEY = "limulus:file-preview:width"
 const DEFAULT_WIDTH = 420
 const MIN_WIDTH = 320
 const MAX_WIDTH = 720

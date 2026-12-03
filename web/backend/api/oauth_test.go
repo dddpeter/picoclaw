@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/auth"
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/auth"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 func TestOAuthLoginRejectsUnsupportedMethod(t *testing.T) {
@@ -268,7 +268,7 @@ func setupOAuthTestEnv(t *testing.T) (string, func()) {
 	tmp := t.TempDir()
 	oldHome := os.Getenv("HOME")
 	oldUserProfile := os.Getenv("USERPROFILE")
-	oldPicoHome := os.Getenv("PICOCLAW_HOME")
+	oldPicoHome := os.Getenv("LIMULUS_HOME")
 
 	// os.UserHomeDir reads USERPROFILE on Windows; both must point at tmp or
 	// the skill loader's ~/.agents/skills root leaks the developer's skills.
@@ -278,8 +278,8 @@ func setupOAuthTestEnv(t *testing.T) (string, func()) {
 	if err := os.Setenv("USERPROFILE", tmp); err != nil {
 		t.Fatalf("set USERPROFILE: %v", err)
 	}
-	if err := os.Setenv("PICOCLAW_HOME", filepath.Join(tmp, ".picoclaw")); err != nil {
-		t.Fatalf("set PICOCLAW_HOME: %v", err)
+	if err := os.Setenv("LIMULUS_HOME", filepath.Join(tmp, ".limulus")); err != nil {
+		t.Fatalf("set LIMULUS_HOME: %v", err)
 	}
 
 	cfg := config.DefaultConfig()
@@ -299,9 +299,9 @@ func setupOAuthTestEnv(t *testing.T) (string, func()) {
 		_ = os.Setenv("HOME", oldHome)
 		_ = os.Setenv("USERPROFILE", oldUserProfile)
 		if oldPicoHome == "" {
-			_ = os.Unsetenv("PICOCLAW_HOME")
+			_ = os.Unsetenv("LIMULUS_HOME")
 		} else {
-			_ = os.Setenv("PICOCLAW_HOME", oldPicoHome)
+			_ = os.Setenv("LIMULUS_HOME", oldPicoHome)
 		}
 	}
 	return configPath, cleanup

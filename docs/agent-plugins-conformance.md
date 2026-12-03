@@ -13,7 +13,7 @@ Appendix A（规范本地副本 `workspace\aps_spec100.md` 末尾）逐项 → �
 | Ignore unimplemented `extensions`（§8.1） | `TestLoadManifest/full_valid`、`/extensions_array_warns_only` | PASS |
 | Reject paths resolving outside root（§4.1） | `paths_test.go::TestContains/*`、`loader_test.go::TestLoadPlugin/plugin_json_symlink_escape_rejected` | PASS |
 | Windows junction 逃逸遏制（§4.1 专项） | `paths_test.go::TestContains/junction_escape` | PASS |
-| Discover file-based extension dirs（§8.2） | PicoClaw 未实现任何扩展命名空间，忽略即符合 §8.1 | N/A |
+| Discover file-based extension dirs（§8.2） | Limulus 未实现任何扩展命名空间，忽略即符合 §8.1 | N/A |
 
 ## Component discovery
 

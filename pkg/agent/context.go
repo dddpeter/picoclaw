@@ -13,12 +13,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/providers"
-	"github.com/sipeed/picoclaw/pkg/skills"
-	"github.com/sipeed/picoclaw/pkg/tokenizer"
-	"github.com/sipeed/picoclaw/pkg/utils"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/skills"
+	"github.com/dddpeter/limulus/pkg/tokenizer"
+	"github.com/dddpeter/limulus/pkg/utils"
 )
 
 type ContextBuilder struct {
@@ -116,8 +116,8 @@ func NewContextBuilder(workspace string) *ContextBuilder {
 }
 
 // newDefaultSkillsLoader builds the agent's skill loader over the standard
-// roots: the workspace's skills/ and .skills/, ~/.picoclaw/skills, the
-// cross-tool ~/.agents/skills, the builtin dir (PICOCLAW_BUILTIN_SKILLS,
+// roots: the workspace's skills/ and .skills/, ~/.limulus/skills, the
+// cross-tool ~/.agents/skills, the builtin dir (LIMULUS_BUILTIN_SKILLS,
 // else skills/ under the process cwd), and — lowest priority — the enabled
 // Agent Plugins (skills discovered flat per spec §7.1, so user-owned skills
 // always win).
@@ -890,7 +890,7 @@ func (cb *ContextBuilder) BuildMessagesFromPrompt(req PromptBuildRequest) []prov
 	// locally to avoid repeated file I/O and string building on every call
 	// (fixes issue #607). Profile-customized static prompts are built on demand.
 	// Dynamic parts (time, session, summary) are appended per request unless the
-	// profile suppresses PicoClaw system context.
+	// profile suppresses Limulus system context.
 	// Everything is sent as a single system message for provider compatibility:
 	// - Anthropic adapter extracts messages[0] (Role=="system") and maps its content
 	//   to the top-level "system" parameter in the Messages API request. A single

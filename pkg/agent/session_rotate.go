@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/session"
+	"github.com/dddpeter/limulus/pkg/session"
 )
 
 // sessionArchiveCapableStore is the optional metadata capability used by /new

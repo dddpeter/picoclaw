@@ -1,6 +1,6 @@
 # Agent Plugins（规范 1.0.0 兼容客户端）
 
-PicoClaw 实现了 [Agent Plugins Specification 1.0.0](https://github.com/agentplugins/agent-plugins-spec) 的兼容客户端：加载、校验、安装插件包，并把插件内的 skills 与 MCP 服务器桥接进现有体系。
+Limulus 实现了 [Agent Plugins Specification 1.0.0](https://github.com/agentplugins/agent-plugins-spec) 的兼容客户端：加载、校验、安装插件包，并把插件内的 skills 与 MCP 服务器桥接进现有体系。
 
 ## 是什么
 
@@ -13,23 +13,23 @@ my-plugin/
 └── mcp.json           # 可选：MCP 服务器（stdio / streamable-http / sse）
 ```
 
-PicoClaw 在每次加载时扫描安装根 `~/.agents/plugins/`，把启用插件的 skills 并入 skill 体系、MCP 服务器并入 MCP manager（内存合并，不写 config.json）。
+Limulus 在每次加载时扫描安装根 `~/.agents/plugins/`，把启用插件的 skills 并入 skill 体系、MCP 服务器并入 MCP manager（内存合并，不写 config.json）。
 
 ## 用户怎么用
 
 ```bash
 # 从本地目录安装（安装前自动做规范校验，目标已存在不会覆盖）
-picoclaw plugin install D:\path\to\my-plugin
+limulus plugin install D:\path\to\my-plugin
 
 # 从 git 安装（浅克隆；--ref 只支持分支/tag，不支持 SHA）
-picoclaw plugin install https://github.com/example/my-plugin --ref v1
+limulus plugin install https://github.com/example/my-plugin --ref v1
 
 # 预检（不安装，CI 可用；非法包 exit 1）
-picoclaw plugin validate D:\path\to\my-plugin
+limulus plugin validate D:\path\to\my-plugin
 
-picoclaw plugin list                 # 名称/版本/skills/MCP/启用态
-picoclaw plugin enable|disable <name>   # 写 registry.json，下轮加载生效
-picoclaw plugin remove <name> [--purge-data]   # 默认保留数据目录
+limulus plugin list                 # 名称/版本/skills/MCP/启用态
+limulus plugin enable|disable <name>   # 写 registry.json，下轮加载生效
+limulus plugin remove <name> [--purge-data]   # 默认保留数据目录
 ```
 
 安装即启用；`registry.json`（安装根下）记录 `{name, version, source, ref, installedAt, enabled}`。安装后可热重载或重启服务生效。
@@ -45,7 +45,7 @@ picoclaw plugin remove <name> [--purge-data]   # 默认保留数据目录
 
 ## 限制（宿主策略，非规范要求）
 
-- **skill frontmatter `name` 必须等于目录名**，且目录名满足 `^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$`——这是 PicoClaw 的 D2 寻址策略；规范合法但 name 不一致的 skill 会被跳过（加载时产生 warning）。
+- **skill frontmatter `name` 必须等于目录名**，且目录名满足 `^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$`——这是 Limulus 的 D2 寻址策略；规范合法但 name 不一致的 skill 会被跳过（加载时产生 warning）。
 - **agent 的 `mcpServers` 允许名单非空时，插件服务器需显式放行**：键形如 `plugin/<插件名>/<服务器名>`。
 - 插件 skill 与用户自有 skill 同名时，用户自有（workspace > global > builtin）永远赢；插件之间按安装根扫描顺序先到先得。
 - 1.1.0 工作草案未支持（精确识别 1.0.0，未知版本拒绝并报告）；hooks/commands 等 v1 未定义组件类型按规范忽略。

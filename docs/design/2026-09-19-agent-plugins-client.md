@@ -2,17 +2,17 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 让 PicoClaw 成为 Agent Plugins Specification 1.0.0 的兼容客户端——加载、校验、安装插件包，并把插件的 skills 与 MCP 服务器动态桥接进现有体系。
+**Goal:** 让 Limulus 成为 Agent Plugins Specification 1.0.0 的兼容客户端——加载、校验、安装插件包，并把插件的 skills 与 MCP 服务器动态桥接进现有体系。
 
-**Architecture:** 新增独立包 `pkg/agentplugins`（纯逻辑，零 gateway 依赖），负责 manifest/mcp.json 校验、skill 发现、路径遏制、占位符展开与安装注册。加载期由 bridge 将插件产出动态合并进 `SkillsLoader` roots 与 `MCPConfig.Servers`（内存合并，不落盘 config.json）。CLI 挂在 `picoclaw plugin` 子命令下。
+**Architecture:** 新增独立包 `pkg/agentplugins`（纯逻辑，零 gateway 依赖），负责 manifest/mcp.json 校验、skill 发现、路径遏制、占位符展开与安装注册。加载期由 bridge 将插件产出动态合并进 `SkillsLoader` roots 与 `MCPConfig.Servers`（内存合并，不落盘 config.json）。CLI 挂在 `limulus plugin` 子命令下。
 
-**Tech Stack:** Go 1.25（`D:\code\picoclaw`，module `github.com/sipeed/picoclaw`）、标准库 `encoding/json`、`os/exec`、cobra CLI（仓库已有依赖）。
+**Tech Stack:** Go 1.25（`D:\code\limulus`，module `github.com/dddpeter/limulus`）、标准库 `encoding/json`、`os/exec`、cobra CLI（仓库已有依赖）。
 
-**Spec:** `C:\Users\dddpe\.picoclaw\workspace\docs\design\2026-09-19-agent-plugins-client-design.md`（含规范逐条映射）；规范原文 `C:\Users\dddpe\.picoclaw\workspace\aps_spec100.md`。执行者两份都要读。
+**Spec:** `C:\Users\dddpe\.limulus\workspace\docs\design\2026-09-19-agent-plugins-client-design.md`（含规范逐条映射）；规范原文 `C:\Users\dddpe\.limulus\workspace\aps_spec100.md`。执行者两份都要读。
 
 ## Global Constraints
 
-- 仓库：`D:\code\picoclaw`；所有 go 命令在该目录跑；module 路径 `github.com/sipeed/picoclaw`
+- 仓库：`D:\code\limulus`；所有 go 命令在该目录跑；module 路径 `github.com/dddpeter/limulus`
 - 现有代码风格：表驱动测试；`errors.Join`/`fmt.Errorf("%w")`；中文 commit 主题用 `git commit -F <msgfile>`（Windows cmd 转义坑）
 - 运行单包测试：`go test ./pkg/agentplugins/...`；全量回归：`go build ./...` + `go test ./pkg/config/... ./pkg/skills/... ./pkg/agent/...`
 - 安装根（用户已拍板）：`~/.agents/plugins`；数据根 `~/.agents/plugins/data`；registry 文件 `~/.agents/plugins/registry.json`
@@ -73,7 +73,7 @@ func TestReportSeverity(t *testing.T) {
 
 - [ ] **Step 2: 跑测试确认失败**
 
-Run: `cd /d D:\code\picoclaw && go test ./pkg/agentplugins/ -run TestSupported -v`
+Run: `cd /d D:\code\limulus && go test ./pkg/agentplugins/ -run TestSupported -v`
 Expected: FAIL（未定义）
 
 - [ ] **Step 3: 最小实现**
@@ -415,7 +415,7 @@ git commit -m "feat(agentplugins): mcp.json closed validation per spec 7.2"
 
 **Interfaces:**
 - Consumes: Task 4 `Contains`
-- Produces: `type PluginSkill struct { Name, Dir string }`；`func DiscoverSkills(root string, r *Report) []PluginSkill`——仅 `root/skills/*/SKILL.md` 顶层子目录（不递归）；SKILL.md 不是常规文件 → 跳过+warning；目录内 frontmatter `name` 与目录名不一致或违反 picoclaw skill 名规则 → 跳过+warning
+- Produces: `type PluginSkill struct { Name, Dir string }`；`func DiscoverSkills(root string, r *Report) []PluginSkill`——仅 `root/skills/*/SKILL.md` 顶层子目录（不递归）；SKILL.md 不是常规文件 → 跳过+warning；目录内 frontmatter `name` 与目录名不一致或违反 limulus skill 名规则 → 跳过+warning
 
 - [ ] **Step 1: 写失败测试**
 
@@ -436,9 +436,9 @@ Expected: FAIL
 
 - [ ] **Step 3: 实现**
 
-要点：`os.ReadDir(filepath.Join(root, "skills"))` → 每个子目录检查 `SKILL.md` 是否 regular file（`entry.Type()==0` 且非 dir；用 `stat` 复核）→ 简易 frontmatter 解析（读首 4KB，`---` 包裹的 `name:` 行）→ 校验目录名本身过 picoclaw `skills` 包的名字规则可简化为复用本包 `ValidatePluginName` 的字符集思路——**决定：skill 目录名规则 = `^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$`**（与 picoclaw 现有 skill name 校验一致，保证桥接后不被主 loader 拒掉），内嵌同款正则。
+要点：`os.ReadDir(filepath.Join(root, "skills"))` → 每个子目录检查 `SKILL.md` 是否 regular file（`entry.Type()==0` 且非 dir；用 `stat` 复核）→ 简易 frontmatter 解析（读首 4KB，`---` 包裹的 `name:` 行）→ 校验目录名本身过 limulus `skills` 包的名字规则可简化为复用本包 `ValidatePluginName` 的字符集思路——**决定：skill 目录名规则 = `^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$`**（与 limulus 现有 skill name 校验一致，保证桥接后不被主 loader 拒掉），内嵌同款正则。
 
-> **宿主加严声明（非规范要求）**：frontmatter `name` 必须等于目录名是 PicoClaw 的 D2 寻址策略，不是 Agent Skills 规范的要求——规范合法但 name 不一致的 skill 会被本客户端跳过。此限制必须在 Task 14 的 `docs/agent-plugins.md` 中显式标注为宿主策略，不得表述为规范要求。
+> **宿主加严声明（非规范要求）**：frontmatter `name` 必须等于目录名是 Limulus 的 D2 寻址策略，不是 Agent Skills 规范的要求——规范合法但 name 不一致的 skill 会被本客户端跳过。此限制必须在 Task 14 的 `docs/agent-plugins.md` 中显式标注为宿主策略，不得表述为规范要求。
 
 - [ ] **Step 4: 跑测试确认通过**
 
@@ -590,33 +590,33 @@ git commit -m "feat(agentplugins): registry + local/git install/remove"
 
 ---
 
-### Task 11: CLI 子命令 `picoclaw plugin`
+### Task 11: CLI 子命令 `limulus plugin`
 
 **Files:**
-- Create: `cmd/picoclaw/internal/plugin/command.go`（root：`NewPluginCommand()`）
-- Create: `cmd/picoclaw/internal/plugin/install.go`
-- Create: `cmd/picoclaw/internal/plugin/remove.go`
-- Create: `cmd/picoclaw/internal/plugin/list.go`
-- Create: `cmd/picoclaw/internal/plugin/enable.go`（enable/disable 合一文件，两个函数）
-- Create: `cmd/picoclaw/internal/plugin/validate.go`
-- Modify: `cmd/picoclaw/main.go:131-146`（AddCommand 列表加 `plugin.NewPluginCommand()`）
-- Test: `cmd/picoclaw/internal/plugin/command_test.go`
+- Create: `cmd/limulus/internal/plugin/command.go`（root：`NewPluginCommand()`）
+- Create: `cmd/limulus/internal/plugin/install.go`
+- Create: `cmd/limulus/internal/plugin/remove.go`
+- Create: `cmd/limulus/internal/plugin/list.go`
+- Create: `cmd/limulus/internal/plugin/enable.go`（enable/disable 合一文件，两个函数）
+- Create: `cmd/limulus/internal/plugin/validate.go`
+- Modify: `cmd/limulus/main.go:131-146`（AddCommand 列表加 `plugin.NewPluginCommand()`）
+- Test: `cmd/limulus/internal/plugin/command_test.go`
 
 **Interfaces:**
 - Consumes: Task 8 `LoadPlugin/LoadPluginsDir`；Task 10 registry/install 函数
-- Produces: cobra 命令树 `picoclaw plugin {install,remove,list,enable,disable,validate,info}`；`info` 若时间紧可并入 `list -v`（P2 出口允许）
+- Produces: cobra 命令树 `limulus plugin {install,remove,list,enable,disable,validate,info}`；`info` 若时间紧可并入 `list -v`（P2 出口允许）
 
 - [ ] **Step 1: 参照现有命令风格写 root**
 
-读 `cmd/picoclaw/internal/skills/command.go` 与 `internal/mcp/command.go` 照抄结构（Use/Short/加子命令方式）。root Use=`plugin`，Short=`Manage Agent Plugins Spec 1.0 packages`。
+读 `cmd/limulus/internal/skills/command.go` 与 `internal/mcp/command.go` 照抄结构（Use/Short/加子命令方式）。root Use=`plugin`，Short=`Manage Agent Plugins Spec 1.0 packages`。
 
 - [ ] **Step 2: 写失败测试（validate 命令为锚点）**
 
-`command_test.go`：造临时黄金插件 → 执行 `validate <path>` → exit 0 + stdout 含 "OK"；造坏插件（name 大写）→ 命令返回 error 且 stderr 含原因。测试模式参照 `cmd/picoclaw/internal/skills/command_test.go` 的既有写法（读一遍再写）。
+`command_test.go`：造临时黄金插件 → 执行 `validate <path>` → exit 0 + stdout 含 "OK"；造坏插件（name 大写）→ 命令返回 error 且 stderr 含原因。测试模式参照 `cmd/limulus/internal/skills/command_test.go` 的既有写法（读一遍再写）。
 
 - [ ] **Step 3: 跑测试确认失败**
 
-Run: `go test ./cmd/picoclaw/internal/plugin/ -v`
+Run: `go test ./cmd/limulus/internal/plugin/ -v`
 Expected: FAIL
 
 - [ ] **Step 4: 实现六个命令 + main.go 挂载**
@@ -629,14 +629,14 @@ Expected: FAIL
 
 - [ ] **Step 5: 跑测试确认通过 + 全量回归**
 
-Run: `go build ./... && go test ./cmd/picoclaw/... ./pkg/agentplugins/...`
+Run: `go build ./... && go test ./cmd/limulus/... ./pkg/agentplugins/...`
 Expected: PASS
 
 - [ ] **Step 6: Commit**
 
 ```
-git add cmd/picoclaw pkg/agentplugins
-git commit -m "feat(cli): picoclaw plugin install/remove/list/enable/disable/validate"
+git add cmd/limulus pkg/agentplugins
+git commit -m "feat(cli): limulus plugin install/remove/list/enable/disable/validate"
 ```
 
 ---
@@ -752,7 +752,7 @@ git commit -m "feat(mcp): bridge plugin mcp.json servers with PLUGIN_ROOT/DATA i
 
 - [ ] **Step 3: 写 docs/agent-plugins.md**
 
-内容：是什么、用户怎么用（install/validate 示例）、插件作者怎么写包、限制（不支持的组件类型、1.1.0 草案未支持、**frontmatter name==目录名是 PicoClaw 宿主策略**、**agent allowlist 非空时需显式放行 `plugin/<p>/<s>`**）。顺手同步上游设计文档 §4 文件布局与本计划的漂移（bridge.go/report.go → 实际拆分：Report 在 spec.go、无 bridge.go，桥接在 pkg/agent）。
+内容：是什么、用户怎么用（install/validate 示例）、插件作者怎么写包、限制（不支持的组件类型、1.1.0 草案未支持、**frontmatter name==目录名是 Limulus 宿主策略**、**agent allowlist 非空时需显式放行 `plugin/<p>/<s>`**）。顺手同步上游设计文档 §4 文件布局与本计划的漂移（bridge.go/report.go → 实际拆分：Report 在 spec.go、无 bridge.go，桥接在 pkg/agent）。
 
 - [ ] **Step 4: 全量回归**
 
@@ -779,7 +779,7 @@ git commit -m "docs: agent plugins client conformance matrix and user guide"
 
 1. **单遍展开顺序**：Task 5 用例 4 是最容易写错的点，先写测试锁死再实现
 2. **Windows symlink 特权**：Task 4 用例 4 可能需要跳过；junction 专项放 P4
-3. **import 环风险**：agentplugins 严禁 import picoclaw 内部包（Task 12 Step 5 显式约束）；pkg/skills 与 pkg/agent 可以 import agentplugins
+3. **import 环风险**：agentplugins 严禁 import limulus 内部包（Task 12 Step 5 显式约束）；pkg/skills 与 pkg/agent 可以 import agentplugins
 4. **go.mod 无新依赖**：交叉验证用已有 `github.com/google/jsonschema-go`
 5. **中文 commit**：本计划 commit 主题用英文规避 cmd 转义坑
 6. **保留名**：插件名 `data`/`registry.json` 会撞安装根特殊路径，安装期一律拒绝（Task 10）；name 规则强制全小写，Windows 无大小写碰撞之虞

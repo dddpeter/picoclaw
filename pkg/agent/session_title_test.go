@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/memory"
-	"github.com/sipeed/picoclaw/pkg/session"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/memory"
+	"github.com/dddpeter/limulus/pkg/session"
 )
 
 func newTitleTestAgent(t *testing.T) (*AgentLoop, *AgentInstance, session.SessionStore) {

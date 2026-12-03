@@ -51,7 +51,7 @@ function SetupWizardHost() {
       // Review #16: a full reload loses route state and drafts. Broadcast
       // for non-react-query pages (models page refetches on this event)
       // and invalidate server-config caches for the rest.
-      window.dispatchEvent(new CustomEvent("picoclaw:models-changed"))
+      window.dispatchEvent(new CustomEvent("limulus:models-changed"))
       void queryClient.invalidateQueries({ queryKey: ["config"] })
       void queryClient.invalidateQueries({ queryKey: ["tools"] })
     }

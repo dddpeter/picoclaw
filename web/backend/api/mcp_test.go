@@ -17,9 +17,9 @@ import (
 
 	sdkmcp "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	mcp "github.com/sipeed/picoclaw/pkg/mcp"
-	ppid "github.com/sipeed/picoclaw/pkg/pid"
+	"github.com/dddpeter/limulus/pkg/config"
+	mcp "github.com/dddpeter/limulus/pkg/mcp"
+	ppid "github.com/dddpeter/limulus/pkg/pid"
 )
 
 func newMCPTestServer(t *testing.T) (string, *http.ServeMux) {

@@ -16,10 +16,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/fileutil"
-	"github.com/sipeed/picoclaw/pkg/skills"
-	"github.com/sipeed/picoclaw/pkg/utils"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/fileutil"
+	"github.com/dddpeter/limulus/pkg/skills"
+	"github.com/dddpeter/limulus/pkg/utils"
 )
 
 const defaultInstallSkillRegistry = "github"
@@ -938,7 +938,7 @@ func (h *Handler) importUploadedSkillArchive(
 	filename string,
 	content []byte,
 ) (*skillSupportItem, int, error) {
-	tmpDir, tempDirErr := os.MkdirTemp("", "picoclaw-skill-import-*")
+	tmpDir, tempDirErr := os.MkdirTemp("", "limulus-skill-import-*")
 	if tempDirErr != nil {
 		return nil, http.StatusInternalServerError, fmt.Errorf("Failed to create temp directory: %v", tempDirErr)
 	}

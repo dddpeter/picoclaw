@@ -1,6 +1,6 @@
 // Package snapshot implements workspace checkpointing + turn-level undo
 // (trae borrowing 增量清单 §2.1): per-turn records of pre-write file
-// contents under ~/.picoclaw/checkpoints/, so /revert can restore files the
+// contents under ~/.limulus/checkpoints/, so /revert can restore files the
 // agent changed.
 //
 // Storage model ("pre-write copy + manifest", no git): each committed turn
@@ -32,7 +32,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 // Op classifies what the turn did to a file relative to the pre-turn state.
@@ -210,7 +210,7 @@ func NewStore(root string, cfg Config) (*Store, error) {
 // Root returns the store root directory.
 func (s *Store) Root() string { return s.root }
 
-// DefaultRoot is the conventional checkpoint location: ~/.picoclaw/checkpoints
+// DefaultRoot is the conventional checkpoint location: ~/.limulus/checkpoints
 // (outside every agent workspace, so exec-scan walks can never self-track).
 func DefaultRoot() string {
 	return filepath.Join(config.GetHome(), "checkpoints")

@@ -1,6 +1,6 @@
 // 移植自 pi-web-ui（MIT License）web/src/tool-args.ts。
 // SPDX-License-Identifier: MIT
-// 适配点：去掉 delegate_task 专用解析（picoclaw 无该工具）。
+// 适配点：去掉 delegate_task 专用解析（limulus 无该工具）。
 
 /**
  * 工具卡头的「关键参数提示」纯函数：从 tool call 的 argumentsText 里安全取出

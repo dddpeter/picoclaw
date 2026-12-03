@@ -1,24 +1,24 @@
 # AgentScope-Go 设计借鉴分析
 
 > 调研对象：`D:\code\agentscope-go`（`github.com/agentscope-ai/agentscope-go/v2`，阿里 AgentScope 概念的 Go 移植，Go 1.25，Apache-2.0，非测试约 6 万行）。
-> 本文档梳理其设计中值得 picoclaw 吸收的要点，按优先级排序，并注明与 picoclaw 现有实现的对照。
+> 本文档梳理其设计中值得 limulus 吸收的要点，按优先级排序，并注明与 limulus 现有实现的对照。
 > 调研日期：2026-10-05。方法：三轮并行探索（整体能力面 → pkg/agent 现状盘点 → 借用设计细节挖掘），关键断言逐条人工复核。
 
 ## 背景
 
 缘起是评估"agent 底层整体换成 agentscope-go 以减小项目规模"，结论是**不换**，三条硬理由：
 
-1. **无逐 token 流式**：其 `UnifiedAgent.ReplyStream` 是块级事件流，`callModel` 走非流式 `Chat`（项目自己的 CLAUDE.md 承认）——picoclaw 的流式卡片/sticky 降级/进度心跳全部建立在真流式上。
+1. **无逐 token 流式**：其 `UnifiedAgent.ReplyStream` 是块级事件流，`callModel` 走非流式 `Chat`（项目自己的 CLAUDE.md 承认）——limulus 的流式卡片/sticky 降级/进度心跳全部建立在真流式上。
 2. **fork 积累会全部丢失**：pkg/agent 的 2.4 万行非测试代码中约一半是框架级定制（学舌三层防线、split-turn、六路压缩、重启恢复、封口不回滚……），被 3.6 万行测试钉死，换框架等于全部重写再重踩一遍坑。
-3. **规模不降反升**：引入 6 万行依赖 + otel/prometheus/qdrant/MQTT/钉钉 SDK 重依赖树；且该项目为单人维护、模块路径刚迁移、自评 30+ 包 Experimental（Stable 层仅 message/model/agent/tool/permission/formatter/errors），与上游 sipeed/picoclaw 的同步也会永久分叉。
+3. **规模不降反升**：引入 6 万行依赖 + otel/prometheus/qdrant/MQTT/钉钉 SDK 重依赖树；且该项目为单人维护、模块路径刚迁移、自评 30+ 包 Experimental（Stable 层仅 message/model/agent/tool/permission/formatter/errors），与上游 dddpeter/limulus 的同步也会永久分叉。
 
-本文是评估的后半程：**不换核心，借设计补缺口**。按"picoclaw 是否有对应痛点 + 借鉴成本"筛选，与 hermes/mimo 两篇借鉴分析同一方法。
+本文是评估的后半程：**不换核心，借设计补缺口**。按"limulus 是否有对应痛点 + 借鉴成本"筛选，与 hermes/mimo 两篇借鉴分析同一方法。
 
-一个前提认知：agentscope-go 与 picoclaw 在可靠性方向各有强弱——它的重试/降级（流式中途无 fallback、token 计数按字节÷4 估算）弱于 picoclaw 现有实现，循环检测/watchdog 与 picoclaw 大体等价。**真正值得借的是交互语义层（HITL 审批、模型自主压缩、诚实性原则），而不是执行与可靠性层。**
+一个前提认知：agentscope-go 与 limulus 在可靠性方向各有强弱——它的重试/降级（流式中途无 fallback、token 计数按字节÷4 估算）弱于 limulus 现有实现，循环检测/watchdog 与 limulus 大体等价。**真正值得借的是交互语义层（HITL 审批、模型自主压缩、诚实性原则），而不是执行与可靠性层。**
 
 ## 缺口核实总表
 
-| 能力 | agentscope-go | picoclaw 现状（证据） | 结论 |
+| 能力 | agentscope-go | limulus 现状（证据） | 结论 |
 |---|---|---|---|
 | HITL 工具审批 | permission 引擎 + `RequireUserConfirmEvent` 阻塞等待确认 | 扩展点齐备但零实现：`ToolApprover` 钩子（`pkg/agent/hooks.go:89`）存在、工具循环每步调用（`pipeline_execute.go:199`），但没有任何内置 approver，也没有"问用户再继续"的通道 | **借（§一）** |
 | 模型自主压缩 | `compress_context` 工具，阈值取自动压缩一半，诚实返回是否真的压缩 | 六条全自动压缩路径（proactive/上下文错误/回合尾异步/空闲/迭代边界/split-turn），`pkg/tools` 无任何压缩工具，模型无主动入口 | **借（§二）** |
@@ -41,7 +41,7 @@ agentscope-go 的设计是一个"权限三明治"：
 - **调用点强制**（两条路径两种 Ask 后果，刻意设计）：agent 路径发 `RequireUserConfirmEvent` 后**阻塞等确认**，确认可附规则即时 `AddRule`（会话内生效，随 checkpoint 持久化）；无交互通道的 loop 路径**fail-closed**——直接返回错误结果。原文原则："Do not silently approve a tool because an execution path cannot request confirmation."
 - 无人值守的正解是前置选 DontAsk 模式（Ask 一律转 Deny），而不是给确认加超时放行。
 
-**picoclaw 现状**：扩展点已经齐备，缺的只是最后一环——
+**limulus 现状**：扩展点已经齐备，缺的只是最后一环——
 
 - `ToolApprover` 接口（`hooks.go:89-91`）+ `HookManager.ApproveTool`（`hooks.go:538-562`，任一 approver 拒绝即拒，**没有 approver 时默认放行**）；
 - 工具循环在每个工具执行前同步调用（`pipeline_execute.go:199`），拒绝走 `appendDeniedToolResult`：模型收到含原因的拒绝通知，turn 继续——这正是 agentscope 的 Deny 语义；
@@ -52,12 +52,12 @@ agentscope-go 的设计是一个"权限三明治"：
 **嫁接方案**：
 
 1. **内置审批钩子 `approval`**：以 BuiltinHookFactory 注册（config 形如 `hooks.builtins.approval = {enabled, config}`）。规则集 `ask_patterns`（命令 glob / 工具名，语义对齐现有 `custom_deny_patterns` 的匹配方式），求值顺序 **defaultDenyPatterns（硬拒，不动）→ ask_patterns 命中 → 放行**。`ask_patterns` 默认空 = 行为零变化，守住开放默认三件套（fork-overview §同步注意事项）。
-2. **通道复用**：审批请求经现有外发口（`agent_outbound.go`）发到会话所在 channel（飞书卡片 / web / pico 文本）：「即将执行 `git push`，回复 `/approve` 或 `/deny`」。picoclaw 本身就是聊天网关，这是比 agentscope 更天然的落点。
+2. **通道复用**：审批请求经现有外发口（`agent_outbound.go`）发到会话所在 channel（飞书卡片 / web / pico 文本）：「即将执行 `git push`，回复 `/approve` 或 `/deny`」。limulus 本身就是聊天网关，这是比 agentscope 更天然的落点。
 3. **回答路由**：会话存在 pending 审批时，入站消息先过审批解析器（`/approve`、`/deny`，可扩展中文别名），不匹配则走原 steering 路径（`agent.go:210-236`）。审批等待即阻塞在 ApproveTool 的同步窗口内，建议默认超时从 60s 提到适合 IM 节奏的 300s（仅审批钩子自身配置，不改全局默认）。
 4. **超时 = 拒绝**（fail-closed，借 agentscope 原则）；**无交互通道的会话（cron/心跳触发、无绑定 channel）Ask 命中时立即拒绝并说明原因，不空等超时**——这是 agentscope DontAsk 模式语义的特例化，也是五模式里唯一有真实对应需求的分支。拒绝/超时都走 `appendDeniedToolResult`，模型可自行改道。审批等待必须挂在 turnCtx 上：hard abort 时立即返回拒绝，不留僵尸等待。
-5. **二期**：「本次会话总是允许」——确认时可附规则，会话内存生效并落 JSONL note（picoclaw 落盘比 agentscope 的会话内 Engine 更简单）。
+5. **二期**：「本次会话总是允许」——确认时可附规则，会话内存生效并落 JSONL note（limulus 落盘比 agentscope 的会话内 Engine 更简单）。
 
-不搬五模式引擎：五个模式里四个是 picoclaw 已有旋钮可拼出的姿态——**Default 的 Ask 层即本节 `ask_patterns`（唯一真缺口）**；AcceptEdits 弱于开放默认三件套的有意开放；Explore ≈ turn profile `tools.allow` 圈只读工具集；Bypass ≈ 现状默认开放（deny patterns 本就不可绕过）；DontAsk ≈ 无交互通道会话的立即拒绝特例（第 4 点）。整体引入会形成第二套权限优先级模型，与现有五个门禁面（deny patterns 三旋钮 / `protect_system_paths` / `restrict_to_workspace` / turn profile allow / agent allowlist）并存，且其 ask-first 默认姿态与开放默认三件套冲突。也不需要它的批量确认分发——picoclaw 工具循环是顺序执行，审批天然串行。若将来出现"会话中一键切姿态"或会话级规则集膨胀的需求，再以该引擎为参照收敛成统一门禁。
+不搬五模式引擎：五个模式里四个是 limulus 已有旋钮可拼出的姿态——**Default 的 Ask 层即本节 `ask_patterns`（唯一真缺口）**；AcceptEdits 弱于开放默认三件套的有意开放；Explore ≈ turn profile `tools.allow` 圈只读工具集；Bypass ≈ 现状默认开放（deny patterns 本就不可绕过）；DontAsk ≈ 无交互通道会话的立即拒绝特例（第 4 点）。整体引入会形成第二套权限优先级模型，与现有五个门禁面（deny patterns 三旋钮 / `protect_system_paths` / `restrict_to_workspace` / turn profile allow / agent allowlist）并存，且其 ask-first 默认姿态与开放默认三件套冲突。也不需要它的批量确认分发——limulus 工具循环是顺序执行，审批天然串行。若将来出现"会话中一键切姿态"或会话级规则集膨胀的需求，再以该引擎为参照收敛成统一门禁。
 
 测试锚点建议：`TestApprovalHook_AskPatternMatches`、`TestApprovalHook_TimeoutFailsClosed`、`TestApproval_NoInteractiveChannelDeniesImmediately`、`TestApprovalReply_RoutedBeforeSteering`、`TestApproval_HardAbortReturnsImmediately`、`TestApproval_EmptyPatternsNoBehaviorChange`。
 
@@ -72,7 +72,7 @@ agentscope-go 的工程要点：
 - **诚实性原则**（最值得抄的部分）：`Compressed=false` 不是错误——"Claiming 'context compressed' when nothing happened teaches the model that details it can no longer see are still in context"；压缩了则明说"细节已不可逐字可见，需要就重读文件/重跑工具"；
 - 与自动压缩不打架：同一条压缩实现 + triggerOverride，两次执行天然串行，低于阈值 no-op。
 
-**picoclaw 现状**：六条自动路径触发点齐备（首次调用前 `pipeline_setup.go:55`、上下文错误重试 `pipeline_llm.go:495`、回合尾异步 + 0.75 使用率门 `compact_schedule.go`、空闲扫描 `idle_compact.go`、迭代边界 + split-turn `iteration_compact.go:54-71`），但模型全程无主动入口。picoclaw 有一处**强于**对方的基础：seahorse 压缩与 `short_expand` 回读联动——被压缩的细节可按需展开，不是单向丢失。
+**limulus 现状**：六条自动路径触发点齐备（首次调用前 `pipeline_setup.go:55`、上下文错误重试 `pipeline_llm.go:495`、回合尾异步 + 0.75 使用率门 `compact_schedule.go`、空闲扫描 `idle_compact.go`、迭代边界 + split-turn `iteration_compact.go:54-71`），但模型全程无主动入口。limulus 有一处**强于**对方的基础：seahorse 压缩与 `short_expand` 回读联动——被压缩的细节可按需展开，不是单向丢失。
 
 **嫁接方案**：
 
@@ -90,12 +90,12 @@ agentscope-go 的工程要点：
 
 agentscope-go：任何截断必落盘（`_offloaded/tool_result_<id>.txt`），上下文里留 `<system-reminder>The remaining content has been offloaded to '%s'.</system-reminder>`；图片超限时最旧的换文字提醒，整个操作 copy-on-write 防与并发读者竞争。
 
-**picoclaw 现状**：exec 已经在做正确的事——截断触发时 `persistFullOutput` 写 `<workspace>/tmp/shell-output-*.log` 并附 `Full output: <path>`（`shell.go:757-766,787`）；但这是 exec 的私有实现，MCP 等其余工具超预算只纯截断（`output_budget.go:34-55`，默认 128KB）。图片侧：历史消息图片永不进像素（只注 `[image:/path]` 标签，模型用 `load_image` 回读，`agent_media.go:60-149`）——但**当前 turn 的工具结果图 base64 进上下文，无数量上限**，一次多图任务就能顶掉大量窗口。
+**limulus 现状**：exec 已经在做正确的事——截断触发时 `persistFullOutput` 写 `<workspace>/tmp/shell-output-*.log` 并附 `Full output: <path>`（`shell.go:757-766,787`）；但这是 exec 的私有实现，MCP 等其余工具超预算只纯截断（`output_budget.go:34-55`，默认 128KB）。图片侧：历史消息图片永不进像素（只注 `[image:/path]` 标签，模型用 `load_image` 回读，`agent_media.go:60-149`）——但**当前 turn 的工具结果图 base64 进上下文，无数量上限**，一次多图任务就能顶掉大量窗口。
 
 **嫁接方案**（两项都是纯增量，无行为冲突）：
 
 1. **落盘引用泛化**：`ApplyOutputBudget` 增加可选 offload 回调——截断触发时把原文写 `<workspace>/tmp/tool-output-*.log` 并附 `Full output: <path>`（复用 exec 的措辞与目录约定；exec 改为走同一实现）。落盘失败退回纯截断，遵循 never-worse 精神（不因落盘失败而让工具失败）。
-2. **图片上限**：`resolveMediaRefs` 对当前 turn 合成消息里的 base64 图加数量上限（配置 `max_context_images`，建议默认 8），超限**最旧的换成 `[image:/path]` 标签**——picoclaw 已有标签 + load_image 回读闭环，等价于 agentscope 的 offload 提醒且更强（可回读，非单向丢弃）。
+2. **图片上限**：`resolveMediaRefs` 对当前 turn 合成消息里的 base64 图加数量上限（配置 `max_context_images`，建议默认 8），超限**最旧的换成 `[image:/path]` 标签**——limulus 已有标签 + load_image 回读闭环，等价于 agentscope 的 offload 提醒且更强（可回读，非单向丢弃）。
 
 测试锚点建议：`TestOutputBudget_OffloadsTruncatedOriginal`、`TestOutputBudget_OffloadFailureFallsBackToTruncate`、`TestMediaRefs_CapsCurrentTurnImages`。
 
@@ -107,7 +107,7 @@ agentscope-go 把崩溃语义写成显式契约（`checkpoint.go:23-29`），值
 
 配套的版本单向门（只拒"来自未来的 schema"，旧版本向前兼容加载）与 detached snapshot（marshal/unmarshal 隔离快照防撕裂）也是好范式。
 
-**不做恢复续跑**，理由：picoclaw turn marker 仅 4 字段（`turn_marker.go:13-18`）；在途 LLM 生成从未持久化、不可恢复；IM 异步通道上"封口 + 通知 + 回复继续"是既定 UX（fork-overview §12）；恢复续跑需要 marker 存 iteration 与待执行队列，复杂度高且收益被"继续"语义摊薄。若将来为通知文案扩展 marker（如加 Iteration 字段），遵循版本单向门即可。
+**不做恢复续跑**，理由：limulus turn marker 仅 4 字段（`turn_marker.go:13-18`）；在途 LLM 生成从未持久化、不可恢复；IM 异步通道上"封口 + 通知 + 回复继续"是既定 UX（fork-overview §12）；恢复续跑需要 marker 存 iteration 与待执行队列，复杂度高且收益被"继续"语义摊薄。若将来为通知文案扩展 marker（如加 Iteration 字段），遵循版本单向门即可。
 
 ## 五、评估后不借鉴的部分
 
@@ -119,11 +119,11 @@ agentscope-go 把崩溃语义写成显式契约（`checkpoint.go:23-29`），值
 | 成本追踪（定价表 / CostLedger / 预算中间件） | 个人部署收益低，逐 turn usage 展示已有；定价表是持续维护负担。其"硬中止 vs 诱导收尾 vs 只记账"三种预算哲学记入 §六 作概念储备 |
 | RunJSONL 回放/评估 | 测试密度已足够（729 个测试函数钉死 fork 行为）；需要时 `runtime_event_logger.go` 可自然演化 |
 | otel tracing / prometheus metrics / webui / channel / team / a2a | 重依赖或场景不符，与"减小项目规模"的初衷相反 |
-| RepetitionBreaker / ReplyWatchdog / MaxIters 强制总结 | picoclaw 有更强等价物：turn_health（bash_retry/edit_streak，MiMo 借鉴）、stall watchdog 两级升级（idle→graceful→hard）、auto-continue 续段（比强制总结更适合 IM 场景） |
+| RepetitionBreaker / ReplyWatchdog / MaxIters 强制总结 | limulus 有更强等价物：turn_health（bash_retry/edit_streak，MiMo 借鉴）、stall watchdog 两级升级（idle→graceful→hard）、auto-continue 续段（比强制总结更适合 IM 场景） |
 
 ## 六、仅借概念
 
-| 概念 | 来源 | 对 picoclaw 的落点 |
+| 概念 | 来源 | 对 limulus 的落点 |
 |---|---|---|
 | 诚实性原则：压缩/截断的结果必须如实告知"细节已不可逐字可见" | compress_context 工具文案 | §二工具返回语；顺带审查现有截断注记（`output truncated: kept the last %d of %d bytes`）措辞是否让模型明白细节可从落盘文件回读 |
 | fail-closed 原则：无法请求确认的路径不得静默放行 | CLAUDE.md:66-68 | §一审批超时=拒绝；外部进程钩子（process hook）文档中的对应提醒 |

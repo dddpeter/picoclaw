@@ -4,8 +4,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	ppid "github.com/sipeed/picoclaw/pkg/pid"
+	"github.com/dddpeter/limulus/pkg/config"
+	ppid "github.com/dddpeter/limulus/pkg/pid"
 )
 
 // TestStatusPidClassifyCached pins the pid-classification memo: repeated

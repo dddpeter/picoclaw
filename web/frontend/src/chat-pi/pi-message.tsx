@@ -1,7 +1,7 @@
 // 移植自 pi-web-ui（MIT License）web/src/components/Message.tsx 的消息卡结构。
 // SPDX-License-Identifier: MIT
 // 适配点：
-//  - 输入由 pi 的 UiMessage（服务端已聚合 blocks）换成 picoclaw 的 PiTurn
+//  - 输入由 pi 的 UiMessage（服务端已聚合 blocks）换成 limulus 的 PiTurn
 //    （turns.ts 前端聚合）：一张用户卡 + 一张助手卡（blocks 分发）；
 //  - 编辑重问 / 右键菜单 / 问题导航 / 折叠行 / 消息操作条等外围功能不移植
 //    （设计文档 P0+P1 范围）；

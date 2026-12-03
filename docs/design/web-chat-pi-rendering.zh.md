@@ -2,7 +2,7 @@
 
 > 状态：已实施（P0+P1 代码落地于 2026-09-20，见 §10 实施记录；决议见 §8）
 > 日期：2026-09-20
-> 目标：把 picoclaw web 端（`web/frontend`）的对话输出区改成与 `D:\code\pi-web-ui`（下称 pi-web-ui）**一模一样的形式**。
+> 目标：把 limulus web 端（`web/frontend`）的对话输出区改成与 `D:\code\pi-web-ui`（下称 pi-web-ui）**一模一样的形式**。
 
 ---
 
@@ -10,7 +10,7 @@
 
 pi-web-ui 是 pi/DSH agent 的浏览器驾驶舱，其对话输出是"单列时间线"风格：每条消息带头部元信息行（角色/模型/时间），思考块、工具调用卡、正文 markdown、bash 块按发生顺序混排在一条助手消息内，流式输出带稳定块渲染与闪烁光标。
 
-picoclaw web 端现状是"卡片流"风格：thought / tool_calls / tool_feedback / 正文各自是独立的 shadcn 卡片，视觉与交互和 pi-web-ui 差异很大。
+limulus web 端现状是"卡片流"风格：thought / tool_calls / tool_feedback / 正文各自是独立的 shadcn 卡片，视觉与交互和 pi-web-ui 差异很大。
 
 **本文回答两个问题**：① 能否做成一模一样（可行性）；② 怎么做（分层设计与实施计划）。
 
@@ -29,7 +29,7 @@ picoclaw web 端现状是"卡片流"风格：thought / tool_calls / tool_feedbac
 **非核心范围（外围功能，默认不做，见 §8 开放问题）**：
 编辑重问、排队/插队（steer/followUp）气泡、问题导航 rail、会话内 Ctrl+F 搜索、旧消息折叠行（CollapsedMessage）、惰性窗口化虚拟列表、压缩摘要卡、mermaid/插件 fence 渲染、kill bash 按钮。
 
-理由：这些依赖 pi-web-ui 服务端特有事件（steer 队列、toolStatuses/liveOutputs 实时事件、会话转录格式），picoclaw 协议没有对应信号，强行实现需要大规模服务端改造，超出"对话输出形式"的范畴。
+理由：这些依赖 pi-web-ui 服务端特有事件（steer 队列、toolStatuses/liveOutputs 实时事件、会话转录格式），limulus 协议没有对应信号，强行实现需要大规模服务端改造，超出"对话输出形式"的范畴。
 
 ---
 
@@ -95,7 +95,7 @@ MessageList.tsx                 消息列表（滚动容器 .messages）
 
 ---
 
-## 3. picoclaw web 现状与差距
+## 3. limulus web 现状与差距
 
 ### 3.1 前端现状（`web/frontend/src/`）
 
@@ -123,12 +123,12 @@ MessageList.tsx                 消息列表（滚动容器 .messages）
 
 ### 3.3 协议信息缺口（相对 pi-web-ui 的驱动数据）
 
-| pi-web-ui 依赖 | picoclaw 协议 | 结论 |
+| pi-web-ui 依赖 | limulus 协议 | 结论 |
 |---|---|---|
 | 工具状态 run/ok/err（服务端 toolStatuses 事件） | 无显式信号 | **可前端推导**：tool_calls 到达=run；对应 tool_feedback 到达=ok；turn 结束仍无反馈=过期 |
 | 工具耗时 durationMs | 无 | **可前端近似**：tool_calls 消息 timestamp → tool_feedback timestamp（两端都有服务器时间戳，误差可接受） |
 | 工具 err 态 | 无显式信号 | **启发式**：feedback 内容以 `Error`/`error`/`⛔`/`failed` 开头或工具名匹配失败；可选服务端增强（§6.9） |
-| bash 工具专用块 + live output 流式 | exec 反馈一次性到达 | 统一按普通工具卡渲染（picoclaw 的 bash 输出就在 feedback content 里）；不做 live 流 |
+| bash 工具专用块 + live output 流式 | exec 反馈一次性到达 | 统一按普通工具卡渲染（limulus 的 bash 输出就在 feedback content 里）；不做 live 流 |
 | thinking 完成（折叠+耗时） | 无显式结束信号 | **前端推导**：同 turn 内下一条非 thought 消息到达 = 上一 thought 块结束 |
 | steer 排队 / 编辑重问 / 压缩摘要 | 协议无 | 非核心范围，不做 |
 
@@ -140,7 +140,7 @@ MessageList.tsx                 消息列表（滚动容器 .messages）
 
 1. **许可证无障碍**：pi-web-ui 为 MIT License，允许逐文件复制/修改，仅需在其源文件保留版权与许可声明（`SPDX-License-Identifier: MIT`）。
 2. **技术栈同构**：两边同为 Vite + React + react-markdown 系；markdown/高亮依赖版本一致，无需降级适配。新增依赖仅 4 个（katex、remark-math、remark-breaks、rehype-katex）。
-3. **渲染层可整体移植**：pi-web-ui 的消息渲染组件（Message/ThinkingBlock/ToolCallBlock/Markdown/StreamMarkdown/copy-button/code-lines）与它的服务端耦合极弱（仅依赖 UiMessage 数据形状），把数据形状在 picoclaw 侧适配出来即可复用，预计 8 个文件、约 1200 行组件 + 约 900 行 CSS。
+3. **渲染层可整体移植**：pi-web-ui 的消息渲染组件（Message/ThinkingBlock/ToolCallBlock/Markdown/StreamMarkdown/copy-button/code-lines）与它的服务端耦合极弱（仅依赖 UiMessage 数据形状），把数据形状在 limulus 侧适配出来即可复用，预计 8 个文件、约 1200 行组件 + 约 900 行 CSS。
 4. **协议缺口可推导**：上表所有核心缺口都有纯前端推导方案（时序推导 + 服务器时间戳），视觉效果可达"一模一样"；仅 err 状态与耗时精度是近似（可选 P1 服务端增强补齐）。
 5. **风险点可控**：最大结构性工作是"turn 聚合层"（把扁平 ChatMessage[] 重组为 blocks），这是纯前端数据变换，不影响 WS 协议与后端。
 
@@ -186,18 +186,18 @@ MessageList.tsx                 消息列表（滚动容器 .messages）
 | pi-web-ui 源文件（`web/src/`） | 目标（`web/frontend/src/chat-pi/`） | 改动 |
 |---|---|---|
 | `components/Message.tsx` | `pi-message.tsx` | 去掉 customType/bashExecution/skill/plugin/编辑重问分支；数据源换成 Turn + Block |
-| `components/ThinkingBlock.tsx` | `thinking-block.tsx` | 原样移植（react-icons → 换 picoclaw 已有的 lucide-react 图标或引入 react-icons） |
+| `components/ThinkingBlock.tsx` | `thinking-block.tsx` | 原样移植（react-icons → 换 limulus 已有的 lucide-react 图标或引入 react-icons） |
 | `components/ToolCallBlock.tsx` | `tool-call-block.tsx` | 去掉 kill/onKill/liveOutput/delegate 分支；状态与耗时改由 Block 字段驱动 |
 | `components/Markdown.tsx` | `markdown.tsx` | 去掉 plugin-fence/mermaid 宿主；保留管线、PreWithCopy、行号、外链处理 |
 | `components/StreamMarkdown.tsx` + `stream-markdown.ts` | `stream-markdown.tsx` | 原样移植（chopUntilStable + 轻量内联渲染 + cursor） |
 | `components/copy-button.tsx`、`code-lines.ts` | 同名 | 原样移植 |
 | `styles.css` L5605–7260 消息区段 | `pi-chat.css` | 抽取 + 变量桥接（§5.4），文案挂 i18n |
 
-图标：pi-web-ui 用 react-icons（Fi*）。picoclaw 已有 lucide-react + @tabler/icons-react；为保视觉一致引入 `react-icons`（仅 fi 打包很小），或逐个映射到 lucide 等价图标（视觉略有差异，不建议）。
+图标：pi-web-ui 用 react-icons（Fi*）。limulus 已有 lucide-react + @tabler/icons-react；为保视觉一致引入 `react-icons`（仅 fi 打包很小），或逐个映射到 lucide 等价图标（视觉略有差异，不建议）。
 
 ### 5.4 样式层与主题桥接
 
-- 新建 `chat-pi/pi-chat.css`，内容为 pi-web-ui 消息区 CSS 原样拷贝（类名加前缀与否：**不加前缀**，`.msg`/`.toolcall` 等类名在 picoclaw 前端无冲突，保持"一模一样"最省事；该文件只在消息区组件树内使用这些类）。
+- 新建 `chat-pi/pi-chat.css`，内容为 pi-web-ui 消息区 CSS 原样拷贝（类名加前缀与否：**不加前缀**，`.msg`/`.toolcall` 等类名在 limulus 前端无冲突，保持"一模一样"最省事；该文件只在消息区组件树内使用这些类）。
 - 变量桥接：文件头部把 pi-web-ui 变量映射到 shadcn 现有变量 + 字面量兜底，作用域限定在 `.pi-chat-root` 内：
 
 ```css
@@ -219,7 +219,7 @@ MessageList.tsx                 消息列表（滚动容器 .messages）
 }
 ```
 
-  这样明暗主题沿用 picoclaw 现有 `.dark` 切换，消息区观感与 pi-web-ui 默认主题一致；后续若要 pi-web-ui 全套 16 主题再扩展。
+  这样明暗主题沿用 limulus 现有 `.dark` 切换，消息区观感与 pi-web-ui 默认主题一致；后续若要 pi-web-ui 全套 16 主题再扩展。
 - KaTeX：`import "katex/dist/katex.min.css"`。
 
 ### 5.5 数据流
@@ -248,8 +248,8 @@ thought 流式：同 message_id 的 update 触发 block.text 变化 ──▶ Th
 7. **思考/工具卡折叠默认**：与 pi-web-ui 一致——live 展开、结束折叠；历史消息一律折叠。现有 `assistantDetailVisibility` 下拉（none/thought/tool_calls/all）映射为"默认全折叠 + 按类型自动展开"的预设开关，保留但语义降级为初始展开策略（开放问题 §8-Q3）。
 8. **markdown 安全**：沿用 pi-web-ui 默认——不开 rehype-raw，react-markdown 默认转义 HTML，无 XSS 面；移除现 `rehype-sanitize`（它会把 KaTeX 输出洗坏，且转义语义下冗余）。
 9. **服务端增强（可选 P1，二选一）**：a) tool_feedback payload 加 `error` bool 与 `duration_ms`；b) 不改。建议先纯前端上线，误差可接受再补 a。
-10. **i18n**：pi-web-ui 文案（`Thinking`、`Copied!`、`Waiting for the model…` 等）照搬进 picoclaw 的 en/zh 资源文件；zh 默认与 pi-web-ui 英文一致的键值（保持"一模一样"视觉，中文翻译仅影响文字内容，用户可选）。
-11. **TypingIndicator**：picoclaw 现有输入中指示器保留在 Turn 外（pi-web-ui 等价物是 thinking-wait 占位点动画，由 thought live 态覆盖，turn 首块到达后自动消失）。
+10. **i18n**：pi-web-ui 文案（`Thinking`、`Copied!`、`Waiting for the model…` 等）照搬进 limulus 的 en/zh 资源文件；zh 默认与 pi-web-ui 英文一致的键值（保持"一模一样"视觉，中文翻译仅影响文字内容，用户可选）。
+11. **TypingIndicator**：limulus 现有输入中指示器保留在 Turn 外（pi-web-ui 等价物是 thinking-wait 占位点动画，由 thought live 态覆盖，turn 首块到达后自动消失）。
 
 ---
 
@@ -313,7 +313,7 @@ thought 流式：同 message_id 的 update 触发 block.text 变化 ──▶ Th
 - 数据流：`use-chat.ts`（服务端 60ms 节流 UiState 快照推送）
 - 许可证：MIT
 
-**picoclaw**：
+**limulus**：
 - 前端：`web/frontend/src/store/chat.ts`（ChatMessage/kind）、`features/chat/protocol.ts`（WS 解析）、`assistant-message-state.ts`（kind 状态机）、`tool-calls.ts`（tool_calls 与 🔧 解析）、`history.ts`（历史合并）、`components/chat/chat-page.tsx`（页面/循环 L414–445）、`assistant-message.tsx`、`user-message.tsx`
 - 服务端：`pkg/channels/pico/protocol.go`（消息类型/kind 常量）、`pico.go`（Send L298–360、picoStreamer L532–741 全量累积流式、ToolFeedbackAnimator、FinalizeToolFeedbackMessage L459–477）
 
@@ -325,12 +325,12 @@ thought 流式：同 message_id 的 update 触发 block.text 变化 ──▶ Th
 
 | 文件 | 对应 pi-web-ui 源 | 说明 |
 |---|---|---|
-| `pi-chat.css` | `styles.css` 消息区段 | 变量桥接作用域为 `.pi-chat`（挂在消息列容器上）；响应式段；`.msg-attach-chip` 为 picoclaw 补充（非图片附件） |
+| `pi-chat.css` | `styles.css` 消息区段 | 变量桥接作用域为 `.pi-chat`（挂在消息列容器上）；响应式段；`.msg-attach-chip` 为 limulus 补充（非图片附件） |
 | `markdown.tsx` / `stream-markdown.tsx` | `Markdown.tsx` / `StreamMarkdown.tsx` | KaTeX 管线 + 代码块行号/复制；流式前缀缓存渲染 |
 | `stream-segments.ts` | `stream-markdown.ts`（工具） | 改名避免与组件 `.ts/.tsx` 解析歧义 |
 | `thinking-block.tsx` / `tool-call-block.tsx` | 同名 | ToolCallBlock 的状态改由 `PiToolView` 视图模型驱动（见下） |
 | `tool-args.ts` / `code-lines.ts` / `copy-button.tsx` | 同名 | `toolArgHints` 去掉了 delegate_task 解析 |
-| `turns.ts` | —（picoclaw 新增） | `buildTurns` 聚合 + 状态机推导 |
+| `turns.ts` | —（limulus 新增） | `buildTurns` 聚合 + 状态机推导 |
 | `pi-message.tsx` / `pi-message-list.tsx` | `Message.tsx` / `MessageList.tsx` | 卡结构（`.msg-meta` + blocks + cursor + thinking-wait） |
 
 与设计稿的实现偏差（均为实现期确认的更优解）：
@@ -344,4 +344,4 @@ thought 流式：同 message_id 的 update 触发 block.text 变化 ──▶ Th
 
 验证：`pnpm run build`（tsc + vite）通过；`CC=gcc go build -tags goolm,stdjson ./web/...`（含 dist embed）通过。待手工回归：流式 turn 全链路、错误 turn、历史加载、明暗主题（§7 验证清单）。
 
-> 编译器修订：上行的 `CC=clang` 已改为默认 `gcc`，「msys2 ucrt64 gcc 损坏、须改用 clang」的旧结论经 2026-09-20 复核不成立（真实成因是 msys2 bash 的 PATH 未含 `ucrt64\bin`），详见 `picoclaw-windows-build` 技能。
+> 编译器修订：上行的 `CC=clang` 已改为默认 `gcc`，「msys2 ucrt64 gcc 损坏、须改用 clang」的旧结论经 2026-09-20 复核不成立（真实成因是 msys2 bash 的 PATH 未含 `ucrt64\bin`），详见 `limulus-windows-build` 技能。

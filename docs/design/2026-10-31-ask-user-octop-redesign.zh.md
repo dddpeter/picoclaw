@@ -2,7 +2,7 @@
 
 > 设计文档（不含代码改动）
 > 参考实现：`D:\code\Octop\dashboard\src\pages\Chat\components\AskQuestionCard.tsx` + `AskQuestionCard.module.less`
-> 目标文件：`D:\code\picoclaw\web\frontend\src\components\chat\ask-card.tsx`
+> 目标文件：`D:\code\limulus\web\frontend\src\components\chat\ask-card.tsx`
 > 涉及后端文件（协议约束，本次不改）：`pkg/agent/ask_user.go`、`pkg/bus/types.go`
 > **评审修订版**（已对照源码核查全部断言）：P1 多题换行错位对策（§3/§8-1）、`isAnswered` 改 `answerText` 单一真相源（§3）、完成态降级（§2.4）、§4 透传确认关闭、shadcn Textarea 更正（§2.3）、§5 locale 覆盖与死键清理、§7 补单测、§8 补 tradeoff 决策。
 
@@ -10,7 +10,7 @@
 
 ## 1. 现状对比
 
-### 1.1 PicoClaw 现有卡片（`ask-card.tsx`）
+### 1.1 Limulus 现有卡片（`ask-card.tsx`）
 
 | 维度 | 现状 |
 |---|---|
@@ -45,7 +45,7 @@
 
 ---
 
-## 2. 目标体验（改造后 PicoClaw 卡片）
+## 2. 目标体验（改造后 Limulus 卡片）
 
 ### 2.1 交互模型变更（核心）
 
@@ -63,7 +63,7 @@
 | 完成态 | opacity 整卡 + 一行文字 | **可展开 `<details>` 摘要条**，显示"已回答 N 题"，点开展开各题答案（数据来源与降级见 §2.4） |
 | 多题进度 | `N Q` 徽标 | **`n / total` 步进计数**，回顾时显示"回顾" |
 
-### 2.2 需要保留的 PicoClaw 特有机制
+### 2.2 需要保留的 Limulus 特有机制
 
 | 机制 | 处理 |
 |---|---|
@@ -74,10 +74,10 @@
 | `buildTurns` 的 AskInfo/AskSeal 结构 | **不改**，只在 `ask-card.tsx` 内部换渲染逻辑 |
 | `Option.description` 可见 | 原“需确认是否透传”已核查关闭（§4）：`AskOption.description` 已透传，卡片直接渲染次行即可 |
 
-### 2.3 视觉规格（对齐 Octop less，翻译到 PicoClaw Tailwind/shadcn 词汇）
+### 2.3 视觉规格（对齐 Octop less，翻译到 Limulus Tailwind/shadcn 词汇）
 
 **卡片整体**
-- 待答：`border` 品牌色 42% 混色（PicoClaw 用 `border-sky-500/50` 替代，语义一致），`bg-sky-500/[0.05]` → 保持现值即可；**保留现有 `border-l-4` 左强调条组合**（四边 1px 品牌色 + 左 4px，评审定案：不改为四边等宽），只改内部布局
+- 待答：`border` 品牌色 42% 混色（Limulus 用 `border-sky-500/50` 替代，语义一致），`bg-sky-500/[0.05]` → 保持现值即可；**保留现有 `border-l-4` 左强调条组合**（四边 1px 品牌色 + 左 4px，评审定案：不改为四边等宽），只改内部布局
 - 已完成：去掉蓝色，改为 `border-border/60 bg-muted/30`，`opacity` 由 75% 改为 100%，整体视觉由 `details` 摘要条承担
 
 **标题行**
@@ -92,7 +92,7 @@
 - 每行 `min-height: 42px`，`padding: 9px 11px`，`rounded-lg`，纵向 `gap: 6px`
 - `hover:not(:disabled)`：`border-color` 品牌色，`bg` 浅，`translateY(-1px)` + 阴影
 - `active:not(:disabled)`：`scale(0.99)`
-- 选中：`border-sky-500` + `bg-sky-500/15`（PicoClaw 品牌色）
+- 选中：`border-sky-500` + `bg-sky-500/15`（Limulus 品牌色）
 
 **TextArea**
 - 评审更正：shadcn `ui/textarea.tsx` 是普通 textarea（无 autoSize prop）；用 `TextareaAutosize`（`react-textarea-autosize` 已在依赖中，`chat-composer.tsx` 先例），`minRows={1} maxRows={4}`，`margin-top: 6px`

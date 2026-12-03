@@ -9,7 +9,7 @@ import (
 // TestAgentCard pins the Agent Card shape demanded by A2A v1.0 and the
 // GroupBridge client (docs/design/a2a/2026-11-27-a2a-server-plan.md 任务 1).
 func TestAgentCard(t *testing.T) {
-	card := NewAgentCard(CardSpec{Name: "虾酱", Description: "PicoClaw 虾酱"}, "http://127.0.0.1:18790", true)
+	card := NewAgentCard(CardSpec{Name: "虾酱", Description: "Limulus 虾酱"}, "http://127.0.0.1:18790", true)
 
 	if card.ProtocolVersion != "1.0" {
 		t.Errorf("protocolVersion = %q, want 1.0", card.ProtocolVersion)
@@ -17,8 +17,8 @@ func TestAgentCard(t *testing.T) {
 	if card.Name != "虾酱" {
 		t.Errorf("name = %q, want 虾酱", card.Name)
 	}
-	if card.Description != "PicoClaw 虾酱" {
-		t.Errorf("description = %q, want PicoClaw 虾酱", card.Description)
+	if card.Description != "Limulus 虾酱" {
+		t.Errorf("description = %q, want Limulus 虾酱", card.Description)
 	}
 	if card.URL != "http://127.0.0.1:18790" {
 		t.Errorf("url = %q, want http://127.0.0.1:18790", card.URL)

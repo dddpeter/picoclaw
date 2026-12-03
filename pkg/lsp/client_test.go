@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/lsp/fakeserver"
+	"github.com/dddpeter/limulus/pkg/lsp/fakeserver"
 )
 
 // TestFakeServerHelper is not a real test: it is the fake-server process
@@ -205,7 +205,7 @@ func TestPoolReusesSessionsAndBreaksFailures(t *testing.T) {
 	// A failing server gets circuit-broken for the process lifetime.
 	bad := fakeServerConfig()
 	bad.Name = "broken"
-	bad.Command = "picoclaw-no-such-lsp-command-xyz"
+	bad.Command = "limulus-no-such-lsp-command-xyz"
 	if _, err := pool.Acquire(context.Background(), bad, dir); err == nil {
 		t.Fatal("expected start failure")
 	}
@@ -309,7 +309,7 @@ func TestShutdownSendsGracefulHandshake(t *testing.T) {
 	marker := filepath.Join(dir, "shutdown.marker")
 	cfg := fakeServerConfig()
 	cfg.Env = fakeserver.Env(nil, true, false)
-	cfg.Env["PICOCLAW_FAKESERVER_SHUTDOWN_MARKER"] = marker
+	cfg.Env["LIMULUS_FAKESERVER_SHUTDOWN_MARKER"] = marker
 
 	c, err := Start(context.Background(), cfg, dir, 3*time.Second)
 	if err != nil {

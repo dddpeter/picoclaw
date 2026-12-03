@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/providers"
-	"github.com/sipeed/picoclaw/pkg/providers/protocoltypes"
-	"github.com/sipeed/picoclaw/pkg/seahorse"
+	"github.com/dddpeter/limulus/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/providers/protocoltypes"
+	"github.com/dddpeter/limulus/pkg/seahorse"
 )
 
 // TestProviderToSeahorseMessage_TextPart (fork, 2026-10-05): a message that

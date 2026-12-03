@@ -1,8 +1,8 @@
 > 返回 [README](../project/README.zh.md)
 
-# 🖥️ PicoClaw 硬件兼容性列表
+# 🖥️ Limulus 硬件兼容性列表
 
-PicoClaw 几乎可以在任何 Linux 设备上运行。本页面记录了已验证的芯片、产品和开发板。
+Limulus 几乎可以在任何 Linux 设备上运行。本页面记录了已验证的芯片、产品和开发板。
 
 **你的硬件不在列表中？** 提交 PR 来添加它！欢迎硬件厂商贡献和联合推广。
 
@@ -59,7 +59,7 @@ PicoClaw 几乎可以在任何 Linux 设备上运行。本页面记录了已验�
 
 ## 2. 已验证的产品（按发布日期排列）
 
-已通过 PicoClaw 测试的消费产品、路由器和工业设备。
+已通过 Limulus 测试的消费产品、路由器和工业设备。
 
 | 年份 | 产品 | 架构 | SoC | 内存 | 类别 |
 |------|------|------|-----|------|------|
@@ -97,7 +97,7 @@ PicoClaw 几乎可以在任何 Linux 设备上运行。本页面记录了已验�
 
 ### Android 手机（通过 Termux）
 
-任何 ARM64 Android 手机（2015 年以后），1GB 以上内存。安装 [Termux](https://github.com/termux/termux-app)，使用 `proot` 运行 PicoClaw。
+任何 ARM64 Android 手机（2015 年以后），1GB 以上内存。安装 [Termux](https://github.com/termux/termux-app)，使用 `proot` 运行 Limulus。
 
 > 参见 [README：在旧 Android 手机上运行](../project/README.zh.md#-run-on-old-android-phones) 获取设置说明。
 
@@ -130,14 +130,14 @@ PicoClaw 几乎可以在任何 Linux 设备上运行。本页面记录了已验�
 
 ```bash
 # 1. 下载适合你架构的版本
-wget https://github.com/sipeed/picoclaw/releases/latest/download/picoclaw_Linux_arm64.tar.gz
-tar xzf picoclaw_Linux_arm64.tar.gz
+wget https://github.com/dddpeter/limulus/releases/latest/download/limulus_Linux_arm64.tar.gz
+tar xzf limulus_Linux_arm64.tar.gz
 
 # 2. 初始化
-./picoclaw onboard
+./limulus onboard
 
 # 3. 测试
-./picoclaw agent -m "Hello, what board am I running on?"
+./limulus agent -m "Hello, what board am I running on?"
 ```
 
 可用构建版本：`linux-amd64`, `linux-arm64`, `linux-arm`, `linux-riscv64`, `linux-loong64`, `linux-mipsle`

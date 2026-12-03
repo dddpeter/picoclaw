@@ -1,12 +1,12 @@
 # MiMo-Code 设计借鉴分析
 
 > 调研对象：`/docs/myworks/MiMo-Code`（小米 MiMoCode，opencode 的 fork，TS/Bun 技术栈）。
-> 本文档梳理其设计中值得 picoclaw 吸收的要点，按优先级排序，并注明与 picoclaw 现有实现的对照。
+> 本文档梳理其设计中值得 limulus 吸收的要点，按优先级排序，并注明与 limulus 现有实现的对照。
 > 调研日期：2026-09-07
 
 ## 背景
 
-MiMoCode 的价值不在代码本身（技术栈、产品形态与 picoclaw 均不同），而在 `docs/harness/` 与 `docs/architecture/` 下的几篇设计文档：
+MiMoCode 的价值不在代码本身（技术栈、产品形态与 limulus 均不同），而在 `docs/harness/` 与 `docs/architecture/` 下的几篇设计文档：
 
 | 文档 | 主题 |
 |---|---|
@@ -36,13 +36,13 @@ MiMoCode 的价值不在代码本身（技术栈、产品形态与 picoclaw 均�
 - **命中后**：重置检测器 → 暂停当前 turn → 将原因与证据写入持久化记录（part 是事实来源，事件仅作低延迟通知）→ 通知用户决策（换执行器 / 原模型换策略重规划）。
 - **幂等**：同一 turn 反复触发需 reset；不向对话无限追加提示文本。
 
-**对 picoclaw 的适配**：实现成本极低（滑动窗口 + Jaccard，零外部依赖）。picoclaw 具备 heartbeat/cron 后台任务与 IM 通道，"检测到死循环 → 主动止损 + 发消息到 channel 附证据"是天然落点。不引入跨 harness 交接（依赖其 skill 生态，与 picoclaw 定位不符），仅吸收检测部分。
+**对 limulus 的适配**：实现成本极低（滑动窗口 + Jaccard，零外部依赖）。limulus 具备 heartbeat/cron 后台任务与 IM 通道，"检测到死循环 → 主动止损 + 发消息到 channel 附证据"是天然落点。不引入跨 harness 交接（依赖其 skill 生态，与 limulus 定位不符），仅吸收检测部分。
 
 ## 二、Bash 输出 Token Efficient 管线（优先级：高）
 
 **来源**：MiMo Token Efficient Mode。
 
-picoclaw 现状：`pkg/tools/shell.go` 已有尾部截断 + 原始输出落盘（`persistFullOutput`），但 inline（送模型）这一路没有清理。MiMo 的三路分流原则——**仅清 inline、不清落盘、预览不动**——与 picoclaw 现有结构天然对齐，只差 inline 清理：
+limulus 现状：`pkg/tools/shell.go` 已有尾部截断 + 原始输出落盘（`persistFullOutput`），但 inline（送模型）这一路没有清理。MiMo 的三路分流原则——**仅清 inline、不清落盘、预览不动**——与 limulus 现有结构天然对齐，只差 inline 清理：
 
 ### 2.1 通用清理管线（按序）
 
@@ -71,14 +71,14 @@ picoclaw 现状：`pkg/tools/shell.go` 已有尾部截断 + 原始输出落盘�
 1. **注入位置**：system-injected 消息附加在 user message 之后，不改写 system prompt。
    - 靠近 query，指令遵循率更高；
    - 不污染前缀，prefix cache 保持稳定；
-   - 可做 turn 级按需注入。picoclaw 有 `pkg/agent/context_cache` 相关实现，此原则对 `pkg/agent/agent_inject.go` 的注入设计是直接参考。
+   - 可做 turn 级按需注入。limulus 有 `pkg/agent/context_cache` 相关实现，此原则对 `pkg/agent/agent_inject.go` 的注入设计是直接参考。
 2. **精确条件触发**：如多 skill 场景仅在引用数 ≥ 2 时注入编排 Reminder；单 skill 或无 skill 完全不感知。避免简单任务被诱发过度规划。
 
 ## 四、Retry Coordinator 补强（优先级：中）
 
 **来源**：retry-coordinator。
 
-picoclaw 已有 `pkg/providers/error_classifier.go`（错误分类）+ `pkg/providers/cooldown.go`（failover 冷却），大方向已覆盖。可补两个细节：
+limulus 已有 `pkg/providers/error_classifier.go`（错误分类）+ `pkg/providers/cooldown.go`（failover 冷却），大方向已覆盖。可补两个细节：
 
 - **副作用边界（replaySafe）**：收到 tool-call 之后再遇到 stream 错误，禁止自动重放整个 model step——只能保存当前工具状态并终止本轮，防止工具副作用重复执行。
 - **persistent network retry**：仅针对 request 建立阶段的纯连接失败，允许长时间等待网络恢复（5s 起步、60s 封顶、无 jitter、受 deadline/AbortSignal 约束），区别于"换 provider"的 failover 路径；quota/auth/context overflow 不适用。
@@ -88,9 +88,9 @@ picoclaw 已有 `pkg/providers/error_classifier.go`（错误分类）+ `pkg/prov
 
 | 项 | 理由 |
 |---|---|
-| Orchestrator 子会话模式（session 工具 8 verb、worktree 隔离、审批转发） | 工程量大；picoclaw 的多 agent 注册 + IM 通知模型已部分覆盖 |
+| Orchestrator 子会话模式（session 工具 8 verb、worktree 隔离、审批转发） | 工程量大；limulus 的多 agent 注册 + IM 通知模型已部分覆盖 |
 | QuickJS `exec` 微内核 / GPT 专属工具 ABI | Go 等价物为 goja，收益不明显；可留作备忘："按模型路由系统提示词 + 工具集裁剪" |
-| 跨 harness hand-off（拉起 Codex/Claude CLI 子进程） | 依赖其 skill 生态与 CLI 形态，与 picoclaw 定位不符 |
+| 跨 harness hand-off（拉起 Codex/Claude CLI 子进程） | 依赖其 skill 生态与 CLI 形态，与 limulus 定位不符 |
 
 ## 落地建议
 
@@ -100,10 +100,10 @@ picoclaw 已有 `pkg/providers/error_classifier.go`（错误分类）+ `pkg/prov
 
 ## 评审结论与实施范围（2026-09-07，Peter 确认）
 
-对照 picoclaw 现状复核后，本文档两处对照需修正：
+对照 limulus 现状复核后，本文档两处对照需修正：
 
-1. **redact 收益与现有机制重叠**：picoclaw 已有全局敏感数据过滤 `Config.FilterSensitiveData`（`pkg/config/config.go`，默认开启，覆盖所有送模型内容）。为 shell inline 再做一层 redact 与之重复，且当前部署已主动关闭全局过滤（误伤敏感），此子层不实施。
-2. **`pkg/agent/context_cache` 不存在**：第三项的现状描述有误，picoclaw 无此目录。
+1. **redact 收益与现有机制重叠**：limulus 已有全局敏感数据过滤 `Config.FilterSensitiveData`（`pkg/config/config.go`，默认开启，覆盖所有送模型内容）。为 shell inline 再做一层 redact 与之重复，且当前部署已主动关闭全局过滤（误伤敏感），此子层不实施。
+2. **`pkg/agent/context_cache` 不存在**：第三项的现状描述有误，limulus 无此目录。
 
 采纳决定：
 
@@ -112,4 +112,4 @@ picoclaw 已有 `pkg/providers/error_classifier.go`（错误分类）+ `pkg/prov
 | 一 Try-Best | **采纳（最小版）** | 先做 `bash_retry`（命令归一化 + 连续 3 次失败且输出无变化）与 `edit_streak`（连续 4 次编辑类调用）两个信号；命中后在工具结果中注入警示让模型自行重规划，不直接终止 turn；`edit_repeat`（shingle/Jaccard）与止损通知留二期观察 |
 | 二 输出清理 | **采纳（精简版）** | progress（折叠 `\r`）/ ansi（剥转义）/ longline（超长行压缩）三层 + never-worse 守门 + 命令级 passthrough；不做 redact 子层与形状剪裁 |
 | 三 指令下沉 | 不立项 | 设计原则，随注入类功能迭代参考，不单独改造 |
-| 四 Retry 补强 | 不立项 | replaySafe 场景在 picoclaw 架构下不成立（重试发生于工具执行前）；长等待重试对 IM bot 是负优化，快速失败更合适 |
+| 四 Retry 补强 | 不立项 | replaySafe 场景在 limulus 架构下不成立（重试发生于工具执行前）；长等待重试对 IM bot 是负优化，快速失败更合适 |

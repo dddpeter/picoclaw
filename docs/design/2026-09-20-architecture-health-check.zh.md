@@ -1,4 +1,4 @@
-# picoclaw 架构体检记录（2026-09-20）
+# limulus 架构体检记录（2026-09-20）
 
 > 状态：**仅诊断，未改动任何代码；重构批次待批准**。
 > 可视化版本见同目录 `architecture-health-check-2026-09.html`。
@@ -88,7 +88,7 @@
 
 ### P2-8 双工厂并存
 
-- `providers.CreateProvider`（`legacy_provider.go:26`，仅 `pkg/gateway/gateway.go:402` 与 `cmd/picoclaw/internal/agent/helpers.go:42` 两个生产调用点）vs `providers.CreateProviderFromConfig`（新工厂）。
+- `providers.CreateProvider`（`legacy_provider.go:26`，仅 `pkg/gateway/gateway.go:402` 与 `cmd/limulus/internal/agent/helpers.go:42` 两个生产调用点）vs `providers.CreateProviderFromConfig`（新工厂）。
 - **最小重构**：迁移 2 个调用点后删除旧工厂（或改一行委托）；给 `factory.go` / `factory_provider.go` 分工加包注释。0.5 天。全库"删除收益/成本比"最高项。
 
 ### P2-9 命名混乱（改文档不改名）
@@ -122,7 +122,7 @@
 ## 方法论与局限
 
 - 图谱指标（cognitive/complexity/loop_depth/linear_scan_in_loop 等）为静态分析；全部 P0/P1 结论均经源码 grep/read 交叉验证。
-- 设计性排除目录（`pkg/agent/sessions`、`cmd/picoclaw/internal/onboard`）已用文件系统补查。
+- 设计性排除目录（`pkg/agent/sessions`、`cmd/limulus/internal/onboard`）已用文件系统补查。
 - SIMILAR_TO 边无权重属性，重复判定用排序交集法（行序不计），647 行是去重后下界。
 - `linear_scan_in_loop` 提示的 O(n²) 需 benchmark 证实后再优化。
 - 所有方案遵循 fork 行为红线（AGENTS.md）：开放默认三件套、`streamRoundTripper` 语义、`*bool` 配置指针类型、命令路径不拿无超时写锁，均不得"修"掉。
@@ -191,7 +191,7 @@ d0318925 feat(web): 提示词模板增加项目上下文、流式空态布局与
 
 ```
 # 重建图谱（full 模式）
-mcp_codebase-memory_index_repository(mode="full", repo_path="D:\\code\\picoclaw")
+mcp_codebase-memory_index_repository(mode="full", repo_path="D:\\code\\limulus")
 
 # 取 Method 的精确属性（含 cognitive/complexity/linear_scan_in_loop）
 mcp_codebase-memory_search_graph(
@@ -318,8 +318,8 @@ C.4 的初稿判断过宽：当时的 28 条 `--- FAIL` 里有 **6 条是确定�
 | pkg/agent | `TestSeahorseRealLoopNoDuplicateMessages`、`TestSeahorseSteeringMessageIngested`、`TestSeahorseAssemblePreservesActiveToolTurnAcrossSanitization`、`TestSeahorseSummarizeSkipsCondensedWhenBelowThreshold` | `45e61ead` 将 fresh_tail 32→128：常量引用被机械替换，测试内硬编码的 32 及其派生尺寸（leaf chunk、depth 填充量）未同步 |
 | pkg/evolution | `TestReviewDraft_QuarantinesInvalidTargetSkillName` | `153614bc` 放宽技能名校验：`weather_helper` 这类下划线名已合法 |
 | pkg/tools/integration | `TestInstallSkillToolRejectsInvalidInstalledSkill` | 同上；且 loader 现在「声明名非法→回退目录名」，坏名字不再能制造非法技能，fixture 改用**缺 `description`**（`validate()` 仍强制要求） |
-| cmd/picoclaw/internal/skills | `TestSkillsInstallFromRegistryRejectsInvalidSkillArchive` | 同上 |
-| cmd/picoclaw | `TestNewPicoclawCommand` | fork 新增顶级 `plugin` 子命令（`cmd/picoclaw/main.go:144`），测试仍钉着 14 项旧清单 |
+| cmd/limulus/internal/skills | `TestSkillsInstallFromRegistryRejectsInvalidSkillArchive` | 同上 |
+| cmd/limulus | `TestNewLimulusCommand` | fork 新增顶级 `plugin` 子命令（`cmd/limulus/main.go:144`），测试仍钉着 14 项旧清单 |
 
 验证：六项聚焦跑全绿、`gofmt -l` 干净；全量失败集 28 → **25 条**，无新增失败。
 
@@ -330,14 +330,14 @@ C.4 的初稿判断过宽：当时的 28 条 `--- FAIL` 里有 **6 条是确定�
 | pkg/agent（97s） | ~~4× TestSeahorse*（RealLoop/Steering/Assemble/Summarize）~~ → 已修（C.8 同根因顺手修复：engine 未 Close 致 sqlite 句柄悬空，TempDir 清理失败） | （移入「已修」，白名单减 4） |
 | pkg/audio/asr | `TestAudioModelTranscriberTranscribe/unsupported_audio_format` | 报错串内嵌 Windows 转义路径（`"C:\\\\..."`），与期望判等不匹配 |
 | pkg/channels/deltachat | `TestResolveServerPathUsesPATH` | 依赖外部 `deltachat-rpc-server`，本机不在 PATH |
-| pkg/isolation | `TestResolveInstanceRoot_UsesPicoclawHome`、`TestValidateExposePaths`、`TestMergeExposePaths_OverrideByTarget`、`TestPrepareCommand_AppliesUserEnv` | Windows 路径分隔符/绝对路径判定；`expose_paths` 被 `platform_windows.go` 设计性拒绝；`create restricted primary token: Invalid access to memory location` |
+| pkg/isolation | `TestResolveInstanceRoot_UsesLimulusHome`、`TestValidateExposePaths`、`TestMergeExposePaths_OverrideByTarget`、`TestPrepareCommand_AppliesUserEnv` | Windows 路径分隔符/绝对路径判定；`expose_paths` 被 `platform_windows.go` 设计性拒绝；`create restricted primary token: Invalid access to memory location` |
 | pkg/migrate/internal | `TestResolveWorkspace`、`TestRelPath` | 期望 `/home/...`、`a/b`，实得 `\home\...`、`a\b` |
 | pkg/migrate/sources/openclaw | `TestResolveSourceHomeWithTilde` | 期望 `C:\Users\dddpe\openclaw`，实得 `C:\Users\dddpe/openclaw`（混合分隔符） |
 | pkg/pid | `TestWritePidFile` | Windows 不落实 POSIX 模式：`file permission = 666, want 0600` |
 | pkg/tools（54s） | 7× `TestShellTool_*` | 本机 shell 工具走 PowerShell 而非 POSIX sh：`&&` 不被支持、`2>/dev/null` 被判为工作目录外路径、`/etc/passwd` 不存在、`$?` 退出码语义不成立 |
-| cmd/picoclaw/internal | `TestGetConfigPath` | 测试改写 `HOME` 覆盖家目录，Windows 上 `os.UserHomeDir()` 读 `USERPROFILE`，覆盖不生效 |
-| cmd/picoclaw/internal/mcp | `TestMCPAddRejectsNonExecutableLocalCommand` | Windows 无「可执行位」，无法据权限位拒绝本地命令 |
-| cmd/picoclaw/internal/model | `TestSetDefaultModel_SaveConfigError` | 用 chmod 造只读目录使写配置失败，Windows 忽略 chmod；**该用例失败后 panic，整个包提前中断**，故该包其余用例在 Windows 上「是否通过」不可证 |
+| cmd/limulus/internal | `TestGetConfigPath` | 测试改写 `HOME` 覆盖家目录，Windows 上 `os.UserHomeDir()` 读 `USERPROFILE`，覆盖不生效 |
+| cmd/limulus/internal/mcp | `TestMCPAddRejectsNonExecutableLocalCommand` | Windows 无「可执行位」，无法据权限位拒绝本地命令 |
+| cmd/limulus/internal/model | `TestSetDefaultModel_SaveConfigError` | 用 chmod 造只读目录使写配置失败，Windows 忽略 chmod；**该用例失败后 panic，整个包提前中断**，故该包其余用例在 Windows 上「是否通过」不可证 |
 
 ### 基线用法
 
@@ -394,7 +394,7 @@ C.4 的初稿判断过宽：当时的 28 条 `--- FAIL` 里有 **6 条是确定�
 **实现**：
 
 - `pkg/tools/output_budget.go`：`ApplyOutputBudget`（保尾 + UTF-8 边界安全 + `[output truncated: kept the last N of M bytes]` 前置提示，与 shell 的 TruncateTail 保尾语义一致）；`DefaultToolOutputBytes = 128KB`，刻意高于全部内置工具自身预算（read_file 64KB、shell 50KB）——内置工具永不触发、无双层截断提示，纯拀 MCP/第三方无预算输出。
-- 配置 `tools.max_tool_output_bytes`（0=默认 128KB，负=无限制，env `PICOCLAW_TOOLS_MAX_TOOL_OUTPUT_BYTES`）；`ToolRegistry.SetMaxOutputBytes` 注入，`ExecuteWithContext` 在 `normalizeToolResult` 之后仅截 `ForLLM`（ForUser 走聊天侧不进上下文，不动）。
+- 配置 `tools.max_tool_output_bytes`（0=默认 128KB，负=无限制，env `LIMULUS_TOOLS_MAX_TOOL_OUTPUT_BYTES`）；`ToolRegistry.SetMaxOutputBytes` 注入，`ExecuteWithContext` 在 `normalizeToolResult` 之后仅截 `ForLLM`（ForUser 走聊天侧不进上下文，不动）。
 - **两条路径都覆盖**：同步路走 registry 出口；async 回调（`pipeline_execute_loop.go`）绕过 registry 同步出口，在 `ContentForLLM()` 后补 ApplyOutputBudget。
 - 日志卫生：`ExecuteWithContext` 的 Info 级全量 args（shell 命令带 token 会落盘）改为 `utils.Truncate(json, 200)` 预览，与 toolloop.go/流式面板同构。
 

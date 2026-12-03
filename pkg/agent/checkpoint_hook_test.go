@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/config"
-	runtimeevents "github.com/sipeed/picoclaw/pkg/events"
-	"github.com/sipeed/picoclaw/pkg/snapshot"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/config"
+	runtimeevents "github.com/dddpeter/limulus/pkg/events"
+	"github.com/dddpeter/limulus/pkg/snapshot"
 )
 
 func newTestCheckpointHook(t *testing.T, restrict bool) (*CheckpointHook, *snapshot.Store, string) {
@@ -23,7 +23,7 @@ func newTestCheckpointHookCfg(
 	cfg config.CheckpointConfig,
 ) (*CheckpointHook, *snapshot.Store, string) {
 	t.Helper()
-	t.Setenv(config.EnvHome, t.TempDir()) // isolate ~/.picoclaw (checkpoint root)
+	t.Setenv(config.EnvHome, t.TempDir()) // isolate ~/.limulus (checkpoint root)
 	ws := t.TempDir()
 	store, err := snapshot.NewStore(filepath.Join(config.GetHome(), "checkpoints"), snapshot.Config{
 		MaxFileSize: cfg.MaxFileSize, TrackExec: cfg.TrackExec,
@@ -246,7 +246,7 @@ func TestCheckpointHook_LateTurnEndIgnored(t *testing.T) {
 
 // TestCheckpointHook_MountWiring pins the agent_init wiring: the hook and
 // store are mounted only when tools.checkpoint.enabled is true, and the
-// store root follows PICOCLAW_HOME.
+// store root follows LIMULUS_HOME.
 func TestCheckpointHook_MountWiring(t *testing.T) {
 	t.Setenv(config.EnvHome, t.TempDir())
 
@@ -262,7 +262,7 @@ func TestCheckpointHook_MountWiring(t *testing.T) {
 		t.Fatal("checkpoint store must be mounted when tools.checkpoint.enabled=true")
 	}
 	if _, err := os.Stat(filepath.Join(config.GetHome(), "checkpoints")); err != nil {
-		t.Fatalf("store root not created under PICOCLAW_HOME: %v", err)
+		t.Fatalf("store root not created under LIMULUS_HOME: %v", err)
 	}
 }
 

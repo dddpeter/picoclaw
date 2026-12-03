@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/sipeed/picoclaw/pkg/config"
+	"github.com/dddpeter/limulus/pkg/config"
 )
 
 // Low-progress loop detection, borrowed from MiMoCode's Try-Best design

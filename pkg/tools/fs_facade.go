@@ -3,8 +3,8 @@ package tools
 import (
 	"regexp"
 
-	"github.com/sipeed/picoclaw/pkg/media"
-	fstools "github.com/sipeed/picoclaw/pkg/tools/fs"
+	"github.com/dddpeter/limulus/pkg/media"
+	fstools "github.com/dddpeter/limulus/pkg/tools/fs"
 )
 
 type (

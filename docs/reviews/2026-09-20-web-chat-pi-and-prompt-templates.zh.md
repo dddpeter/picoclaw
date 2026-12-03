@@ -161,10 +161,10 @@ useEffect(() => { getPromptTemplates().then(list => setStored(list)) ... }, [t])
 
 ```powershell
 # 后端模板测试
-cd D:\code\picoclaw
+cd D:\code\limulus
 go test ./web/backend/api/ -run PromptTemplates -v
 
 # 前端构建（tsc + vite）
-cd D:\code\picoclaw\web\frontend
+cd D:\code\limulus\web\frontend
 pnpm run build
 ```

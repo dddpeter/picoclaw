@@ -1,4 +1,4 @@
-// PicoClaw - Ultra-lightweight personal AI agent
+// Limulus - Ultra-lightweight personal AI agent
 
 package agent
 
@@ -8,11 +8,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/logger"
-	"github.com/sipeed/picoclaw/pkg/providers"
-	"github.com/sipeed/picoclaw/pkg/session"
+	"github.com/dddpeter/limulus/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/session"
 )
 
 // Restart recovery (fork feature, docs/design/long-task-execution.zh.md §3):
@@ -37,7 +37,7 @@ import (
 // mid-tool-loop may have executed tools whose results were never persisted —
 // the seal marks them "result unknown, re-check" precisely because re-running
 // them after "继续" may duplicate side effects. There is no mid-turn
-// checkpoint/resume in picoclaw by design: the in-flight LLM generation is
+// checkpoint/resume in limulus by design: the in-flight LLM generation is
 // never persisted, IM channels favor "notify + user says 继续", and the
 // marker schema stays minimal (session/agent/model/started_at). If the
 // marker schema ever grows, follow the one-way version gate: reject markers

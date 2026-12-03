@@ -46,13 +46,13 @@ const rehypePlugins: PluggableList = [
  * the [file:/image:...] tags embedded in message content are the most
  * visible affordance in a bubble, so they must open the preview dock —
  * plain text would read as a dead link to the user. Rewritten to a
- * picoclaw-file: scheme the shared link renderer intercepts. */
+ * limulus-file: scheme the shared link renderer intercepts. */
 const FILE_TAG_RE = /\[(file|image|audio|video):([^\]\s]+)\]/g
 
 function embedFileTags(text: string): string {
   return text.replace(FILE_TAG_RE, (_match, _kind: string, path: string) => {
     const name = path.split("/").pop() || path
-    return `📎 [${name}](picoclaw-file:${path})`
+    return `📎 [${name}](limulus-file:${path})`
   })
 }
 
@@ -87,11 +87,11 @@ export const Markdown = memo(function Markdown({
 })
 
 /** 正文里的外链一律新窗口打开（`target=_blank` + `rel`）；
- * picoclaw-file: 链接是内联文件 tag 的化身——点击打开右侧预览。 */
+ * limulus-file: 链接是内联文件 tag 的化身——点击打开右侧预览。 */
 function MdLink({ href, children, ...rest }: JSX.IntrinsicElements["a"]) {
   const target = String(href ?? "")
-  if (target.startsWith("picoclaw-file:")) {
-    const path = decodeURIComponent(target.slice("picoclaw-file:".length))
+  if (target.startsWith("limulus-file:")) {
+    const path = decodeURIComponent(target.slice("limulus-file:".length))
     return (
       <button
         type="button"

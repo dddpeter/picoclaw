@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/memory"
-	"github.com/sipeed/picoclaw/pkg/providers"
-	"github.com/sipeed/picoclaw/pkg/snapshot"
+	"github.com/dddpeter/limulus/pkg/memory"
+	"github.com/dddpeter/limulus/pkg/providers"
+	"github.com/dddpeter/limulus/pkg/snapshot"
 )
 
 // newVersionsTestHandler builds a Handler with one session whose workspace
@@ -42,7 +42,7 @@ func newVersionsTestHandler(t *testing.T) (*http.ServeMux, string, *snapshot.Ver
 		t.Fatalf("AddFullMessage(second): %v", err)
 	}
 
-	t.Setenv("PICOCLAW_HOME", t.TempDir())
+	t.Setenv("LIMULUS_HOME", t.TempDir())
 	ws := t.TempDir()
 	store, err := snapshot.NewStore(snapshot.DefaultRoot(), snapshot.Config{})
 	if err != nil {

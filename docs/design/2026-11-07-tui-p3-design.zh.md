@@ -59,7 +59,7 @@ resolved[i] = picked(去 sentinel) + (其他? [other]) join("; ")；空 = 未答
 
 - 编辑器解析：`$EDITOR` → `$VISUAL` → 平台默认（Windows `notepad`，其余 `vi`）。值含空格按 shell 字段切分（支持 `code --wait`）。
 - Windows 下经 `cmd /c` 包一层（.cmd shim 如 `code.cmd` 无法被 exec 直启；pi 同款 shell 处理）。
-- 流程：composer 当前内容写 `%TMP%/picoclaw-ask-<rand>/prompt.md` → `tea.ExecProcess`（TUI 暂停，终端交还编辑器）→ 退出码 0：读回文件（去 BOM、去单个尾换行）回填 composer 并 re-focus，**不自动发送**；非 0 或启动失败：action 行提示「编辑器退出码 N，内容未变」。
+- 流程：composer 当前内容写 `%TMP%/limulus-ask-<rand>/prompt.md` → `tea.ExecProcess`（TUI 暂停，终端交还编辑器）→ 退出码 0：读回文件（去 BOM、去单个尾换行）回填 composer 并 re-focus，**不自动发送**；非 0 或启动失败：action 行提示「编辑器退出码 N，内容未变」。
 - 只读会话禁用（composer 本就禁用）。
 
 ## 3. bell 通知
@@ -91,7 +91,7 @@ resolved[i] = picked(去 sentinel) + (其他? [other]) join("; ")；空 = 未答
 ## 6. 代码落点
 
 ```
-cmd/picoclaw/internal/tui/
+cmd/limulus/internal/tui/
   askflow.go      新增：答题状态机纯函数（移植 ask-flow.ts，可单测）
   overlay.go      + overlayAsk：渲染（选项/chip/review/输入行）与键路由接入
   editor.go       新增：外部编辑器（editor 解析、临时文件、ExecProcess）

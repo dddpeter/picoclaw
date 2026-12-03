@@ -16,7 +16,7 @@ import { HTML_PREVIEW_SANDBOX, isolateHtmlPreview } from "./html-preview"
 import type { PreviewMode } from "./preview-mode"
 
 /**
- * File preview renderer (design §5.6): the server's X-Picoclaw-File-Kind
+ * File preview renderer (design §5.6): the server's X-Limulus-File-Kind
  * header is authoritative; large text falls back to plain <pre>.
  */
 
@@ -40,14 +40,14 @@ async function fetchPreview(path: string): Promise<PreviewFetch> {
     if (res.status === 404) throw new Error("notfound")
     throw new Error(`http-${res.status}`)
   }
-  const kindHeader = res.headers.get("X-Picoclaw-File-Kind") ?? "binary"
+  const kindHeader = res.headers.get("X-Limulus-File-Kind") ?? "binary"
   const kind = (
     ["text", "image", "audio", "video", "binary"] as const
   ).includes(kindHeader as PreviewFetch["kind"])
     ? (kindHeader as PreviewFetch["kind"])
     : "binary"
-  const filename = res.headers.get("X-Picoclaw-File-Name")
-    ? decodeURIComponent(res.headers.get("X-Picoclaw-File-Name") as string)
+  const filename = res.headers.get("X-Limulus-File-Name")
+    ? decodeURIComponent(res.headers.get("X-Limulus-File-Name") as string)
     : path.split("/").pop() || path
 
   const fetchResult: PreviewFetch = { kind, filename, url }

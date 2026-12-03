@@ -7,6 +7,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **项目全面更名 picoclaw → limulus（fork §31）**：上游 sipeed/picoclaw 已停止维护、fork 转正为唯一开发主线，仓库身份全面更名——go module `github.com/dddpeter/limulus`（import 1649 处重写）、命令包 `cmd/picoclaw`→`cmd/limulus`、二进制 `limulus`/`limulus-launcher`、配置目录 `~/.picoclaw`→`~/.limulus`、env 键 `PICOCLAW_*`→`LIMULUS_*`、CLI banner 重绘 LIMULUS、自动更新器生产仓库指向 `dddpeter/limulus`。**刻意保留**：渠道类型键 `"pico"` 与 Pico Protocol（wire 协议名）、LICENSE 上游版权行、指向上游仓库的历史引用。部署机迁移：`~/.picoclaw` 整目录 mv + unit 换名（`limulus-launcher.service`）+ crontab 路径更新。
+
 ## [0.6.2] - 2026-11-21
 
 > 本版本为缺陷修复版（1 commit），未同步上游新提交。
@@ -153,7 +157,7 @@
   - 撤销：`/revert` 撤最近版本、`/revert <id>` 级联回滚、`/revert list` 列版本；撤销即消费（重复执行继续回溯）；turn 活跃时拒绝恢复、list 始终可用；完成向会话 pico 客户端广播 `revert.status`（带 seq 入补发环）
   - 诚实降级：超限/预算耗尽条目记录 `stored=false` + 原因，revert 时如实列出"内容未保留"；版本数/磁盘预算淘汰最老版本（最新版本软保护）；walk 不完整（错误/2 万文件截断）不产生任何归因
   - Web 只读接口：`GET /api/sessions/{id}/versions` 与 `.../versions/{version}/diff`（diff 已过 API key 掩码；存储原文不掩码保证字节级恢复）
-  - 存储在 `~/.picoclaw/checkpoints/`（工作区之外）；配置与行为详见 `docs/guides/configuration.zh.md`「工作区快照与撤销」
+  - 存储在 `~/.limulus/checkpoints/`（工作区之外）；配置与行为详见 `docs/guides/configuration.zh.md`「工作区快照与撤销」
 - **入站 message.send 幂等去重（trae borrowing §2.2）**：服务端按 (session, 帧 ID) 记录最近接受的请求，重连/重发同 ID 回 `message.ack` 而不再起第二个 turn；投递失败回滚窗口记录；空 ID 客户端行为不变
 - **出站事件序号与断线补发——网关侧（trae borrowing §一，配套 TUI P2）**：session 广播帧单调 seq + 环形缓冲，重连 `?last_seq=N` 精确重放缺口，缺口过大如实报 `stream.catchup`
 - **TUI P3：问询答题浮层 + 外部编辑器 + bell + 图片粘贴（设计 `docs/design/2026-11-07-tui-p3-design.zh.md`，零服务端改动）**：
@@ -181,7 +185,7 @@
 ### Fixed
 
 - 快照实现评审批（独立复审 + 逐条亲证）：exec 扫描 walk 不完整（错误/文件数截断）时不再产生 created/deleted 归因（原缺陷可使 /revert 误删真实文件）；TurnCapture 并发锁（hook 超时放弃 goroutine 与 turn_end 提交的 fatal map race）；diff 先 stat 后读（turn 内文件膨胀的 OOM 向量）+ 版本 diff 总量 8MB 封顶；版本号数值排序（v1000+ 字典序翻转会使 /revert 盖错内容）；/revert busy 分支不再漏进 steering 队列；网关 pico 回调接线移到 reload 之后；缓存失效诚实降级等 8 项（详见 d2e058a4）
-- `TestNewPicoclawCommand` 补上 P1 遗漏的 `tui` 子命令断言（P1 引入子命令时未同步测试清单）
+- `TestNewLimulusCommand` 补上 P1 遗漏的 `tui` 子命令断言（P1 引入子命令时未同步测试清单）
 
 ## [0.5.4] - 2026-11-01
 
@@ -274,12 +278,12 @@
 - 卡死三层防护：stall watchdog 强制释放 + 长任务进度心跳（闲置超阈值发布进度步骤）+ 前端卡死提示；`turn_status` 重连信号（页面刷新不再丢失回合状态）
 
 **Web / TUI / 飞书**
-- `picoclaw tui` 终端客户端（网关客户端型，参考 pi 设计语言：token 色板/背景色块消息/会话历史）
+- `limulus tui` 终端客户端（网关客户端型，参考 pi 设计语言：token 色板/背景色块消息/会话历史）
 - web：`/mcp` 管理页（卡片编辑/草稿/连接测试/运行徽章）、回合状态栏（耗时/模型/API 次数/用量/上下文）、聊天 markdown 渲染升级、会话列表全渠道、频道侧边栏改版、五套主题切换
 - 飞书：流式卡片过程面板（续段标识、上下文用量条、LLM 缓存命中 footer、width_mode=fill）
 
 **其它**
-- cron 热重载（改任务不再重启网关）与唤醒门、自动化建议、蓝图模板与 `/learn` 命令；`/new` 改为归档轮换（旧对话独立成档）；品牌层重设计 PicoClaw → Limulus（鲎）；web 控制台五套主题切换（参考 metacubexd 调色板模型，含防闪烁引导与旧值兼容）
+- cron 热重载（改任务不再重启网关）与唤醒门、自动化建议、蓝图模板与 `/learn` 命令；`/new` 改为归档轮换（旧对话独立成档）；品牌层重设计 Limulus → Limulus（鲎）；web 控制台五套主题切换（参考 metacubexd 调色板模型，含防闪烁引导与旧值兼容）
 
 ### Changed
 - **审批 builtin 默认启用**（升级冲击）：存量配置若从未写 `hooks.builtins.approval`，升级后 `git push`/`git reset --hard`/`git clean`/brew/pip/npm uninstall 六条模式开箱即弹出审批卡（fail-closed，cron/心跳回合同样生效）；显式 `"enabled": false` 关闭（见 docs/guides/configuration.zh.md「升级冲击」）
@@ -331,7 +335,7 @@
 - exec 子进程 Windows Job Object 整树击杀：启动后挂 job，终止优先 TerminateJobObject（不依赖 taskkill 的 PPID 走查），失败降级 taskkill；不带 KILL_ON_JOB_CLOSE，正常完成时有意存活的 daemon 不被误杀
 - /stop 中止语义：会话历史封口保留（给悬空 tool_calls 补合成结果），不再回滚抹除——新会话首 turn 被 /stop 后记录不再丢失
 - HardAbort 看门狗：turn goroutine 卡死（如阻塞在忽略取消的 I/O 上）10s 宽限后强制释放会话注册，会话不再永久 busy（此前唯一恢复手段是重启网关）
-- 安装包版本注入（iscc /DMyAppVersion=<ver>）与产物命名 PicoClawSetup-<version>.exe
+- 安装包版本注入（iscc /DMyAppVersion=<ver>）与产物命名 LimulusSetup-<version>.exe
 
 ### Fixed
 - exec 输出等待有界化（cmd.WaitDelay 5s + exec.ErrWaitDelay 识别）：/stop 或超时击杀进程后不再永久阻塞在管道 EOF 等待；命令正常退出但 daemon 持有输出管道时立即以成功+附注返回（此前 exec 假挂到 daemon 退出，agent-browser 场景"卡住只能重启"的根源）
@@ -349,7 +353,7 @@
 
 ### Added
 - 首启向导（first-run wizard），首次启动检测并引导用户完成必要配置
-- `picoclaw doctor` 健康检查命令，覆盖配置 / 渠道 / MCP / 安全档位
+- `limulus doctor` 健康检查命令，覆盖配置 / 渠道 / MCP / 安全档位
 - 安全档位（safety tier）机制，按场景分级启用 deny 规则
 - 并发默认 P0 四件套（gateway watchdog 探活自愈）
 - 聊天反馈 turn 计时 + 停滞警告 + 可靠收尾（避免长 turn 静默卡死）
@@ -370,8 +374,8 @@
 - 11 commits 自 v0.3.2
 - 对应 tag：`v0.3.3`
 
-[Unreleased]: https://github.com/dddpeter/picoclaw/compare/v0.6.2...HEAD
-[0.6.2]: https://github.com/dddpeter/picoclaw/compare/v0.6.1...v0.6.2
-[0.6.1]: https://github.com/dddpeter/picoclaw/compare/v0.6.0...v0.6.1
-[0.6.0]: https://github.com/dddpeter/picoclaw/compare/v0.5.6...v0.6.0
-[0.5.6]: https://github.com/dddpeter/picoclaw/compare/v0.5.5...v0.5.6
+[Unreleased]: https://github.com/dddpeter/limulus/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/dddpeter/limulus/compare/v0.6.1...v0.6.2
+[0.6.1]: https://github.com/dddpeter/limulus/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/dddpeter/limulus/compare/v0.5.6...v0.6.0
+[0.5.6]: https://github.com/dddpeter/limulus/compare/v0.5.5...v0.5.6

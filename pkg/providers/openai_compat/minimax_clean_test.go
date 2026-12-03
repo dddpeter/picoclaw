@@ -8,7 +8,7 @@ import (
 )
 
 // realWorldLeak reproduces the field sample: the model prints a pseudo
-// tool-call as text (parroting picoclaw's seahorse history format), with the
+// tool-call as text (parroting limulus's seahorse history format), with the
 // MiniMax encoded boundary glitch-decoded before each close tag.
 func realWorldLeak() string {
 	return "[tool_use: \"exec\", \"command\": \"python3 <<'PYEOF'\n" +

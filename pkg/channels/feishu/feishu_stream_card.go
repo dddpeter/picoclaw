@@ -1,4 +1,4 @@
-// PicoClaw - Ultra-lightweight AI agent
+// Limulus - Ultra-lightweight AI agent
 
 package feishu
 
@@ -10,7 +10,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/sipeed/picoclaw/pkg/bus"
+	"github.com/dddpeter/limulus/pkg/bus"
 )
 
 // Feishu CardKit 2.0 element IDs used by the streaming card. Elements are

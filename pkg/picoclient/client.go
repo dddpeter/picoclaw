@@ -13,7 +13,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/gorilla/websocket"
 
-	pico "github.com/sipeed/picoclaw/pkg/channels/pico"
+	pico "github.com/dddpeter/limulus/pkg/channels/pico"
 )
 
 // ConnState describes the client's connection lifecycle.

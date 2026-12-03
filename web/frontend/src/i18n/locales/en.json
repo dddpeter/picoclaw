@@ -625,7 +625,7 @@
         "genericField": "Used to configure {{field}}.",
         "broker": "MQTT broker address.",
         "mqttAgentId": "Unique identifier for this instance, used to build the topic path.",
-        "topicPrefix": "Topic prefix. Defaults to /picoclaw.",
+        "topicPrefix": "Topic prefix. Defaults to /limulus.",
         "mqttUsername": "Broker authentication username (optional).",
         "mqttPassword": "Broker authentication password (optional).",
         "mqttClientId": "MQTT client ID. Leave blank to auto-generate.",
@@ -1215,7 +1215,7 @@
       "project": {
         "title": "Project context",
         "desc": "Point this session at a project directory",
-        "prompt": "For this session, treat the following project directory as the working target:\n\n<replace with the absolute path, e.g. d:/code/picoclaw>\n\nRequirements:\n1. First read AGENTS.md / README.md / CLAUDE.md in that directory and summarize build, test and collaboration conventions\n2. Every command (exec cwd) and file read/write must be rooted at that directory — never write into ~/.picoclaw/workspace\n3. Report: project type, build / test / run commands, current git branch and working tree state\n\nReport only — do not modify any files."
+        "prompt": "For this session, treat the following project directory as the working target:\n\n<replace with the absolute path, e.g. d:/code/limulus>\n\nRequirements:\n1. First read AGENTS.md / README.md / CLAUDE.md in that directory and summarize build, test and collaboration conventions\n2. Every command (exec cwd) and file read/write must be rooted at that directory — never write into ~/.limulus/workspace\n3. Report: project type, build / test / run commands, current git branch and working tree state\n\nReport only — do not modify any files."
       },
       "setup": {
         "title": "Repo setup",

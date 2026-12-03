@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	"github.com/sipeed/picoclaw/pkg/lsp"
-	toolshared "github.com/sipeed/picoclaw/pkg/tools/shared"
+	"github.com/dddpeter/limulus/pkg/config"
+	"github.com/dddpeter/limulus/pkg/lsp"
+	toolshared "github.com/dddpeter/limulus/pkg/tools/shared"
 )
 
 // editDiagnosticsMaxPerFile caps injected diagnostic lines (opencode

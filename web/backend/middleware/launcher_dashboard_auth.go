@@ -14,7 +14,7 @@ import (
 )
 
 // LauncherDashboardCookieName is the HttpOnly cookie set after a successful password login.
-const LauncherDashboardCookieName = "picoclaw_launcher_auth"
+const LauncherDashboardCookieName = "limulus_launcher_auth"
 
 // launcherDashboardSessionMaxAgeSec is the dashboard session cookie lifetime (31 days).
 const launcherDashboardSessionMaxAgeSec = 31 * 24 * 3600

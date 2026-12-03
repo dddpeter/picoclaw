@@ -25,7 +25,7 @@ func comSpec() string {
 
 // trackForTermination assigns the freshly started process to a job object
 // carrying JOB_OBJECT_LIMIT_KILL_ON_CLOSE: unlike exec-tool daemons, LSP
-// servers must never outlive the gateway — if picoclaw crashes without a
+// servers must never outlive the gateway — if limulus crashes without a
 // graceful shutdown, the OS closing our job handle reaps the whole tree
 // (cmd.exe shims and npx wrappers included). Failure is non-fatal; the
 // taskkill fallback keeps termination working.

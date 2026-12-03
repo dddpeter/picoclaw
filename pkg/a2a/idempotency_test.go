@@ -80,7 +80,8 @@ func TestServerDedupSkipsAgentLoop(t *testing.T) {
 
 	sendOnce := func() string {
 		resp, err := ts.Client().Post(ts.URL, "application/json", strings.NewReader(
-			`{"jsonrpc":"2.0","id":1,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"问题"}],"messageId":"msg-dup-1"}}}`))
+			`{"jsonrpc":"2.0","id":1,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"问题"}],"messageId":"msg-dup-1"}}}`,
+		))
 		if err != nil {
 			t.Fatalf("post: %v", err)
 		}
@@ -113,7 +114,8 @@ func TestServerFailedCallNotCached(t *testing.T) {
 
 	post := func() {
 		resp, err := ts.Client().Post(ts.URL, "application/json", strings.NewReader(
-			`{"jsonrpc":"2.0","id":1,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"会失败"}],"messageId":"msg-fail"}}}`))
+			`{"jsonrpc":"2.0","id":1,"method":"message/send","params":{"message":{"role":"user","parts":[{"kind":"text","text":"会失败"}],"messageId":"msg-fail"}}}`,
+		))
 		if err != nil {
 			t.Fatalf("post: %v", err)
 		}

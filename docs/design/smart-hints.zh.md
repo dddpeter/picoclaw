@@ -1,6 +1,6 @@
 # 智能功能提示系统设计（Smart Hints）
 
-> 目标：让用户在**正确的时机、正确的渠道、以最低的打扰**发现并学会使用 picoclaw 的功能——重点是聊天命令与配置修改能力。
+> 目标：让用户在**正确的时机、正确的渠道、以最低的打扰**发现并学会使用 limulus 的功能——重点是聊天命令与配置修改能力。
 >
 > 状态：设计稿（未实施）。日期：2026-10-06。
 
@@ -15,7 +15,7 @@
 | 自然语言问 agent | 模型不知道命令清单，只能靠训练数据猜 | 用户问"怎么重新开始对话"，模型未必知道 `/new` |
 | Web 输入框 | 无命令自动补全 | 仓库已有 `cmdk` 依赖（`ui/command.tsx`），聊天侧未用 |
 | 场景化时机提示 | 零散：busy/steering 提示、turn 失败通知（`publishTurnError`）、进度心跳已有；但"上下文快满了→该 `/new`"、"步数截断→可调 `auto_continue_turns`"这类**配置改进建议**不存在 | 无统一机制 |
-| 安装引导 | CLI `picoclaw onboard` + Web setup-wizard + tour-guide（`src/components/tour/`）已覆盖首次安装 | 只管"第一次"，不管"用了一段时间后仍不知道的功能" |
+| 安装引导 | CLI `limulus onboard` + Web setup-wizard + tour-guide（`src/components/tour/`）已覆盖首次安装 | 只管"第一次"，不管"用了一段时间后仍不知道的功能" |
 
 已有的可复用基建（本设计的地基，不重复造）：
 

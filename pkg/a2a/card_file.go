@@ -13,8 +13,8 @@ import (
 	"github.com/gomarkdown/markdown/parser"
 	"gopkg.in/yaml.v3"
 
-	"github.com/sipeed/picoclaw/pkg/fileutil"
-	"github.com/sipeed/picoclaw/pkg/logger"
+	"github.com/dddpeter/limulus/pkg/fileutil"
+	"github.com/dddpeter/limulus/pkg/logger"
 )
 
 // CardFileName is the agent-card spec file, stored next to config.json.
@@ -97,10 +97,10 @@ func EnsureCardFile(path, workspace string) error {
 func DeriveDefaultCardSpec(workspace string) CardSpec {
 	name, description := readPersonaIdentity(workspace)
 	if name == "" {
-		name = "PicoClaw"
+		name = "Limulus"
 	}
 	if description == "" {
-		description = "PicoClaw personal AI agent"
+		description = "Limulus personal AI agent"
 	}
 	return CardSpec{Name: name, Description: description}
 }
@@ -235,7 +235,7 @@ func (rc *ReloadableCard) Card() AgentCard {
 		return rc.card
 	}
 	if spec == nil || !ok {
-		spec = &CardSpec{Name: "PicoClaw", Description: "PicoClaw personal AI agent"}
+		spec = &CardSpec{Name: "Limulus", Description: "Limulus personal AI agent"}
 	}
 	rc.card = newCardFromSpec(*spec, rc.baseURL, rc.withAuth)
 	rc.specMod = mod

@@ -359,7 +359,7 @@ func (s *Store) walkWorkspace(workspace string) ([]walkCandidate, bool) {
 		if !d.Type().IsRegular() {
 			return nil // symlinks and special files: never followed
 		}
-		if strings.HasSuffix(d.Name(), ".picoclaw-revert.tmp") {
+		if strings.HasSuffix(d.Name(), ".limulus-revert.tmp") {
 			return nil // a crashed restore's leftover, not user content
 		}
 		count++

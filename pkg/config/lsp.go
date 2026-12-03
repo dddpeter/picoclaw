@@ -7,16 +7,16 @@ package config
 type LspToolsConfig struct {
 	// Enabled is nil = enabled (fork convention). Explicit false removes
 	// both lsp tools.
-	Enabled *bool `json:"enabled,omitempty"          yaml:"enabled,omitempty"          env:"PICOCLAW_TOOLS_LSP_ENABLED"`
+	Enabled *bool `json:"enabled,omitempty"          yaml:"enabled,omitempty"          env:"LIMULUS_TOOLS_LSP_ENABLED"`
 	// InjectOnEdit is nil = enabled: successful edit_file/write_file/
 	// append_file calls append error-level diagnostics for the edited file.
-	InjectOnEdit *bool `json:"inject_on_edit,omitempty"   yaml:"inject_on_edit,omitempty"   env:"PICOCLAW_TOOLS_LSP_INJECT_ON_EDIT"`
+	InjectOnEdit *bool `json:"inject_on_edit,omitempty"   yaml:"inject_on_edit,omitempty"   env:"LIMULUS_TOOLS_LSP_INJECT_ON_EDIT"`
 	// TimeoutSeconds caps a single LSP request (default 20).
-	TimeoutSeconds int `json:"timeout_seconds,omitempty"  yaml:"timeout_seconds,omitempty"  env:"PICOCLAW_TOOLS_LSP_TIMEOUT_SECONDS"`
+	TimeoutSeconds int `json:"timeout_seconds,omitempty"  yaml:"timeout_seconds,omitempty"  env:"LIMULUS_TOOLS_LSP_TIMEOUT_SECONDS"`
 	// MaxFiles caps files opened per diagnostics call (default 50).
-	MaxFiles int `json:"max_files,omitempty"        yaml:"max_files,omitempty"        env:"PICOCLAW_TOOLS_LSP_MAX_FILES"`
+	MaxFiles int `json:"max_files,omitempty"        yaml:"max_files,omitempty"        env:"LIMULUS_TOOLS_LSP_MAX_FILES"`
 	// IdleTTLSeconds reaps idle language-server sessions (default 300).
-	IdleTTLSeconds int `json:"idle_ttl_seconds,omitempty" yaml:"idle_ttl_seconds,omitempty" env:"PICOCLAW_TOOLS_LSP_IDLE_TTL_SECONDS"`
+	IdleTTLSeconds int `json:"idle_ttl_seconds,omitempty" yaml:"idle_ttl_seconds,omitempty" env:"LIMULUS_TOOLS_LSP_IDLE_TTL_SECONDS"`
 	// Servers merges with the built-in catalog by name; `disabled: true`
 	// removes an entry (opencode-style merge semantics, design §2.7).
 	Servers map[string]LspServerConfig `json:"servers,omitempty"          yaml:"servers,omitempty"`

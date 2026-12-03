@@ -1,4 +1,4 @@
-# picoclaw exec 安全加固方案 — 设计文档
+# limulus exec 安全加固方案 — 设计文档
 
 > 作者：小爱马
 > 日期：2026-09-07
@@ -8,7 +8,7 @@
 
 ## 一、问题陈述
 
-Peter 当前 `/home/dddpeter/.picoclaw/config.json` 配置:
+Peter 当前 `/home/dddpeter/.limulus/config.json` 配置:
 
 ```json
 "exec": {
@@ -20,7 +20,7 @@ Peter 当前 `/home/dddpeter/.picoclaw/config.json` 配置:
 }
 ```
 
-但 picoclaw `pkg/tools/shell.go` 第 161-181 行的逻辑:
+但 limulus `pkg/tools/shell.go` 第 161-181 行的逻辑:
 
 ```go
 if enableDenyPatterns {
@@ -147,7 +147,7 @@ if enableDenyPatterns {
 
 ## 四、Peter 当前配置现状
 
-文件 `/home/dddpeter/.picoclaw/config.json` 已于 2026-09-07 修改（备份 `config.json.bak.pre-deny.20260907_150224`、`config.json.bak.pre-custom-deny-switch.20260907`）。
+文件 `/home/dddpeter/.limulus/config.json` 已于 2026-09-07 修改（备份 `config.json.bak.pre-deny.20260907_150224`、`config.json.bak.pre-custom-deny-switch.20260907`）。
 
 ### ⚠️ 实施时发现的关键问题：Go regexp 是 RE2，不支持 `(?!...)` 前瞻
 
@@ -197,11 +197,11 @@ if enableDenyPatterns {
 按 Peter MEMORY 标准 fork flow:
 
 ```
-1. 在 /works/workspace/ai/picoclaw 加 fork 改动 (上面 config.go + shell.go)
-2. go build -o /tmp/picoclaw-new ./cmd/picoclaw
+1. 在 /works/workspace/ai/limulus 加 fork 改动 (上面 config.go + shell.go)
+2. go build -o /tmp/limulus-new ./cmd/limulus
 3. go test ./pkg/tools/... (验证 shell.go 没破坏)
-4. sudo install -m 0755 /tmp/picoclaw-new /usr/bin/picoclaw (md5sum 校验前后一致)
-5. systemctl --user restart picoclaw.service
+4. sudo install -m 0755 /tmp/limulus-new /usr/bin/limulus (md5sum 校验前后一致)
+5. systemctl --user restart limulus.service
 6. 验证: systemd is-active + live 配置跑 guardCommand 端到端确认
    "using custom deny patterns only (default deny patterns disabled)" 生效
    (注意: 该 INFO 行不落 gateway.log/journal, 文件日志级别过滤; 用端到端验证代替)
@@ -217,7 +217,7 @@ if enableDenyPatterns {
 | regex 误伤 Peter 实际命令 | 中 | 中 | 50 例向量覆盖（24 拦 + 26 放）；真正误伤可 `enable_custom_deny_patterns: false` 一键回滚 |
 | regex 编译失败导致 gateway 起不来 | 已发生 | 高 | hard-fail 语义（与上游一致）；2026-09-07 已修复两条 `(?!` 前瞻 pattern；今后新增 pattern 必须先过 RE2 编译验证 |
 | regex 没挡住某些变种 | 低 | 中 | 14 条 pattern 覆盖主要高危类；后续可补 |
-| upstream picoclaw merge conflict | 中 | 低 | fork 只动 2 个文件（config.go / shell.go）；改动局部, 易 rebase |
+| upstream limulus merge conflict | 中 | 低 | fork 只动 2 个文件（config.go / shell.go）；改动局部, 易 rebase |
 
 ## 八、回滚方案
 
@@ -226,18 +226,18 @@ if enableDenyPatterns {
 # 将 enable_custom_deny_patterns 改为 false 即可, 无需重启二进制
 
 # 完整回滚 config
-cp ~/.picoclaw/config.json.bak.pre-custom-deny-switch.20260907 ~/.picoclaw/config.json
+cp ~/.limulus/config.json.bak.pre-custom-deny-switch.20260907 ~/.limulus/config.json
 
 # 回滚 fork 改动
-cd /works/workspace/ai/picoclaw
+cd /works/workspace/ai/limulus
 git revert 9cc5a3b1
 
 # 重建部署
-go build -o /tmp/picoclaw-new ./cmd/picoclaw && sudo install -m 0755 /tmp/picoclaw-new /usr/bin/picoclaw
-systemctl --user restart picoclaw.service
+go build -o /tmp/limulus-new ./cmd/limulus && sudo install -m 0755 /tmp/limulus-new /usr/bin/limulus
+systemctl --user restart limulus.service
 ```
 
 ## 九、长期建议
 
-- 向 upstream picoclaw 提 PR: `enable_custom_deny_patterns` 独立开关 — 这其实是通用需求, 不只 Peter fork 需要
+- 向 upstream limulus 提 PR: `enable_custom_deny_patterns` 独立开关 — 这其实是通用需求, 不只 Peter fork 需要
 - `custom_allow_patterns` 同问题: 当 `enable_deny_patterns=false` 时, 加载 `customAllowPatterns` 也不强制检查 — 看是否也需要独立 `enable_custom_allow_patterns` 开关 (暂未要求, 不在本次 scope)

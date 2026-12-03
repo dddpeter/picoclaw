@@ -3,7 +3,7 @@
 .git
 .gitignore
 build/
-.picoclaw/
+.limulus/
 config/
 .env
 .env.example

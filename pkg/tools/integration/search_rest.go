@@ -306,7 +306,7 @@ func (p *SearXNGSearchProvider) Search(
 		result.Results = result.Results[:count]
 	}
 
-	// Format results in standard PicoClaw format
+	// Format results in standard Limulus format
 	var b strings.Builder
 	b.WriteString(fmt.Sprintf("Results for: %s (via SearXNG)\n", query))
 	for i, r := range result.Results {

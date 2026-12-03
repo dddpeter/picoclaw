@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/sipeed/picoclaw/pkg/config"
-	ppid "github.com/sipeed/picoclaw/pkg/pid"
+	"github.com/dddpeter/limulus/pkg/config"
+	ppid "github.com/dddpeter/limulus/pkg/pid"
 )
 
 // TestGatewayStatusDoesNotResurrectStoppedGateway pins the B16 gate: after

@@ -12,7 +12,7 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	pico "github.com/sipeed/picoclaw/pkg/channels/pico"
+	pico "github.com/dddpeter/limulus/pkg/channels/pico"
 )
 
 // fakePicoServer upgrades the request and hands the connection to handler.

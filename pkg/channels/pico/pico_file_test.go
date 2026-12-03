@@ -39,7 +39,7 @@ func TestHandleFileRead_TextPreview(t *testing.T) {
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status = %d, body = %s", rec.Code, rec.Body.String())
 	}
-	if got := rec.Header().Get("X-Picoclaw-File-Kind"); got != "text" {
+	if got := rec.Header().Get("X-Limulus-File-Kind"); got != "text" {
 		t.Fatalf("kind = %q, want text", got)
 	}
 	if ct := rec.Header().Get("Content-Type"); !strings.Contains(ct, "text/markdown") &&
@@ -60,8 +60,8 @@ func TestHandleFileRead_ImageInlineAndForceDownload(t *testing.T) {
 	writeFileForPreview(t, workspace, "shots/a.png", "\x89PNG\r\n\x1a\n")
 
 	rec := authedFileRequest(ch, "/pico/file?path=shots/a.png")
-	if rec.Code != http.StatusOK || rec.Header().Get("X-Picoclaw-File-Kind") != "image" {
-		t.Fatalf("status=%d kind=%q", rec.Code, rec.Header().Get("X-Picoclaw-File-Kind"))
+	if rec.Code != http.StatusOK || rec.Header().Get("X-Limulus-File-Kind") != "image" {
+		t.Fatalf("status=%d kind=%q", rec.Code, rec.Header().Get("X-Limulus-File-Kind"))
 	}
 	if disp := rec.Header().Get("Content-Disposition"); !strings.Contains(disp, "inline") {
 		t.Fatalf("image disposition = %q, want inline", disp)
@@ -114,7 +114,7 @@ func TestHandleFileRead_HtmlServedAsTextForSandboxedPreview(t *testing.T) {
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status = %d, body = %s", rec.Code, rec.Body.String())
 	}
-	if got := rec.Header().Get("X-Picoclaw-File-Kind"); got != "text" {
+	if got := rec.Header().Get("X-Limulus-File-Kind"); got != "text" {
 		t.Fatalf("kind = %q, want text (html renders in a sandboxed iframe)", got)
 	}
 	if disp := rec.Header().Get("Content-Disposition"); !strings.Contains(disp, "inline") {

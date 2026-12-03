@@ -8,14 +8,14 @@ build/
 *.dylib
 *.test
 *.out
-/picoclaw
-/picoclaw-test
+/limulus
+/limulus-test
 cmd/**/workspace
 
-# Picoclaw specific
+# Limulus specific
 
-# PicoClaw
-.picoclaw/
+# Limulus
+.limulus/
 config.json
 sessions/
 build/

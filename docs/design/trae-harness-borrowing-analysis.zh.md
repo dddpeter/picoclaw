@@ -2,7 +2,7 @@
 
 > 调研对象：Trae CN 1.0.13339 的 `resources/app/modules/ai-agent/harness.dll`（248 MB Rust cdylib，内部 crate `harness_server`，北京引力弹弓科技 EV 签名）——**纯静态逆向**（PE 结构 / 984 导出 / 导入表 / 118 万条字符串分类 / 定点反汇编），分析报告见 `WorkBuddy reverse-harness/REPORT.md`。
 > 参照面：宿主 `out/main.js` 的加载决策链、`DesktopSseEnvelope` 线协议、`custom-model-proxy` 隧道、panic location 还原的内部 crate 地图。
-> 本文按"picoclaw 是否已有对应物 + 借鉴成本"筛选，与 hermes/mimo-code/agentscope-go/octop 四篇同一方法；缺口核实先于推荐，防止重复造已有能力。
+> 本文按"limulus 是否已有对应物 + 借鉴成本"筛选，与 hermes/mimo-code/agentscope-go/octop 四篇同一方法；缺口核实先于推荐，防止重复造已有能力。
 > 调研日期：2026-11-07。**边界**：专有商业软件，不链接、不分发、不提取密钥/凭据/授权逻辑；只借鉴观察到的架构模式、线协议字段与行为契约，Go 独立实现。
 
 ## 背景：一台 248 MB 的 DLL 教科书
@@ -11,11 +11,11 @@ Trae 的 AI Agent 服务端整体在 `harness_server.dll`：V8 130.0.7 整包静
 
 内部 crate 地图（panic location 统计）：`server` / `storage-db`(SQLite+FTS5) / `hub` / `core` / `tools` / `skills` / `custom-model-proxy` / `permission` / `event-cache` / `workflow`。通信三层：aha-ipc/aha-rpc（私有 fork）+ jsonrpsee 走 Windows 命名管道与 40005 端口；`DesktopSseEnvelope`（`__event_id__`/`__packet_seq__` + SSE）走 desktop IPC；云端 WebSocket `x-bridge-transport` + HTTP 回退。
 
-**picoclaw 侧结论**：FTS5 检索、MCP、HITL 审批、ask_user、技能仓库、Provider 多协议 + fallback/cooldown、上下文六段计量 + `/compact`、`tool_search` 渐进加载、`turn.status` 重连信号、stall watchdog——Trae 能观察到的能力绝大部分已对齐或更强。真正的缺口集中在**传输层可恢复性**与**密钥隔离**，本文只展开这三节。
+**limulus 侧结论**：FTS5 检索、MCP、HITL 审批、ask_user、技能仓库、Provider 多协议 + fallback/cooldown、上下文六段计量 + `/compact`、`tool_search` 渐进加载、`turn.status` 重连信号、stall watchdog——Trae 能观察到的能力绝大部分已对齐或更强。真正的缺口集中在**传输层可恢复性**与**密钥隔离**，本文只展开这三节。
 
 ## 缺口核实总表
 
-| 能力 | Trae harness（证据） | picoclaw 现状（证据） | 结论 |
+| 能力 | Trae harness（证据） | limulus 现状（证据） | 结论 |
 |---|---|---|---|
 | 事件序号 + 断线补发 | `DesktopSseEnvelope` 字段 `__event_id__`/`__packet_seq__`；`/wsmessages/sse/poll?frontier_id=` 补拉 | `PicoMessage` 只有可空 `ID` + `Timestamp`，无单调序号；`turn.status` 只给 `{active:bool}`，刷新后知道 turn 在跑但错过的 delta 拿不回来 | **借（§一）** |
 | LLM 请求隧道 + 密钥宿主隔离 | `custom-model-proxy`：tunnel + JSON-RPC 2.0，`SseOpen/Delta/End/Error` 四段分帧，配置 `encrypted_model_params` 落库加密 | 凭据由网关主进程加载并拼出网请求；`SecureStore` 只在内存存 passphrase；无独立转发进程 | **借（§二，与 sidecar 方向一致）** |
@@ -35,7 +35,7 @@ Trae 的 AI Agent 服务端整体在 `harness_server.dll`：V8 130.0.7 整包静
 
 **来源**：`DesktopSseEnvelope`——每个出站帧带 `__packet_seq__`（单调递增，允许跳号）与 `__event_id__`；客户端重连后按 `frontier_id` 向 `/wsmessages/sse/poll` 补拉缺口。淘汰发生时明确告知而非静默。
 
-**picoclaw 现状**：`turn.status` 首帧（octop 借鉴 §四）解决了"turn 还在跑吗"，但没解决"错过了什么"——页面刷新/网络抖动期间的流式 delta 永久丢失，只能等 turn 结束后靠历史回放。出站帧全部汇聚在 `broadcastToSession`（`pico.go:1043`），广播失败（无连接）的帧直接消失，连"客户端回来时补给他"的机会都没有。
+**limulus 现状**：`turn.status` 首帧（octop 借鉴 §四）解决了"turn 还在跑吗"，但没解决"错过了什么"——页面刷新/网络抖动期间的流式 delta 永久丢失，只能等 turn 结束后靠历史回放。出站帧全部汇聚在 `broadcastToSession`（`pico.go:1043`），广播失败（无连接）的帧直接消失，连"客户端回来时补给他"的机会都没有。
 
 **落地记录**（本次已实现）：
 
@@ -55,14 +55,14 @@ Trae 的 AI Agent 服务端整体在 `harness_server.dll`：V8 130.0.7 整包静
 
 **来源**：`custom-model-proxy`——出网 LLM 请求收敛到本地 tunnel 进程：宿主侧持有凭据并做模型配置管理（敏感字段落库加密为 `encrypted_model_params`），代理侧只拿"模型引用 + prompt"做转发；响应以 JSON-RPC 2.0 分发为 SSE 四段帧 `SseOpen → SseDelta* → SseEnd/SseError`。密钥不进代理内存布局，也不出现在任何帧里。
 
-**picoclaw 现状**：网关主进程自己加载凭据并拼装出网请求；部署链路的包装脚本负责替换配置占位符。这与"sidecar 保障 LLM API 密钥安全"是同一个问题的两种解法。
+**limulus 现状**：网关主进程自己加载凭据并拼装出网请求；部署链路的包装脚本负责替换配置占位符。这与"sidecar 保障 LLM API 密钥安全"是同一个问题的两种解法。
 
 **嫁接方案**：
 1. 新增 `pkg/llmtunnel/`（client/server/帧协议，Go 标准库即可：Windows 命名管道或 `127.0.0.1` 端口），帧格式直接对齐四段语义——`open`（模型引用、请求元数据）→ `delta`*（SSE 增量透传）→ `end`/`error`。
 2. `pkg/providers` 增加 tunnel-backed provider；网关只传模型配置引用，sidecar 侧才 `SecureStore.SetString`、拼 Authorization。
 3. `fallback.go`/`cooldown.go`/`error_classifier.go` 留在网关侧——只消费错误语义，不需要密钥。
 4. **做成可选**：`providers.tunnel.enabled` 默认关。多一个进程与"单二进制、极低内存"的定位冲突，先跑基准（内存增量、首 token 延迟）再谈默认。
-5. 硬约束：帧里绝不回传密钥；日志过 `MaskAPIKeys`；保留 `streamRoundTripper` 响应头超时语义；**禁止给 `picoclaw.service` 加 sandbox 指令**（AGENTS.md），隔离靠进程边界。
+5. 硬约束：帧里绝不回传密钥；日志过 `MaskAPIKeys`；保留 `streamRoundTripper` 响应头超时语义；**禁止给 `limulus.service` 加 sandbox 指令**（AGENTS.md），隔离靠进程边界。
 
 测试锚点建议：`TestTunnelNeverExposesKeyInFrames`、`TestTunnelSseFourPhaseFrames`、`TestTunnelPreservesStreamHeaderTimeout`、`TestTunnelDisabledKeepsLegacyPath`、`TestTunnelFrameRoundTripUnderCancel`。
 
@@ -70,7 +70,7 @@ Trae 的 AI Agent 服务端整体在 `harness_server.dll`：V8 130.0.7 整包静
 
 **来源**：工具结果帧内 `output_offset` / `max_output_bytes` / `output_priority` / `tool_call_id`——模型可以按需续读大输出，而不用一次性吞下或依赖宿主截断策略。
 
-**picoclaw 现状**：`output_budget.go` 保头保尾截断 + 完整原文落盘 + 模型自主 `read_file` 回读。语义等价且更灵活，代价是模型多做一次决策；收益有限，别当主线。
+**limulus 现状**：`output_budget.go` 保头保尾截断 + 完整原文落盘 + 模型自主 `read_file` 回读。语义等价且更灵活，代价是模型多做一次决策；收益有限，别当主线。
 
 **嫁接方案**：
 1. 截断结果带 `total_bytes` / `next_offset` / `tool_call_id`，让模型可以精确续读而不是重新 `read_file` 全文。
