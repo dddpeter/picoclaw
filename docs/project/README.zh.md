@@ -9,8 +9,8 @@
     <img src="https://img.shields.io/badge/Arch-x86__64%2C%20ARM64%2C%20MIPS%2C%20RISC--V%2C%20LoongArch-blue" alt="Hardware">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
     <br>
-    <a href="https://limulus.io"><img src="https://img.shields.io/badge/Website-limulus.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
-    <a href="https://docs.limulus.io/"><img src="https://img.shields.io/badge/Docs-Official-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
+    <a href="https://picoclaw.io"><img src="https://img.shields.io/badge/Website-picoclaw.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
+    <a href="https://docs.picoclaw.io/"><img src="https://img.shields.io/badge/Docs-Historical-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
     <a href="https://deepwiki.com/dddpeter/limulus"><img src="https://img.shields.io/badge/Wiki-DeepWiki-FFA500?style=flat&logo=wikipedia&logoColor=white" alt="Wiki"></a>
     <br>
     <a href="https://x.com/SipeedIO"><img src="https://img.shields.io/badge/X_(Twitter)-SipeedIO-black?style=flat&logo=x&logoColor=white" alt="Twitter"></a>
@@ -40,7 +40,7 @@
 
 ---
 
-> **Limulus** 是由 [矽速科技 (Sipeed)](https://sipeed.com) 发起的独立开源项目，完全使用 **Go 语言**从零编写——不是 OpenClaw、NanoBot 或其他项目的分支。
+> **Limulus** 起步于 [sipeed/picoclaw](https://github.com/sipeed/picoclaw) 的个人 fork（上游已停止维护），现独立开发。上游项目由 [矽速科技 (Sipeed)](https://sipeed.com) 发起，完全使用 **Go 语言**从零编写——不是 OpenClaw、NanoBot 或其他项目的分支。
 
 🦐 **Limulus** 是一个受 [NanoBot](https://github.com/HKUDS/nanobot) 启发的超轻量级个人 AI 助手。它采用 **Go 语言** 从零重构，经历了一个"自举"过程——即由 AI Agent 自身驱动了整个架构迁移和代码优化。
 
@@ -65,12 +65,14 @@
 > **🚨 安全声明**
 >
 > - **无加密货币 (NO CRYPTO):** Limulus **没有** 发行任何官方代币、Token 或虚拟货币。所有在 `pump.fun` 或其他交易平台上的相关声称均为 **诈骗**。
-> - **官方域名:** 唯一的官方网站是 **[limulus.io](https://limulus.io)**，公司官网是 **[sipeed.com](https://sipeed.com)**。
+> - **官方域名:** 唯一的官方网站是 **[picoclaw.io](https://picoclaw.io)**，公司官网是 **[sipeed.com](https://sipeed.com)**。
 > - **警惕:** 许多 `.ai/.org/.com/.net/...` 后缀的域名被第三方抢注，请勿轻信。
 > - **注意:** Limulus 正在初期的快速功能开发阶段，可能有尚未修复的网络安全问题，在 1.0 正式版发布前，请不要将其部署到生产环境中。
 > - **注意:** Limulus 最近合并了大量 PR，近期版本可能内存占用较大 (10~20MB)，我们将在功能较为收敛后进行资源占用优化。
 
 ## 📢 新闻
+
+2026-12-03 🦈 **项目更名为 limulus！** 上游 sipeed/picoclaw 已停止维护，本 fork 转为唯一开发主线——module 路径、二进制、配置目录（`~/.limulus`）、环境变量（`LIMULUS_*`）与文档全部更名。生产环境（本机网关 + 远端「爱老师」agent）均已运行更名后的构建。
 
 2026-05-11 🛒 **LicheeRV-Claw 已上架淘宝！** 现在可以在 [淘宝](https://item.taobao.com/item.htm?abbucket=20&id=764939520376) 购买 LicheeRV-Claw，更方便地在小型 RISC-V 硬件上体验 Limulus。
 
@@ -80,7 +82,7 @@
   </a>
 </p>
 
-2026-03-31 📱 **Android 支持！** Limulus 现可在 Android 上运行！APK 下载地址：[limulus.io](https://limulus.io/download)
+2026-03-31 📱 **Android 支持！** Limulus 现可在 Android 上运行！APK 下载地址：[picoclaw.io](https://picoclaw.io/download)
 
 2026-03-25 🚀 **v0.2.4 发布！** Agent 架构全面重构（SubTurn、Hook、Steering、EventBus）、微信/企业微信深度集成、安全体系升级（.security.yml、敏感数据过滤）、新增 Provider（AWS Bedrock、Azure、小米 MiMo），以及 35 项 Bug 修复。Limulus 已达 **26K ⭐**！
 
@@ -92,12 +94,6 @@
 
 <details>
 <summary>更早的新闻...</summary>
-
-2026-02-26 🎉 Limulus 仅 17 天突破 **20K Stars**！频道自动编排和能力接口上线。
-
-2026-02-16 🎉 Limulus 一周内突破 12K Stars！社区维护者角色和 [路线图](../../ROADMAP.md) 正式发布。
-
-2026-02-13 🎉 Limulus 4 天内突破 5000 Stars！项目路线图和开发者群组筹建中。
 
 2026-02-09 🎉 **Limulus 正式发布！** 仅用 1 天构建，将 AI Agent 带入 $10 硬件与 <10MB 内存的世界。🦐 皮皮虾，我们走！
 
@@ -178,9 +174,9 @@ Limulus 几乎可以部署在任何 Linux 设备上！
 
 ## 📦 安装
 
-### 从 limulus.io 下载（推荐）
+### 从 picoclaw.io 下载（推荐）
 
-访问 **[limulus.io](https://limulus.io)** — 官网自动检测你的平台，提供一键下载，无需手动选择架构。
+访问 **[picoclaw.io](https://picoclaw.io)** — 官网自动检测你的平台，提供一键下载，无需手动选择架构。
 
 ### 下载预编译二进制文件
 
@@ -228,7 +224,7 @@ WebUI Launcher 提供基于浏览器的配置与聊天界面，是最简单的�
 
 **方式一：双击启动（桌面）**
 
-从 [limulus.io](https://limulus.io) 下载后，双击 `limulus-launcher`（Windows 上为 `limulus-launcher.exe`），浏览器将自动打开 `http://localhost:18800`。
+从 [picoclaw.io](https://picoclaw.io) 下载后，双击 `limulus-launcher`（Windows 上为 `limulus-launcher.exe`），浏览器将自动打开 `http://localhost:18800`。
 
 **方式二：命令行**
 
@@ -251,7 +247,7 @@ limulus-launcher
 
 打开 WebUI，然后：**1)** 配置 Provider（填入 LLM API Key）-> **2)** 配置 Channel（如 Telegram）-> **3)** 启动 Gateway -> **4)** 开始聊天！
 
-详细 WebUI 文档请参阅 [docs.limulus.io](https://docs.limulus.io)。
+详细 WebUI 文档请参阅 [docs.picoclaw.io](https://docs.picoclaw.io)。
 
 <details>
 <summary><b>Docker（备选方案）</b></summary>
@@ -331,7 +327,7 @@ macOS 可能会在首次启动时拦截 `limulus-launcher`，因为它从互联�
   </tr>
 </table>
 
-从 [limulus.io](https://limulus.io/download/) 下载 APK 并直接安装，无需 Termux！
+从 [picoclaw.io](https://picoclaw.io/download/) 下载 APK 并直接安装，无需 Termux！
 
 **方式二：Termux**
 

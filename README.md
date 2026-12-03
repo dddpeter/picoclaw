@@ -9,13 +9,9 @@
     <img src="https://img.shields.io/badge/Arch-x86__64%2C%20ARM64%2C%20MIPS%2C%20RISC--V%2C%20LoongArch-blue" alt="Hardware">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
     <br>
-    <a href="https://limulus.io"><img src="https://img.shields.io/badge/Website-limulus.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
-    <a href="https://docs.limulus.io/"><img src="https://img.shields.io/badge/Docs-Official-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
     <a href="https://deepwiki.com/dddpeter/limulus"><img src="https://img.shields.io/badge/Wiki-DeepWiki-FFA500?style=flat&logo=wikipedia&logoColor=white" alt="Wiki"></a>
     <br>
-    <a href="https://x.com/SipeedIO"><img src="https://img.shields.io/badge/X_(Twitter)-SipeedIO-black?style=flat&logo=x&logoColor=white" alt="Twitter"></a>
-    <a href="./assets/wechat.png"><img src="https://img.shields.io/badge/WeChat-Group-41d56b?style=flat&logo=wechat&logoColor=white"></a>
-    <a href="https://discord.gg/V4sAZ9XWpN"><img src="https://img.shields.io/badge/Discord-Community-4c60eb?style=flat&logo=discord&logoColor=white" alt="Discord"></a>
+    <a href="https://github.com/dddpeter/limulus"><img src="https://img.shields.io/badge/GitHub-dddpeter%2Flimulus-black?logo=github" alt="GitHub"></a>
   </p>
 
 [中文](docs/project/README.zh.md) | [日本語](docs/project/README.ja.md) | [한국어](docs/project/README.ko.md) | [Português](docs/project/README.pt-br.md) | [Tiếng Việt](docs/project/README.vi.md) | [Français](docs/project/README.fr.md) | [Italiano](docs/project/README.it.md) | [Bahasa Indonesia](docs/project/README.id.md) | [Malay](docs/project/README.ms.md) | **English**
@@ -34,13 +30,13 @@
 > - plus the earlier fork features: OpenViking shared-memory recall/commit, `/new` archive rotation with model reset, non-blocking `/switch`, streamed-response header timeout, inline command-output cleaning, low-progress loop detection, cron hot-reload
 > - **v0.5.1 module overhaul** — whole-repo review & hardening: ~4k dead lines removed, `/drafts` skill-draft review, doctor MCP probing, spawn_status wired with per-conversation scoping, session rename API + web stop button, three dead-link channels fixed (matrix/deltachat/whatsapp reconnect), config write-lock unification (binding-restart deadlock fix), updater supply-chain guard; see CHANGELOG 0.5.1
 >
-> See [docs/design/fork-overview.zh.md](docs/design/fork-overview.zh.md) (中文) for the full feature map and upstream-sync notes. The fork's features are only available when **building from source** (this repo also packages a Windows installer, `LimulusSetup-*.exe`); the install channels below point to upstream releases.
+> See [docs/design/fork-overview.zh.md](docs/design/fork-overview.zh.md) (中文) for the full feature map and rename details. The fork's features are only available when **building from source** (this repo also packages a Windows installer, `LimulusSetup-*.exe`).
 
 </div>
 
 ---
 
-> **Limulus** is an independent open-source project initiated by [Sipeed](https://sipeed.com), written entirely in **Go** from scratch — not a fork of OpenClaw, NanoBot, or any other project.
+> **Limulus** started as a personal fork of [sipeed/picoclaw](https://github.com/sipeed/picoclaw) (upstream now unmaintained) and is now developed independently. The upstream project itself was initiated by [Sipeed](https://sipeed.com), written entirely in **Go** from scratch — not a fork of OpenClaw, NanoBot, or any other project.
 
 **Limulus** is an ultra-lightweight personal AI assistant inspired by [NanoBot](https://github.com/HKUDS/nanobot). It was rebuilt from the ground up in **Go** through a "self-bootstrapping" process — the AI Agent itself drove the architecture migration and code optimization.
 
@@ -65,51 +61,33 @@
 > **Security Notice**
 >
 > * **NO CRYPTO:** Limulus has **not** issued any official tokens or cryptocurrency. All claims on `pump.fun` or other trading platforms are **scams**.
-> * **OFFICIAL DOMAIN:** The **ONLY** official website is **[limulus.io](https://limulus.io)**, and company website is **[sipeed.com](https://sipeed.com)**
+> * **SOURCE OF TRUTH:** The **ONLY** official repository is **[dddpeter/limulus](https://github.com/dddpeter/limulus)**. The historical upstream site [picoclaw.io](https://picoclaw.io) belongs to the original [Sipeed](https://sipeed.com) project and is unrelated to this fork.
 > * **BEWARE:** Many `.ai/.org/.com/.net/...` domains have been registered by third parties. Do not trust them.
 > * **NOTE:** Limulus is in early rapid development. There may be unresolved security issues. Do not deploy to production before v1.0.
 > * **NOTE:** Limulus has recently merged many PRs. Recent builds may use 10-20MB RAM. Resource optimization is planned after feature stabilization.
 
 ## 📢 News
 
-2026-05-11 🛒 **LicheeRV-Claw on AliExpress!** You can now purchase LicheeRV-Claw from [AliExpress](https://www.aliexpress.com/item/1005006519668532.html), making it easier to try Limulus on compact RISC-V hardware.
+2026-12-03 🦈 **Project renamed to limulus!** Upstream `sipeed/picoclaw` is unmaintained; this fork is now the sole development line — module path, binaries, config directory (`~/.limulus`), env vars (`LIMULUS_*`), and docs all renamed. Both machines in production (personal gateway + remote "Ai LaoShi" agent) run the renamed build.
 
-<p align="center">
-  <a href="https://www.aliexpress.com/item/1005006519668532.html">
-    <img src="assets/licheerv-claw.jpg" alt="LicheeRV-Claw on AliExpress" width="520">
-  </a>
-</p>
+2026-11-21 🚀 **v0.6.2 Released!** Zombie-process fix for `OpenBrowser` child reaping. See [CHANGELOG](CHANGELOG.md).
+
+2026-11-19 🚀 **v0.6.1 Released!** Web Chat aligned with LobeHub, session-scoped model switching, file upload/preview, and three performance batches (entry chunk 1.24MB → 644KB, streaming hot path off O(N²)). See [CHANGELOG](CHANGELOG.md).
+
+<details>
+<summary>Earlier news (upstream history)...</summary>
+
+2026-05-11 🛒 **LicheeRV-Claw on AliExpress!** You can now purchase LicheeRV-Claw from [AliExpress](https://www.aliexpress.com/item/1005006519668532.html), making it easier to try Picoclaw on compact RISC-V hardware.
 
 2026-05-28 🚀 **v0.2.9 Released!** MCP server management in Web UI, configurable Sogou-backed web search, tool feedback animation in channels, `pretty_print` and `disable_escape_html` defaults, and numerous bug fixes across providers and channels.
 
-2026-05-14 🚀 **v0.2.8 Released!** MCP CLI commands (`show`, `add`, `list`, `remove`, `test`, `edit`), empty object instead of null for MCP tool parameters, and build fixes.
+2026-03-31 📱 **Android Support!** Picoclaw now runs on Android! Download the APK at [picoclaw.io](https://picoclaw.io/download)
 
-2026-05-07 🚀 **v0.2.7 Released!** Configurable Sogou-backed web search, channel tool feedback animation, linter fixes.
-
-2026-04-23 🚀 **v0.2.6 Released!** Hooks with respond action and comprehensive documentation, isolation support, help banner fix.
-
-2026-04-11 🚀 **v0.2.5 Released!** Zoneinfo from TZ/ZONEINFO env, Matrix CommonMark rendering alignment, `read_file` by lines.
-
-2026-03-31 📱 **Android Support!** Limulus now runs on Android! Download the APK at [limulus.io](https://limulus.io/download)
-
-2026-03-25 🚀 **v0.2.4 Released!** Agent architecture overhaul (SubTurn, Hooks, Steering, EventBus), WeChat/WeCom integration, security hardening (.security.yml, sensitive data filtering), new providers (AWS Bedrock, Azure, Xiaomi MiMo), and 35 bug fixes. Limulus has reached **26K Stars**!
-
-2026-03-17 🚀 **v0.2.3 Released!** System tray UI (Windows & Linux), sub-agent status query (`spawn_status`), experimental Gateway hot-reload, Cron security gating, and 2 security fixes. Limulus has reached **25K Stars**!
+2026-03-25 🚀 **v0.2.4 Released!** Agent architecture overhaul (SubTurn, Hooks, Steering, EventBus), WeChat/WeCom integration, security hardening (.security.yml, sensitive data filtering), new providers (AWS Bedrock, Azure, Xiaomi MiMo), and 35 bug fixes.
 
 2026-03-09 🎉 **v0.2.1 — Biggest update yet!** MCP protocol support, 4 new channels (Matrix/IRC/WeCom/Discord Proxy), 3 new providers (Kimi/Minimax/Avian), vision pipeline, JSONL memory store, model routing.
 
-2026-02-28 📦 **v0.2.0** released with Docker Compose and Web UI Launcher support.
-
-<details>
-<summary>Earlier news...</summary>
-
-2026-02-26 🎉 Limulus hits **20K Stars** in just 17 days! Channel auto-orchestration and capability interfaces are live.
-
-2026-02-16 🎉 Limulus breaks 12K Stars in one week! Community maintainer roles and [Roadmap](ROADMAP.md) officially launched.
-
-2026-02-13 🎉 Limulus breaks 5000 Stars in 4 days! Project roadmap and developer groups in progress.
-
-2026-02-09 🎉 **Limulus Released!** Built in 1 day to bring AI Agents to $10 hardware with <10MB RAM. Let's Go, Limulus!
+2026-02-09 🎉 **Picoclaw Released!** Built in 1 day to bring AI Agents to $10 hardware with <10MB RAM.
 
 </details>
 
@@ -188,13 +166,9 @@ Limulus can be deployed on virtually any Linux device!
 
 ## 📦 Install
 
-### Download from limulus.io (Recommended)
-
-Visit **[limulus.io](https://limulus.io)** — the official website auto-detects your platform and provides one-click download. No need to manually pick an architecture.
-
 ### Download precompiled binary
 
-Alternatively, download the binary for your platform from the [GitHub Releases](https://github.com/dddpeter/limulus/releases) page.
+Download the binary for your platform from the [GitHub Releases](https://github.com/dddpeter/limulus/releases) page.
 
 ### Build from source (for development)
 
@@ -238,11 +212,7 @@ make install
 
 The WebUI Launcher provides a browser-based interface for configuration and chat. This is the easiest way to get started — no command-line knowledge required.
 
-**Option 1: Double-click (Desktop)**
-
-After downloading from [limulus.io](https://limulus.io), double-click `limulus-launcher` (or `limulus-launcher.exe` on Windows). Your browser will open automatically at `http://localhost:18800`.
-
-**Option 2: Command line**
+**Option 1: Command line**
 
 ```bash
 limulus-launcher
@@ -263,7 +233,7 @@ limulus-launcher
 
 Open the WebUI, then: **1)** Configure a Provider (add your LLM API key) -> **2)** Configure a Channel (e.g., Telegram) -> **3)** Start the Gateway -> **4)** Chat!
 
-For detailed WebUI documentation, see [docs.limulus.io](https://docs.limulus.io).
+For detailed WebUI documentation, see [web/README.md](web/README.md).
 
 <details>
 <summary><b>Docker (alternative)</b></summary>
@@ -343,7 +313,7 @@ Preview:
   </tr>
 </table>
 
-Download the APK from [limulus.io](https://limulus.io/download/) and install directly. No Termux required!
+Download the APK from [picoclaw.io](https://picoclaw.io/download/) (historical upstream site) and install directly. No Termux required!
 
 **Option 2: Termux**
 
@@ -356,11 +326,11 @@ For a full command-line setup checklist, see the [Android Termux Guide](docs/gui
 2. Run the following commands:
 
 ```bash
-# Download the latest release
-wget https://github.com/dddpeter/limulus/releases/latest/download/limulus_Linux_arm64.tar.gz
-tar xzf limulus_Linux_arm64.tar.gz
+# Build from source (recommended for this fork), or fetch an upstream-era release asset:
+# https://github.com/sipeed/picoclaw/releases/latest/download/picoclaw_Linux_arm64.tar.gz
+tar xzf picoclaw_Linux_arm64.tar.gz
 pkg install proot
-termux-chroot ./limulus onboard   # chroot provides a standard Linux filesystem layout
+termux-chroot ./picoclaw onboard   # chroot provides a standard Linux filesystem layout
 ```
 
 Then follow the Terminal Launcher section below to complete configuration.
@@ -719,13 +689,13 @@ For detailed guides beyond this README:
 
 PRs welcome! The codebase is intentionally small and readable.
 
-See our [Community Roadmap](https://github.com/sipeed/picoclaw/issues/988) and [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+This fork follows upstream's contribution guidelines ([CONTRIBUTING.md](CONTRIBUTING.md)) and keeps upstream's historical [ROADMAP](ROADMAP.md) for reference; day-to-day direction is driven by the owner's deployment needs (see [docs/design/fork-overview.zh.md](docs/design/fork-overview.zh.md)).
 
-Developer group building, join after your first merged PR!
-
-User Groups:
+<details>
+<summary>Upstream community channels (historical)</summary>
 
 Discord: <https://discord.gg/V4sAZ9XWpN>
 
-WeChat:
-<img src="assets/wechat.png" alt="WeChat group QR code" width="512">
+WeChat: <img src="assets/wechat.png" alt="WeChat group QR code" width="256">
+
+</details>

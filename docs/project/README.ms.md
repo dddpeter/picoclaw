@@ -9,8 +9,8 @@
     <img src="https://img.shields.io/badge/Arch-x86__64%2C%20ARM64%2C%20MIPS%2C%20RISC--V%2C%20LoongArch-blue" alt="Hardware">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
     <br>
-    <a href="https://limulus.io"><img src="https://img.shields.io/badge/Website-limulus.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
-    <a href="https://docs.limulus.io/"><img src="https://img.shields.io/badge/Docs-Official-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
+    <a href="https://picoclaw.io"><img src="https://img.shields.io/badge/Website-picoclaw.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
+    <a href="https://docs.picoclaw.io/"><img src="https://img.shields.io/badge/Docs-Historical-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
     <a href="https://deepwiki.com/dddpeter/limulus"><img src="https://img.shields.io/badge/Wiki-DeepWiki-FFA500?style=flat&logo=wikipedia&logoColor=white" alt="Wiki"></a>
     <br>
     <a href="https://x.com/SipeedIO"><img src="https://img.shields.io/badge/X_(Twitter)-SipeedIO-black?style=flat&logo=x&logoColor=white" alt="Twitter"></a>
@@ -24,7 +24,7 @@
 
 ---
 
-> **Limulus** adalah projek sumber terbuka bebas yang dilancarkan oleh [Sipeed](https://sipeed.com), ditulis sepenuhnya dalam **Go** dari awal — bukan cabang OpenClaw, NanoBot, atau projek lain.
+> **Limulus** bermula sebagai fork peribadi [sipeed/picoclaw](https://github.com/sipeed/picoclaw) (huluan tidak lagi diselenggara) dan kini dibangunkan secara berasingan. Projek asal, dilancarkan oleh [Sipeed](https://sipeed.com), ditulis sepenuhnya dalam **Go** dari awal — bukan cabang OpenClaw, NanoBot, atau projek lain.
 
 **Limulus** adalah pembantu AI peribadi ultra-ringan yang terinspirasi oleh [NanoBot](https://github.com/HKUDS/nanobot). Ia dibina semula dari awal dalam **Go** melalui proses "self-bootstrapping" — AI Agent itu sendiri yang memacu migrasi seni bina dan pengoptimuman kod.
 
@@ -49,10 +49,9 @@
 > **Notis Keselamatan**
 >
 > * **TIADA KRIPTO:** Limulus **tidak** mengeluarkan sebarang token atau mata wang kripto rasmi. Semua tuntutan di `pump.fun` atau platform dagangan lain adalah **penipuan**.
-> * **DOMAIN RASMI:** Satu-satunya laman web rasmi ialah **[limulus.io](https://limulus.io)**, dan laman web syarikat ialah **[sipeed.com](https://sipeed.com)**
+> * **DOMAIN RASMI:** Satu-satunya laman web rasmi ialah **[picoclaw.io](https://picoclaw.io)**, dan laman web syarikat ialah **[sipeed.com](https://sipeed.com)**
 > * **BERHATI-HATI:** Banyak domain `.ai/.org/.com/.net/...` telah didaftarkan oleh pihak ketiga. Jangan percayai mereka.
 > * **NOTA:** Limulus dalam pembangunan pesat awal. Mungkin terdapat isu keselamatan yang belum diselesaikan. Jangan deploy ke pengeluaran sebelum v1.0.
-
 
 ## 📢 Berita
 
@@ -64,11 +63,7 @@
   </a>
 </p>
 
-2026-03-31 📱 **Sokongan Android!** Limulus sekarang berjalan di Android! Muat turun APK di [limulus.io](https://limulus.io/download)
-
-2026-03-25 🚀 **v0.2.4 Dikeluarkan!** Penstrukturan semula seni bina Agent (SubTurn, Hooks, Steering, EventBus), integrasi WeChat/WeCom, penguatan keselamatan (.security.yml, penapisan data sensitif), penyedia baharu (AWS Bedrock, Azure, Xiaomi MiMo), dan 35 pembetulan pepijat. Limulus mencapai **26K Stars**!
-
-2026-03-17 🚀 **v0.2.3 Dikeluarkan!** UI dulang sistem (Windows & Linux), pertanyaan status sub-agent (`spawn_status`), muat semula panas Gateway eksperimental, kawalan keselamatan Cron, dan 2 pembetulan keselamatan. Limulus mencapai **25K Stars**!
+2026-03-31 📱 **Sokongan Android!** Limulus sekarang berjalan di Android! Muat turun APK di [picoclaw.io](https://picoclaw.io/download)
 
 2026-03-09 🎉 **v0.2.1 — Kemas kini terbesar setakat ini!** Sokongan protokol MCP, 4 saluran baharu (Matrix/IRC/WeCom/Discord Proxy), 3 penyedia baharu (Kimi/Minimax/Avian), saluran paip visi, storan memori JSONL, penghalaan model.
 
@@ -76,12 +71,6 @@
 
 <details>
 <summary>Berita terdahulu...</summary>
-
-2026-02-26 🎉 Limulus mencapai **20K Stars** hanya dalam 17 hari! Orkestrasi saluran automatik dan antara muka keupayaan kini aktif.
-
-2026-02-16 🎉 Limulus melepasi 12K Stars dalam seminggu! Peranan penyelenggara komuniti dan [Peta Jalan](../../ROADMAP.md) dilancarkan secara rasmi.
-
-2026-02-13 🎉 Limulus melepasi 5000 Stars dalam 4 hari! Peta jalan projek dan kumpulan pembangun sedang dalam proses.
 
 2026-02-09 🎉 **Limulus Dikeluarkan!** Dibina dalam 1 hari untuk membawa AI Agent ke perkakasan $10 dengan RAM <10MB. Jom, Limulus!
 
@@ -160,12 +149,11 @@ Limulus boleh digunakan pada hampir mana-mana peranti Linux!
 
 🌟 Lebih Banyak Kes Deployment Menanti!
 
-
 ## 📦 Pemasangan
 
-### Muat turun dari limulus.io (Disyorkan)
+### Muat turun dari picoclaw.io (Disyorkan)
 
-Lawati **[limulus.io](https://limulus.io)** — laman web rasmi mengesan platform anda secara automatik dan menyediakan muat turun satu klik.
+Lawati **[picoclaw.io](https://picoclaw.io)** — laman web rasmi mengesan platform anda secara automatik dan menyediakan muat turun satu klik.
 
 ### Muat turun binari pra-kompil
 
@@ -212,7 +200,7 @@ Pelancar WebUI menyediakan antara muka berasaskan pelayar untuk konfigurasi dan 
 
 **Pilihan 1: Klik dua kali (Desktop)**
 
-Selepas memuat turun dari [limulus.io](https://limulus.io), klik dua kali `limulus-launcher` (atau `limulus-launcher.exe` pada Windows). Pelayar anda akan dibuka secara automatik di `http://localhost:18800`.
+Selepas memuat turun dari [picoclaw.io](https://picoclaw.io), klik dua kali `limulus-launcher` (atau `limulus-launcher.exe` pada Windows). Pelayar anda akan dibuka secara automatik di `http://localhost:18800`.
 
 **Pilihan 2: Baris arahan**
 
@@ -233,7 +221,7 @@ limulus-launcher
 
 **Memulakan:** Buka WebUI, kemudian: **1)** Konfigurasikan Penyedia (tambah kunci API LLM) -> **2)** Konfigurasikan Saluran (cth. Telegram) -> **3)** Mulakan Gateway -> **4)** Sembang!
 
-Untuk dokumentasi WebUI terperinci, lihat [docs.limulus.io](https://docs.limulus.io).
+Untuk dokumentasi WebUI terperinci, lihat [docs.picoclaw.io](https://docs.picoclaw.io).
 
 <details>
 <summary><b>Docker (alternatif)</b></summary>
@@ -269,7 +257,6 @@ docker compose -f docker/docker-compose.yml --profile launcher up -d
 ```
 
 </details>
-
 
 <details>
 <summary><b>macOS — Amaran Keselamatan Pelancaran Pertama</b></summary>
@@ -311,7 +298,7 @@ Pratonton:
   </tr>
 </table>
 
-Muat turun APK dari [limulus.io](https://limulus.io/download/) dan pasang secara langsung. Tiada Termux diperlukan!
+Muat turun APK dari [picoclaw.io](https://picoclaw.io/download/) dan pasang secara langsung. Tiada Termux diperlukan!
 
 **Pilihan 2: Termux**
 
@@ -377,7 +364,6 @@ limulus gateway
 
 </details>
 
-
 ## 🔌 Penyedia (LLM)
 
 Limulus menyokong 30+ penyedia LLM melalui konfigurasi `model_list`. Gunakan format `protokol/model`:
@@ -442,7 +428,6 @@ Limulus menyokong 30+ penyedia LLM melalui konfigurasi `model_list`. Gunakan for
 Untuk butiran konfigurasi penyedia penuh, lihat [Penyedia & Model](../guides/providers.md).
 
 </details>
-
 
 ## 💬 Saluran (Aplikasi Sembang)
 

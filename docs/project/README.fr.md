@@ -9,8 +9,8 @@
     <img src="https://img.shields.io/badge/Arch-x86__64%2C%20ARM64%2C%20MIPS%2C%20RISC--V%2C%20LoongArch-blue" alt="Hardware">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
     <br>
-    <a href="https://limulus.io"><img src="https://img.shields.io/badge/Website-limulus.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
-    <a href="https://docs.limulus.io/"><img src="https://img.shields.io/badge/Docs-Official-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
+    <a href="https://picoclaw.io"><img src="https://img.shields.io/badge/Website-picoclaw.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
+    <a href="https://docs.picoclaw.io/"><img src="https://img.shields.io/badge/Docs-Historical-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
     <a href="https://deepwiki.com/dddpeter/limulus"><img src="https://img.shields.io/badge/Wiki-DeepWiki-FFA500?style=flat&logo=wikipedia&logoColor=white" alt="Wiki"></a>
     <br>
     <a href="https://x.com/SipeedIO"><img src="https://img.shields.io/badge/X_(Twitter)-SipeedIO-black?style=flat&logo=x&logoColor=white" alt="Twitter"></a>
@@ -24,12 +24,11 @@
 
 ---
 
-> **Limulus** est un projet open-source indépendant initié par [Sipeed](https://sipeed.com), entièrement écrit en **Go** à partir de zéro — ce n'est pas un fork d'OpenClaw, de NanoBot ou de tout autre projet.
+> **Limulus** a commencé comme un fork personnel de [sipeed/picoclaw](https://github.com/sipeed/picoclaw) (upstream désormais non maintenu) et est maintenant développé indépendamment. Le projet amont, initié par [Sipeed](https://sipeed.com), était entièrement écrit en **Go** à partir de zéro — ce n'est pas un fork d'OpenClaw, de NanoBot ou de tout autre projet.
 
 **Limulus** est un assistant personnel IA ultra-léger inspiré de [NanoBot](https://github.com/HKUDS/nanobot). Il a été entièrement reconstruit en **Go** via un processus d'auto-amorçage (self-bootstrapping) — l'Agent IA lui-même a piloté la migration architecturale et l'optimisation du code.
 
 **Fonctionne sur du matériel à $10 avec <10 Mo de RAM** — c'est 99% de mémoire en moins qu'OpenClaw et 98% moins cher qu'un Mac mini !
-
 
 <table align="center">
 <tr align="center">
@@ -50,7 +49,7 @@
 > **Avis de sécurité**
 >
 > * **PAS DE CRYPTO :** Limulus n'a **pas** émis de tokens officiels ni de cryptomonnaie. Toute affirmation sur `pump.fun` ou d'autres plateformes de trading est une **arnaque**.
-> * **DOMAINE OFFICIEL :** Le **SEUL** site officiel est **[limulus.io](https://limulus.io)**, et le site de l'entreprise est **[sipeed.com](https://sipeed.com)**
+> * **DOMAINE OFFICIEL :** Le **SEUL** site officiel est **[picoclaw.io](https://picoclaw.io)**, et le site de l'entreprise est **[sipeed.com](https://sipeed.com)**
 > * **ATTENTION :** De nombreux domaines `.ai/.org/.com/.net/...` ont été enregistrés par des tiers. Ne leur faites pas confiance.
 > * **NOTE :** Limulus est en développement rapide précoce. Des problèmes de sécurité non résolus peuvent exister. Ne pas déployer en production avant la v1.0.
 > * **NOTE :** Limulus a récemment fusionné de nombreuses PRs. Les builds récents peuvent utiliser 10-20 Mo de RAM. L'optimisation des ressources est prévue après la stabilisation des fonctionnalités.
@@ -65,11 +64,7 @@
   </a>
 </p>
 
-2026-03-31 📱 **Support Android !** Limulus fonctionne maintenant sur Android ! Téléchargez l'APK sur [limulus.io](https://limulus.io/download)
-
-2026-03-25 🚀 **v0.2.4 publiée !** Refonte de l'architecture Agent (SubTurn, Hooks, Steering, EventBus), intégration WeChat/WeCom, renforcement de la sécurité (.security.yml, filtrage des données sensibles), nouveaux providers (AWS Bedrock, Azure, Xiaomi MiMo), et 35 corrections de bugs. Limulus a atteint **26K Stars** !
-
-2026-03-17 🚀 **v0.2.3 publiée !** Interface system tray (Windows & Linux), requête de statut des sous-agents (`spawn_status`), rechargement à chaud expérimental du Gateway, sécurisation Cron, et 2 correctifs de sécurité. Limulus a atteint **25K Stars** !
+2026-03-31 📱 **Support Android !** Limulus fonctionne maintenant sur Android ! Téléchargez l'APK sur [picoclaw.io](https://picoclaw.io/download)
 
 2026-03-09 🎉 **v0.2.1 — Plus grande mise à jour à ce jour !** Support du protocole MCP, 4 nouveaux channels (Matrix/IRC/WeCom/Discord Proxy), 3 nouveaux providers (Kimi/Minimax/Avian), pipeline vision, stockage mémoire JSONL, routage de modèles.
 
@@ -78,16 +73,9 @@
 <details>
 <summary>Actualités précédentes...</summary>
 
-2026-02-26 🎉 Limulus atteint **20K Stars** en seulement 17 jours ! L'orchestration automatique des channels et les interfaces de capacités sont disponibles.
-
-2026-02-16 🎉 Limulus dépasse 12K Stars en une semaine ! Rôles de mainteneurs communautaires et [Roadmap](../../ROADMAP.md) officiellement lancés.
-
-2026-02-13 🎉 Limulus dépasse 5000 Stars en 4 jours ! Roadmap du projet et groupes de développeurs en cours.
-
 2026-02-09 🎉 **Limulus publié !** Construit en 1 jour pour apporter les Agents IA sur du matériel à $10 avec <10 Mo de RAM. Let's Go, Limulus !
 
 </details>
-
 
 ## ✨ Fonctionnalités
 
@@ -162,12 +150,11 @@ Limulus peut être déployé sur pratiquement n'importe quel appareil Linux !
 
 🌟 D'autres cas de déploiement vous attendent !
 
-
 ## 📦 Installation
 
-### Télécharger depuis limulus.io (Recommandé)
+### Télécharger depuis picoclaw.io (Recommandé)
 
-Visitez **[limulus.io](https://limulus.io)** — le site officiel détecte automatiquement votre plateforme et fournit un téléchargement en un clic. Pas besoin de choisir manuellement une architecture.
+Visitez **[picoclaw.io](https://picoclaw.io)** — le site officiel détecte automatiquement votre plateforme et fournit un téléchargement en un clic. Pas besoin de choisir manuellement une architecture.
 
 ### Télécharger le binaire précompilé
 
@@ -215,7 +202,7 @@ Le WebUI Launcher fournit une interface basée sur navigateur pour la configurat
 
 **Option 1 : Double-clic (Bureau)**
 
-Après téléchargement depuis [limulus.io](https://limulus.io), double-cliquez sur `limulus-launcher` (ou `limulus-launcher.exe` sous Windows). Votre navigateur s'ouvrira automatiquement sur `http://localhost:18800`.
+Après téléchargement depuis [picoclaw.io](https://picoclaw.io), double-cliquez sur `limulus-launcher` (ou `limulus-launcher.exe` sous Windows). Votre navigateur s'ouvrira automatiquement sur `http://localhost:18800`.
 
 **Option 2 : Ligne de commande**
 
@@ -238,7 +225,7 @@ limulus-launcher
 
 Ouvrez le WebUI, puis : **1)** Configurez un Provider (ajoutez votre clé API LLM) -> **2)** Configurez un Channel (ex. Telegram) -> **3)** Démarrez le Gateway -> **4)** Chattez !
 
-Pour la documentation détaillée du WebUI, voir [docs.limulus.io](https://docs.limulus.io).
+Pour la documentation détaillée du WebUI, voir [docs.picoclaw.io](https://docs.picoclaw.io).
 
 <details>
 <summary><b>Docker (alternative)</b></summary>
@@ -318,7 +305,7 @@ Aperçu :
   </tr>
 </table>
 
-Téléchargez l'APK depuis [limulus.io](https://limulus.io/download/) et installez-le directement. Pas besoin de Termux !
+Téléchargez l'APK depuis [picoclaw.io](https://picoclaw.io/download/) et installez-le directement. Pas besoin de Termux !
 
 **Option 2 : Termux**
 
@@ -386,7 +373,6 @@ limulus gateway
 ```
 
 </details>
-
 
 ## 🔌 Providers (LLM)
 

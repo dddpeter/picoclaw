@@ -66,7 +66,7 @@ var translations = map[Language]map[TranslationKey]string{
 		MenuQuit:           "Quit",
 		MenuQuitTooltip:    "Exit Limulus",
 		Exiting:            "Exiting Limulus...",
-		DocUrl:             "https://docs.limulus.io/docs/",
+		DocUrl:             "https://picoclaw.io/docs/",
 	},
 	LanguageChinese: {
 		AppTooltip:         "%s - Web Console",
@@ -87,7 +87,7 @@ var translations = map[Language]map[TranslationKey]string{
 		MenuQuit:           "退出",
 		MenuQuitTooltip:    "退出 Limulus",
 		Exiting:            "正在退出 Limulus...",
-		DocUrl:             "https://docs.limulus.io/zh-Hans/docs/",
+		DocUrl:             "https://picoclaw.io/zh-Hans/docs/",
 	},
 }
 

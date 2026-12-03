@@ -406,8 +406,8 @@ export function ChannelConfigPage({ channelName }: ChannelConfigPageProps) {
       ""
     ).toLowerCase()
     const base = language.startsWith("zh")
-      ? "https://docs.limulus.io/zh-Hans/docs/channels"
-      : "https://docs.limulus.io/docs/channels"
+      ? "https://picoclaw.io/zh-Hans/docs/channels"
+      : "https://picoclaw.io/docs/channels"
     return `${base}/${getChannelDocSlug(channel.name)}`
   }, [channel, i18n.language, i18n.resolvedLanguage])
 

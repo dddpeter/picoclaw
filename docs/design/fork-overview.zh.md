@@ -403,7 +403,7 @@
 - **视觉**：俯视鲎形几何剪影（穹顶头胸甲 + 铜橙复眼 + 负空间心区脊 + 腹甲侧刺 + 尾剑），鲎蓝渐变 `#38BDF8→#0C4A6E` 方圆底；≤20px 切简化版（穹顶+粗尾剑）。复眼用铜橙 #FB923C 是叙事彩蛋（鲎蓝血来自含铜血蓝蛋白）。
 - **资产生成**：`scripts/gen_brand_icons.ps1` 单一真源——几何定义在脚本顶部，同源写出 SVG 母版（`assets/brand/limulus.svg`/`limulus-mini.svg`）并 WPF 光栅化全部 PNG/ICO（含 favicon 全套、launcher 托盘/EXE 图标、`logo_with_text.png` 横版标），零外部依赖。改几何只需改脚本重跑。`favicon.svg` 由 90KB base64 位图包装换成 ~1KB 真矢量。
 - **触点清单**：`pkg/env.go`（Logo/AppName）；CLI banner（`main.go`/`cliui` status/onboard/version、`version/command.go`）；TUI 品牌（`tui/render.go`/`app.go`）；agent 身份（`context.go` 系统提示词头、`prompt.go` kernel 描述、`cmd_start.go` 问候、`workspace/` 的 AGENT/SOUL/SKILL 模板）；web 前端（`index.html` title、favicon 六件套、`site.webmanifest`、i18n locale、setup-wizard、roleAssistant）；launcher（`web/backend/main.go` appName、`i18n.go` 中英文案、`winres.json`、`setup.iss`、desktop 文件）。
-- **刻意保留**：命令名语义（`limulus doctor`/`limulus agent -m` 示例、topicPrefix 默认 `/limulus`、`~/.limulus/workspace` 路径）、`docs.limulus.io` 链接、web/README（上游文档）。
+- **刻意保留**：命令名语义（`limulus doctor`/`limulus agent -m` 示例、topicPrefix 默认 `/limulus`、`~/.limulus/workspace` 路径）、web/README（上游文档）；2026-12-03 复查：`limulus.io`/`docs.limulus.io` 是本轮 sed 误生成的假域名（上游真站 picoclaw.io），已全部修正，前端 DocUrl/频道帮助链接改指 picoclaw.io。
 - **踩坑记录**：Windows PowerShell 5.1 跑 WPF 脚本三坑——①无 BOM 的 UTF-8 脚本被当 GBK 解析（中文注释炸解析器），必须 UTF-8 BOM；②函数 `return $byte[]` 会被管道枚举，调用方拿到逐元素 Object[]（须 `return , $arr` 包裹）；③`RenderTargetBitmap(px,px,96,96)` 对 512 单位画布是**裁剪**不是缩放——正确做法 dpi=96×px/512。ICO 验证读目录项时 dwBytesInRes 在 +8、dwImageOffset 在 +12，别读反。
 
 ## 23. agentscope-go 借鉴四件套（2026-10-05）

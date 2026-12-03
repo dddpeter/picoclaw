@@ -9,8 +9,8 @@
     <img src="https://img.shields.io/badge/Arch-x86__64%2C%20ARM64%2C%20MIPS%2C%20RISC--V%2C%20LoongArch-blue" alt="Hardware">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
     <br>
-    <a href="https://limulus.io"><img src="https://img.shields.io/badge/Website-limulus.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
-    <a href="https://docs.limulus.io/"><img src="https://img.shields.io/badge/Docs-Official-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
+    <a href="https://picoclaw.io"><img src="https://img.shields.io/badge/Website-picoclaw.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
+    <a href="https://docs.picoclaw.io/"><img src="https://img.shields.io/badge/Docs-Historical-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
     <a href="https://deepwiki.com/dddpeter/limulus"><img src="https://img.shields.io/badge/Wiki-DeepWiki-FFA500?style=flat&logo=wikipedia&logoColor=white" alt="Wiki"></a>
     <br>
     <a href="https://x.com/SipeedIO"><img src="https://img.shields.io/badge/X_(Twitter)-SipeedIO-black?style=flat&logo=x&logoColor=white" alt="Twitter"></a>
@@ -24,7 +24,7 @@
 
 ---
 
-> **Limulus**는 [Sipeed](https://sipeed.com)가 시작한 독립적인 오픈소스 프로젝트입니다. 처음부터 끝까지 **Go**로 새로 작성되었으며, OpenClaw, NanoBot, 혹은 다른 어떤 프로젝트의 포크도 아닙니다.
+> **Limulus**는 [sipeed/picoclaw](https://github.com/sipeed/picoclaw)의 개인 포크로 시작해(상류는 유지보수 중단) 현재는 독립적으로 개발되고 있습니다. 원 프로젝트는 [Sipeed](https://sipeed.com)가 시작했으며 처음부터 끝까지 **Go**로 새로 작성되었고, OpenClaw, NanoBot, 혹은 다른 어떤 프로젝트의 포크도 아닙니다.
 
 **Limulus**는 [NanoBot](https://github.com/HKUDS/nanobot)에서 영감을 받은 초경량 개인용 AI 어시스턴트입니다. **Go**로 처음부터 다시 구현되었고, "셀프 부트스트래핑" 방식으로 만들어졌습니다. 즉, AI 에이전트 자체가 아키텍처 전환과 코드 최적화를 주도했습니다.
 
@@ -49,7 +49,7 @@
 > **보안 안내**
 >
 > * **암호화폐 없음:** Limulus는 공식 토큰이나 암호화폐를 **발행한 적이 없습니다**. `pump.fun` 또는 기타 거래 플랫폼에서의 모든 주장은 **사기**입니다.
-> * **공식 도메인:** **유일한** 공식 웹사이트는 **[limulus.io](https://limulus.io)** 이며, 회사 웹사이트는 **[sipeed.com](https://sipeed.com)** 입니다.
+> * **공식 도메인:** **유일한** 공식 웹사이트는 **[picoclaw.io](https://picoclaw.io)** 이며, 회사 웹사이트는 **[sipeed.com](https://sipeed.com)** 입니다.
 > * **주의:** 많은 `.ai/.org/.com/.net/...` 도메인이 제3자에 의해 등록되어 있습니다. 신뢰하지 마세요.
 > * **참고:** Limulus는 빠르게 초기 개발이 진행 중입니다. 아직 해결되지 않은 보안 문제가 있을 수 있습니다. v1.0 이전에는 프로덕션 배포를 권장하지 않습니다.
 > * **참고:** Limulus는 최근 많은 PR을 병합했습니다. 최근 빌드는 10~20MB RAM을 사용할 수 있습니다. 기능이 안정화된 뒤 리소스 최적화를 진행할 예정입니다.
@@ -64,7 +64,7 @@
   </a>
 </p>
 
-2026-03-31 📱 **Android 지원!** Limulus가 이제 Android에서 실행됩니다! APK는 [limulus.io](https://limulus.io/download)에서 다운로드하세요.
+2026-03-31 📱 **Android 지원!** Limulus가 이제 Android에서 실행됩니다! APK는 [picoclaw.io](https://picoclaw.io/download)에서 다운로드하세요.
 
 2026-03-25 🚀 **v0.2.4 출시!** 에이전트 아키텍처 전면 개편(SubTurn, Hooks, Steering, EventBus), WeChat/WeCom 통합, 보안 강화(`.security.yml`, 민감 정보 필터링), 새 프로바이더(AWS Bedrock, Azure, Xiaomi MiMo), 그리고 35건의 버그 수정이 포함되었습니다. Limulus는 **26K 스타**를 달성했습니다!
 
@@ -162,9 +162,9 @@ Limulus는 사실상 거의 모든 Linux 장치에 배포할 수 있습니다!
 
 ## 📦 설치
 
-### limulus.io에서 다운로드(권장)
+### picoclaw.io에서 다운로드(권장)
 
-**[limulus.io](https://limulus.io)** 를 방문하세요. 공식 웹사이트가 플랫폼을 자동 감지하고 원클릭 다운로드를 제공합니다. 아키텍처를 직접 고를 필요가 없습니다.
+**[picoclaw.io](https://picoclaw.io)** 를 방문하세요. 공식 웹사이트가 플랫폼을 자동 감지하고 원클릭 다운로드를 제공합니다. 아키텍처를 직접 고를 필요가 없습니다.
 
 ### 사전 컴파일된 바이너리 다운로드
 
@@ -212,7 +212,7 @@ WebUI Launcher는 설정과 채팅을 위한 브라우저 기반 인터페이스
 
 **옵션 1: 더블클릭(데스크톱)**
 
-[limulus.io](https://limulus.io)에서 다운로드한 뒤 `limulus-launcher`를 더블클릭하세요(Windows에서는 `limulus-launcher.exe`). 브라우저가 자동으로 `http://localhost:18800`을 엽니다.
+[picoclaw.io](https://picoclaw.io)에서 다운로드한 뒤 `limulus-launcher`를 더블클릭하세요(Windows에서는 `limulus-launcher.exe`). 브라우저가 자동으로 `http://localhost:18800`을 엽니다.
 
 **옵션 2: 명령줄**
 
@@ -235,7 +235,7 @@ limulus-launcher
 
 WebUI를 연 뒤 다음 순서로 진행하세요. **1)** 프로바이더 설정(LLM API 키 추가) -> **2)** 채널 설정(예: Telegram) -> **3)** 게이트웨이 시작 -> **4)** 채팅!
 
-자세한 WebUI 문서는 [docs.limulus.io](https://docs.limulus.io)를 참고하세요.
+자세한 WebUI 문서는 [docs.picoclaw.io](https://docs.picoclaw.io)를 참고하세요.
 
 <details>
 <summary><b>Docker(대안)</b></summary>
@@ -314,7 +314,7 @@ macOS에서는 인터넷에서 다운로드한 앱이고 Mac App Store 공증을
   </tr>
 </table>
 
-[limulus.io](https://limulus.io/download/)에서 APK를 다운로드해 바로 설치하세요. Termux가 필요 없습니다!
+[picoclaw.io](https://picoclaw.io/download/)에서 APK를 다운로드해 바로 설치하세요. Termux가 필요 없습니다!
 
 **옵션 2: Termux**
 

@@ -9,8 +9,8 @@
     <img src="https://img.shields.io/badge/Arch-x86__64%2C%20ARM64%2C%20MIPS%2C%20RISC--V%2C%20LoongArch-blue" alt="Hardware">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
     <br>
-    <a href="https://limulus.io"><img src="https://img.shields.io/badge/Website-limulus.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
-    <a href="https://docs.limulus.io/"><img src="https://img.shields.io/badge/Docs-Official-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
+    <a href="https://picoclaw.io"><img src="https://img.shields.io/badge/Website-picoclaw.io-blue?style=flat&logo=google-chrome&logoColor=white" alt="Website"></a>
+    <a href="https://docs.picoclaw.io/"><img src="https://img.shields.io/badge/Docs-Historical-007acc?style=flat&logo=read-the-docs&logoColor=white" alt="Docs"></a>
     <a href="https://deepwiki.com/dddpeter/limulus"><img src="https://img.shields.io/badge/Wiki-DeepWiki-FFA500?style=flat&logo=wikipedia&logoColor=white" alt="Wiki"></a>
     <br>
     <a href="https://x.com/SipeedIO"><img src="https://img.shields.io/badge/X_(Twitter)-SipeedIO-black?style=flat&logo=x&logoColor=white" alt="Twitter"></a>
@@ -24,7 +24,7 @@
 
 ---
 
-> **Limulus** は [Sipeed](https://sipeed.com) が立ち上げた独立したオープンソースプロジェクトです。完全に **Go 言語**で一から書かれており、OpenClaw、NanoBot、その他のプロジェクトのフォークではありません。
+> **Limulus** は [sipeed/picoclaw](https://github.com/sipeed/picoclaw) の個人フォークとして始まり（上流は現在メンテナンス停止）、現在は独立して開発されています。元のプロジェクトは [Sipeed](https://sipeed.com) が立ち上げ、完全に **Go 言語**で一から書かれたもので、OpenClaw、NanoBot、その他のプロジェクトのフォークではありません。
 
 **Limulus** は [NanoBot](https://github.com/HKUDS/nanobot) にインスパイアされた超軽量パーソナル AI アシスタントです。**Go** でゼロからリビルドされ、「セルフブートストラッピング」プロセスで構築されました — AI Agent 自身がアーキテクチャの移行とコード最適化を推進しました。
 
@@ -49,12 +49,14 @@
 > **セキュリティに関する注意**
 >
 > * **暗号通貨なし:** Limulus には公式トークン/コインは**一切ありません**。`pump.fun` やその他の取引プラットフォームでの主張はすべて**詐欺**です。
-> * **公式ドメイン:** **唯一**の公式サイトは **[limulus.io](https://limulus.io)**、企業サイトは **[sipeed.com](https://sipeed.com)** です。
+> * **公式ドメイン:** **唯一**の公式サイトは **[picoclaw.io](https://picoclaw.io)**、企業サイトは **[sipeed.com](https://sipeed.com)** です。
 > * **注意:** 多くの `.ai/.org/.com/.net/...` ドメインは第三者によって登録されています。信頼しないでください。
 > * **注記:** Limulus は初期開発段階にあり、未解決のネットワークセキュリティ問題がある可能性があります。v1.0 リリース前に本番環境へのデプロイは避けてください。
 > * **注記:** Limulus は最近多くの PR をマージしており、最新バージョンではメモリフットプリントが大きくなる場合があります（10〜20MB）。機能セットが安定次第、リソース最適化を優先する予定です。
 
 ## 📢 ニュース
+
+2026-12-03 🦈 **プロジェクト名を limulus に変更！** 上流 sipeed/picoclaw はメンテナンス停止、本フォークが唯一の開発ラインになりました——モジュールパス、バイナリ、設定ディレクトリ（`~/.limulus`）、環境変数（`LIMULUS_*`）、ドキュメントをすべて変更。本番環境（ローカルゲートウェイ + リモート「Ai LaoShi」エージェント）はすべて変更後のビルドで稼働中。
 
 2026-05-11 🛒 **LicheeRV-Claw が AliExpress で購入可能に！** [AliExpress](https://www.aliexpress.com/item/1005006519668532.html) から LicheeRV-Claw を購入できるようになり、コンパクトな RISC-V ハードウェアで Limulus を試しやすくなりました。
 
@@ -64,7 +66,7 @@
   </a>
 </p>
 
-2026-03-31 📱 **Android サポート！** LimulusがAndroidで動作！APKは[limulus.io](https://limulus.io/download)からダウンロード
+2026-03-31 📱 **Android サポート！** LimulusがAndroidで動作！APKは[picoclaw.io](https://picoclaw.io/download)からダウンロード
 
 2026-03-25 🚀 **v0.2.4 リリース！** Agent アーキテクチャ全面刷新（SubTurn、Hooks、Steering、EventBus）、WeChat/WeCom 統合、セキュリティ強化（.security.yml、機密データフィルタリング）、新プロバイダー（AWS Bedrock、Azure、Xiaomi MiMo）、35 件のバグ修正。Limulus **26K ⭐** 達成！
 
@@ -162,9 +164,9 @@ Limulus はほぼすべての Linux デバイスにデプロイできます！
 
 ## 📦 インストール
 
-### limulus.io からダウンロード（推奨）
+### picoclaw.io からダウンロード（推奨）
 
-**[limulus.io](https://limulus.io)** にアクセス — 公式サイトがプラットフォームを自動検出し、ワンクリックでダウンロードできます。アーキテクチャを手動で選ぶ必要はありません。
+**[picoclaw.io](https://picoclaw.io)** にアクセス — 公式サイトがプラットフォームを自動検出し、ワンクリックでダウンロードできます。アーキテクチャを手動で選ぶ必要はありません。
 
 ### プリコンパイル済みバイナリをダウンロード
 
@@ -212,7 +214,7 @@ WebUI Launcher はブラウザベースの設定・チャットインターフ�
 
 **オプション 1: ダブルクリック（デスクトップ）**
 
-[limulus.io](https://limulus.io) からダウンロード後、`limulus-launcher`（Windows では `limulus-launcher.exe`）をダブルクリックしてください。ブラウザが自動的に `http://localhost:18800` を開きます。
+[picoclaw.io](https://picoclaw.io) からダウンロード後、`limulus-launcher`（Windows では `limulus-launcher.exe`）をダブルクリックしてください。ブラウザが自動的に `http://localhost:18800` を開きます。
 
 **オプション 2: コマンドライン**
 
@@ -235,7 +237,7 @@ limulus-launcher
 
 WebUI を開いたら：**1)** Provider を設定（LLM API キーを追加）→ **2)** Channel を設定（例：Telegram）→ **3)** Gateway を起動 → **4)** チャット！
 
-WebUI の詳細なドキュメントは [docs.limulus.io](https://docs.limulus.io) を参照してください。
+WebUI の詳細なドキュメントは [docs.picoclaw.io](https://docs.picoclaw.io) を参照してください。
 
 <details>
 <summary><b>Docker（代替手段）</b></summary>
@@ -315,7 +317,7 @@ docker compose -f docker/docker-compose.yml --profile launcher up -d
   </tr>
 </table>
 
-[limulus.io](https://limulus.io/download/) から APK をダウンロードして直接インストール。Termux 不要！
+[picoclaw.io](https://picoclaw.io/download/) から APK をダウンロードして直接インストール。Termux 不要！
 
 **オプション 2: Termux**
 
