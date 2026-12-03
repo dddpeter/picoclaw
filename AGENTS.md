@@ -1,6 +1,6 @@
 # AGENTS.md — Agent 协作须知
 
-本仓库是 [sipeed/picoclaw](https://github.com/sipeed/picoclaw) 的个人 fork（remote `origin` = dddpeter/picoclaw，`upstream` = sipeed/picoclaw），面向个人部署增强。**fork 的功能地图、行为差异与上游同步注意事项见 `docs/design/fork-overview.zh.md`**，改代码前先读它。
+本仓库（**limulus**）fork 自 [sipeed/picoclaw](https://github.com/sipeed/picoclaw)（remote `upstream`），2026-12-03 起全面更名：module `github.com/dddpeter/limulus`、二进制 `limulus`、配置目录 `~/.limulus`、env 键 `LIMULUS_*`。上游已停止维护，本仓库为唯一开发主线（`origin` remote 将随 GitHub 仓库改名指向 dddpeter/limulus）。**fork 的功能地图、行为差异见 `docs/design/fork-overview.zh.md`**，改代码前先读它；更名映射细则见其 §31。
 
 ## 仓库事实
 
@@ -20,12 +20,13 @@
 
 ## 部署链路（本机）
 
-- systemd 用户服务 `picoclaw.service` → `~/.local/bin/picoclaw-nr-gateway`（bash 包装脚本，替换配置中的密钥占位符）→ `/usr/bin/picoclaw gateway`。
-- 源码唯一真源：`/works/workspace/ai/picoclaw`。构建部署：`go build -o /tmp/picoclaw-new ./cmd/picoclaw && sudo install -m 0755 /tmp/picoclaw-new /usr/bin/picoclaw && systemctl --user restart picoclaw.service`。
-- 配置在 `~/.picoclaw/config.json`（version 3），workspace 在 `~/.picoclaw/workspace/`。热重载 `gateway.hot_reload` 只在进程启动时读取；改默认模型后可用聊天命令 `/reload` 或重启服务。
-- 排查运行时挂起：`kill -QUIT <pid>` 触发 goroutine dump（写入 `~/.picoclaw/logs/gateway_panic.log`），systemd 自动拉起服务。
-- **禁止给 picoclaw.service 加任何 sandbox 指令**（RestrictAddressFamilies / ReadWritePaths / ProtectSystem 等）——user 服务里 systemd 会以受限上下文应用它们，setuid 提权被永久禁用，agent 的所有 `sudo` 会报 "sudo must be owned by uid 0 and have the setuid bit set"（2026-09-07 实测）。unit 的 sandbox 段已全部移除，不要"加固"回去。
-- cron 热重载（2026-09-13，fork）：网关内 cron 服务每分钟探测 jobs.json mtime，CLI 改动自动生效，**不再需要重启服务**；cron 表达式在 AddJob/UpdateJob 时校验（`cron.ValidateSchedule`），残缺表达式（如 "45 16"）现在会被**立即拒绝**。仍需注意：外部编辑写入期间网关恰好在保存任务状态时可能互斥失败（Windows rename 竞争），重要变更后可用 `/status` 或 `picoclaw cron list` 确认。
+- systemd 用户服务 `limulus-launcher.service` → `/usr/bin/limulus-launcher -port 18800 -no-browser`（web UI）→ 拉起子进程 `/usr/bin/limulus gateway -E`。unit 内含飞书凭据等 `LIMULUS_*` 环境变量，改 env 键名时必须同步改 unit。
+- 源码唯一真源：`/works/workspace/ai/picoclaw`（**计划改名 `…/limulus`，届时本节路径同步更新**）。构建部署一条龙：① `cd web/frontend && pnpm build:backend`（产出 `web/backend/dist` embed 源）→ ② `go build -o /tmp/limulus-new ./cmd/limulus && go build -o /tmp/limulus-launcher-new ./web/backend` → ③ 旧二进制备份（`/usr/bin/*.bak.<MMDD-HHMM>-pre-<hash>`）后 `sudo install -m 0755` 两者 → ④ `systemctl --user restart limulus-launcher.service`（launcher 会带起 gateway）。agent 沙箱内 sudo 写 /usr/bin 需 dangerouslyDisableSandbox（2026-09-07 实测 setuid 被剥）。
+- 配置在 `~/.limulus/config.json`（version 3），workspace 在 `~/.limulus/workspace/`，日志在 `~/.limulus/logs/`。热重载 `gateway.hot_reload` 只在进程启动时读取；改默认模型后可用聊天命令 `/reload` 或重启服务。
+- 排查运行时挂起：`kill -QUIT <pid>` 触发 goroutine dump（写入 `~/.limulus/logs/gateway_panic.log`），systemd 自动拉起服务。重启前用 `tail ~/.limulus/logs/gateway.log` 确认无活跃 turn（心跳 turn 约每几分钟一次，约 80 秒时长）。
+- 验证锚点：gateway 直连健康端口 18790（`curl 127.0.0.1:18790/ready` 报 channels x/x running）；18800 /health 未认证 302 属正常（launcher-login）。
+- **禁止给 limulus-launcher.service 加任何 sandbox 指令**（RestrictAddressFamilies / ReadWritePaths / ProtectSystem 等）——user 服务里 systemd 会以受限上下文应用它们，setuid 提权被永久禁用，agent 的所有 `sudo` 会报 "sudo must be owned by uid 0 and have the setuid bit set"（2026-09-07 实测）。unit 的 sandbox 段已全部移除，不要"加固"回去。
+- cron 热重载（2026-09-13，fork）：网关内 cron 服务每分钟探测 jobs.json mtime，CLI 改动自动生效，**不再需要重启服务**；cron 表达式在 AddJob/UpdateJob 时校验（`cron.ValidateSchedule`），残缺表达式（如 "45 16"）现在会被**立即拒绝**。仍需注意：外部编辑写入期间网关恰好在保存任务状态时可能互斥失败（Windows rename 竞争），重要变更后可用 `/status` 或 `limulus cron list` 确认。
 
 ## 协作规范
 
